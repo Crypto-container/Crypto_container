@@ -85,11 +85,11 @@ def _check_no_link(path):
     path = Path(os.path.abspath(path))
     # Ссылка в любом родительском каталоге может изменить назначение пути.
     for item in (path, *path.parents):
-        if item.is_symlink() or (
-            item.exists()
-            and getattr(item.stat(follow_symlinks=False), 'st_file_attributes', 0)
-            & 0x400
-        ):
+        try:
+            info = item.lstat()
+        except FileNotFoundError:
+            continue
+        if stat.S_ISLNK(info.st_mode) or getattr(info, 'st_file_attributes', 0) & 0x400:
             raise ContainerError(f'Ссылки и точки перенаправления запрещены: {item}')
 
 
@@ -317,6 +317,23 @@ def _read_archive(data, fmt):
         raise ContainerError('Некорректный или повреждённый архив') from e
 
 
+class OpenArchive:
+    """Проверенный архив для просмотра и восстановления в рамках одного открытия."""
+
+    @_log_operation('Открытие архива')
+    def __init__(self, archive_bytes, archive_format):
+        self._entries, self._members, self._dirs = _read_archive(archive_bytes, archive_format)
+
+    @_log_operation('Чтение индекса')
+    def list_files(self):
+        # Интерфейс может сортировать и редактировать свой список.
+        return [entry.copy() for entry in self._entries]
+
+    @_log_operation('Восстановление')
+    def restore_files(self, destination, selected_ids=None):
+        return _restore(self._entries, self._members, self._dirs, destination, selected_ids)
+
+
 @_log_operation('Чтение индекса')
 def list_files(archive_bytes, archive_format):
     return _read_archive(archive_bytes, archive_format)[0]
@@ -330,7 +347,10 @@ def search_files(entries, query):
 
 @_log_operation('Восстановление')
 def restore_files(archive_bytes, archive_format, destination, selected_ids=None):
-    entries, members, dirs = _read_archive(archive_bytes, archive_format)
+    return _restore(*_read_archive(archive_bytes, archive_format), destination, selected_ids)
+
+
+def _restore(entries, members, dirs, destination, selected_ids):
     chosen = (
         set(selected_ids) if selected_ids is not None else {e['id'] for e in entries}
     )
