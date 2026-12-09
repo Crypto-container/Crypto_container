@@ -112,6 +112,9 @@ def _collect(paths):
         if key in names or key == INDEX.casefold():
             raise ContainerError(f'Конфликт имён: {name}')
         names.add(key)
+        # В архиве дополнительно присутствует запись индекса.
+        if len(names) > MAX_FILES * 2:
+            raise ContainerError('Слишком много записей архива')
         mode = path.stat(follow_symlinks=False).st_mode
         if stat.S_ISDIR(mode):
             dirs.add(name)
@@ -249,8 +252,9 @@ def _read_archive(data, fmt):
             return
         if size < 0:
             raise ContainerError('Некорректный размер')
-        total += size
-        if total > MAX_TOTAL_SIZE + MAX_INDEX_SIZE or len(members) >= MAX_FILES + 1:
+        if name != INDEX:
+            total += size
+        if total > MAX_TOTAL_SIZE or len(members) >= MAX_FILES + 1:
             raise ContainerError('Превышены ограничения архива')
         if name == INDEX and size > MAX_INDEX_SIZE:
             raise ContainerError('Индекс слишком велик')
