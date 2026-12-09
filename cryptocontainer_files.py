@@ -140,7 +140,6 @@ def _collect(paths):
         if key in names or key == INDEX.casefold():
             raise ContainerError(f'Конфликт имён: {name}')
         names.add(key)
-        # В архиве дополнительно присутствует запись индекса.
         if len(names) > MAX_FILES * 2:
             raise ContainerError('Слишком много записей архива')
         info = path.stat(follow_symlinks=False)
@@ -342,7 +341,6 @@ def _read_archive(data, fmt):
                         i.isdir(),
                         f.read if f else lambda n: b'',
                     )
-        # Набор строится один раз для всех проверок родительских путей.
         file_names = {name.casefold() for name in members}
         for name in seen:
             parts = name.split('/')
@@ -375,7 +373,6 @@ class OpenArchive:
 
     @_log_operation('Чтение индекса')
     def list_files(self):
-        # Интерфейс может сортировать и редактировать свой список.
         return [entry.copy() for entry in self._entries]
 
     @_log_operation('Восстановление')
@@ -475,7 +472,6 @@ def write_verified_container(path, container_bytes, verify):
             f.write(container_bytes)
             f.flush()
             os.fsync(f.fileno())
-        # Повторно читаем данные с диска и проверяем их до публикации контейнера.
         actual = read_container(temp)
         if actual != container_bytes:
             raise ContainerError('Ошибка проверки записанных данных')

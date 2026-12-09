@@ -29,7 +29,7 @@ class ReselectionTests(unittest.TestCase):
             edit.assert_not_called()
             with patch.object(c, 'MAX_TOTAL_SIZE', 2):
                 for answer in (None, []):
-                    self.assertIsNone(c.pack_with_reselection([a], lambda *_: answer))
+                    self.assertIsNone(c.pack_with_reselection([a], lambda *_, result=answer: result))
             self.assertEqual(a.read_bytes(), b'123')
 
     def test_unrelated_error_is_propagated(self):
