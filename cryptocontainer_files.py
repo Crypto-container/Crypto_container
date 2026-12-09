@@ -8,6 +8,7 @@ import json
 import logging
 import os
 import stat
+import sys
 import tarfile
 import tempfile
 import uuid
@@ -98,6 +99,13 @@ def _safe_name(name):
 
 def _check_no_link(path):
     path = Path(os.path.abspath(path))
+    # macOS размещает временные файлы под системными ссылками /var и /tmp.
+    # Подставляем только известную цель, затем проверяем и её, и все вложенные пути.
+    if sys.platform == 'darwin' and len(path.parts) > 2 and path.parts[1] in ('var', 'tmp'):
+        alias = Path('/') / path.parts[1]
+        target = Path('/private') / alias.name
+        if alias.is_symlink() and alias.parent / alias.readlink() == target:
+            path = target.joinpath(*path.parts[2:])
     # Ссылка в любом родительском каталоге может изменить назначение пути.
     for item in (path, *path.parents):
         try:
@@ -454,7 +462,7 @@ def read_container(path):
 def write_verified_container(path, container_bytes, verify):
     """verify(bytes) должен проверить аутентичность и вернуть именно True."""
     path = Path(os.path.abspath(path))
-    _check_no_link(path.parent)
+    _check_no_link(path)
     if path.exists():
         raise ContainerError('Контейнер уже существует')
     if not container_bytes or len(container_bytes) > MAX_CONTAINER_SIZE:
