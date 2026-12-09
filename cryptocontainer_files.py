@@ -107,7 +107,10 @@ def read_keyfile(path):
 def _collect(paths):
     files, dirs, names, seen_roots = [], set(), set(), set()
 
+    total_size = 0
+
     def visit(path, name):
+        nonlocal total_size
         _check_no_link(path)
         name = _safe_name(name)
         key = name.casefold()
@@ -117,12 +120,14 @@ def _collect(paths):
         # В архиве дополнительно присутствует запись индекса.
         if len(names) > MAX_FILES * 2:
             raise ContainerError('Слишком много записей архива')
-        mode = path.stat(follow_symlinks=False).st_mode
+        info = path.stat(follow_symlinks=False)
+        mode = info.st_mode
         if stat.S_ISDIR(mode):
             dirs.add(name)
             for child in sorted(path.iterdir(), key=lambda p: p.name):
                 visit(child, name + '/' + child.name)
         elif stat.S_ISREG(mode):
+            total_size += info.st_size
             files.append((path, name))
         else:
             raise ContainerError(f'Неподдерживаемый тип файла: {path}')
@@ -140,6 +145,11 @@ def _collect(paths):
         visit(path, path.name)
     if len(files) > MAX_FILES:
         raise ContainerError('Слишком много файлов')
+    if total_size > MAX_TOTAL_SIZE:
+        raise ContainerError(
+            f'Общий размер выбранных файлов: {total_size} байт. '
+            f'Превышение лимита: {total_size - MAX_TOTAL_SIZE} байт.'
+        )
     return files, dirs
 
 
