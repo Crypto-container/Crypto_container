@@ -22,6 +22,19 @@
 
 Проверка: `python -m unittest -v`.
 
+## Возврат к выбору файлов
+
+Для экрана создания контейнера Али вызывает `pack_with_reselection(paths, choose_again, archive_format)`.
+Если общий размер превышен, функция вызывает `choose_again(previous_paths, message)`.
+Интерфейс показывает сообщение, открывает прежний список для редактирования и возвращает обновлённые пути.
+Каждый новый выбор проверяется заново. При отмене обработчик возвращает `None` или пустой список.
+
+```python
+archive = pack_with_reselection(selected_paths, choose_again, archive_format)
+if archive is not None:
+    encrypt_and_save(archive, archive_format)
+```
+
 ## Просмотр и восстановление за одно открытие
 
 После расшифрования интерфейс может распаковать и проверить архив один раз.

@@ -49,6 +49,9 @@ def _log_operation(name):
             logger.info('%s: начало', name)
             try:
                 result = func(*args, **kwargs)
+            except SelectionTooLarge:
+                logger.info('%s: требуется изменить выбор файлов', name)
+                raise
             except Exception:
                 # Исключение может содержать имя или путь файла: в журнал его не пишем.
                 logger.warning('%s: ошибка', name)
@@ -63,6 +66,18 @@ def _log_operation(name):
 
 class ContainerError(ValueError):
     """Некорректные данные или небезопасная операция."""
+
+
+class SelectionTooLarge(ContainerError):
+    """Размер, известный на момент проверки, и минимальное превышение в байтах."""
+
+    def __init__(self, observed_bytes, *, during_read=False):
+        self.excess_bytes = observed_bytes - MAX_TOTAL_SIZE
+        amount = 'не менее ' if during_read else ''
+        super().__init__(
+            f'Общий размер выбранных файлов: {amount}{observed_bytes} байт. '
+            f'Превышение лимита: {amount}{self.excess_bytes} байт.'
+        )
 
 
 def _safe_name(name):
@@ -146,10 +161,7 @@ def _collect(paths):
     if len(files) > MAX_FILES:
         raise ContainerError('Слишком много файлов')
     if total_size > MAX_TOTAL_SIZE:
-        raise ContainerError(
-            f'Общий размер выбранных файлов: {total_size} байт. '
-            f'Превышение лимита: {total_size - MAX_TOTAL_SIZE} байт.'
-        )
+        raise SelectionTooLarge(total_size)
     return files, dirs
 
 
@@ -162,8 +174,10 @@ def _file_records(files):
         with path.open('rb') as source:
             size = os.fstat(source.fileno()).st_size
             if size > MAX_TOTAL_SIZE - total:
-                raise ContainerError('Превышен предел размера данных')
+                raise SelectionTooLarge(total + size, during_read=True)
             data = source.read(size + 1)
+        if total + len(data) > MAX_TOTAL_SIZE:
+            raise SelectionTooLarge(total + len(data), during_read=True)
         if len(data) != size:
             raise ContainerError('Размер файла изменился во время упаковки')
         total += size
@@ -205,6 +219,23 @@ def pack_files(paths, archive_format='zip'):
                 info.mode = 0o600
                 t.addfile(info, io.BytesIO(data))
     return out.getvalue()
+
+
+def pack_with_reselection(paths, choose_again, archive_format='zip') -> bytes | None:
+    """При превышении лимита запрашивает новый выбор у интерфейса. None — отмена."""
+    selection = tuple(paths)
+    while True:
+        try:
+            return pack_files(selection, archive_format)
+        except SelectionTooLarge as problem:
+            # Передаём интерфейсу сообщение без ссылки на буферы прерванной упаковки.
+            message = str(problem)
+        revised = choose_again(selection, message)
+        if revised is None:
+            return None
+        selection = tuple(revised)
+        if not selection:
+            return None
 
 
 def _validated_index(members):
