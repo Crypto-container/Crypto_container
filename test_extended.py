@@ -237,7 +237,9 @@ class FileOperationTests(unittest.TestCase):
                 with self.subTest(value=value):
                     dest = Path(td) / 'output'
                     with self.assertRaises(c.ContainerError):
-                        c.write_verified_container(dest, b'data', lambda _: value)
+                        c.write_verified_container(
+                            dest, b'data', lambda _, result=value: result
+                        )
                     self.assertEqual(list(Path(td).iterdir()), [])
 
     def test_restore_failure_rolls_back_created_files(self):
