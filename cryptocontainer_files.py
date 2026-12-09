@@ -16,10 +16,11 @@ import zlib
 from pathlib import Path
 
 INDEX = '.cryptocontainer-index.json'
-MAX_TOTAL_SIZE = 512 * 1024 * 1024
+MAX_TOTAL_SIZE = 1024 * 1024 * 1024
 MAX_FILES = 10000
 MAX_KEYFILE_SIZE = 16 * 1024 * 1024
-MAX_CONTAINER_SIZE = 600 * 1024 * 1024
+# Запас для индекса, заголовков архивов и метаданных криптомодуля.
+MAX_CONTAINER_SIZE = MAX_TOTAL_SIZE + 256 * 1024 * 1024
 MAX_INDEX_SIZE = 4 * 1024 * 1024
 FORMATS = ('zip', 'tar', 'tar.gz')
 
