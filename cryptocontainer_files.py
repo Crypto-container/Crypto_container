@@ -12,6 +12,7 @@ import tarfile
 import tempfile
 import uuid
 import zipfile
+import zlib
 from pathlib import Path
 
 INDEX = '.cryptocontainer-index.json'
@@ -201,7 +202,8 @@ def _validated_index(members):
     index = json.loads(index_data.decode('utf-8'))
     if (
         not isinstance(index, dict)
-        or index.get('version') != 1
+        or type(index.get('version')) is not int
+        or index['version'] != 1
         or not isinstance(index.get('files'), list)
     ):
         raise ContainerError('Неверный индекс')
@@ -307,6 +309,7 @@ def _read_archive(data, fmt):
         EOFError,
         tarfile.TarError,
         zipfile.BadZipFile,
+        zlib.error,
     ) as e:
         if isinstance(e, ContainerError):
             raise
