@@ -11,10 +11,18 @@ import sys        # Выход из программы при ошибке | ا�
 # ==========================================================
 
 # [ДАНЯ / دانيا] Криптография и контейнер | التشفير والحاوية
-# from crypto import encrypt_container, decrypt_container
+# from crypto import encrypt_container, decrypt_container, verify_container
 
-# [КИРИЛЛ / كيريل] Файлы и архивация | الملفات والضغط
-# from files import validate_path, pack_folder, unpack_folder, read_file_bytes, write_file_bytes
+# [КИРИЛЛ / كيريل] Файлы, архивация и запись | الملفات، الضغط، والكتابة
+# from files import (
+#     validate_path,
+#     pack_sources,          # упаковка нескольких файлов/папок в выбранный формат (zip/tar/tar.gz)
+#     unpack_container,      # распаковка всего архива или выборочных элементов по ID
+#     list_container_index,  # просмотр и поиск по индексу контейнера
+#     read_file_bytes,
+#     write_verified_container,
+#     delete_sources_safely,
+# )
 
 
 # Настройка логов (пароли и данные файлов сюда НЕ пишутся)
@@ -59,13 +67,8 @@ def generate_password(length=12):
 
     all_chars = string.ascii_letters + string.digits + SYMBOLS
 
-    # Генерируем, пока пароль не пройдёт проверку
-    # نولّد كلمة مرور حتى تنجح في فحص القوة
     while True:
-        password = ""
-        for _ in range(length):
-            password += secrets.choice(all_chars)
-
+        password = "".join(secrets.choice(all_chars) for _ in range(length))
         if check_password(password):
             return password
 
@@ -76,6 +79,15 @@ def ask_password(need_confirm=False, auto_generate=False):
         password = generate_password()
         print("Сгенерированный пароль (сохраните его!):", password)
         logging.info("Сгенерирован новый пароль.")
+
+        # Подтверждение сохранения пароля до создания контейнера
+        # تأكيد حفظ كلمة المرور قبل إنشاء الحاوية حتى لا تضيع
+        confirmed = input("Вы сохранили пароль? Введите 'y' для продолжения: ").strip().lower()
+        if confirmed != "y":
+            print("Операция отменена: пароль не подтверждён.")
+            logging.warning("Пользователь не подтвердил сохранение сгенерированного пароля.")
+            sys.exit(1)
+
         return password
 
     # Ввод пароля без отображения на экране | إدخال مخفي
@@ -90,8 +102,8 @@ def ask_password(need_confirm=False, auto_generate=False):
     if need_confirm:
         if not check_password(password):
             print("Внимание: пароль слабый (нужны 8+ символов, A-Z, a-z, 0-9 и символ).")
-            answer = input("Продолжить с этим паролем? (y/n): ")
-            if answer.lower() != "y":
+            answer = input("Продолжить с этим паролем? (y/n): ").strip().lower()
+            if answer != "y":
                 print("Операция отменена.")
                 sys.exit(1)
 
@@ -106,11 +118,12 @@ def ask_password(need_confirm=False, auto_generate=False):
 
 def run_pack(args):
     """Упаковка и шифрование | الضغط والتشفير"""
-    logging.info("Запуск pack, уровень защиты: %s", args.level)
+    logging.info("Запуск pack, формат: %s, уровень защиты: %s", args.format, args.level)
 
     try:
-        # 1. [КИРИЛЛ / كيريل] Проверка пути | التحقق من وجود المسار
-        validate_path(args.source)
+        # 1. [КИРИЛЛ / كيريل] Проверка всех выбранных путей | التحقق من وجود جميع المسارات
+        for src in args.sources:
+            validate_path(src)
 
         # 2. [АЛИ / علي] Получение пароля | أخذ كلمة المرور
         password = ask_password(need_confirm=True, auto_generate=args.generate)
@@ -121,16 +134,28 @@ def run_pack(args):
             validate_path(args.keyfile)
             keyfile_bytes = read_file_bytes(args.keyfile)
 
-        # 4. [КИРИЛЛ / كيريل] Упаковка папки в байты | ضغط المجلد إلى بايتات
-        print("Упаковка файлов...")
-        archive_bytes = pack_folder(args.source)
+        # 4. [КИРИЛЛ / كيريل] Упаковка файлов/папок в выбранный формат | ضغط العناصر بالصيغة المطلوبة
+        print(f"Упаковка ({args.format})...")
+        archive_bytes = pack_sources(args.sources, archive_format=args.format)
 
         # 5. [ДАНЯ / دانيا] Шифрование и сборка контейнера | التشفير وتكوين الحاوية
         print("Шифрование (уровень:", args.level, ")...")
-        container_bytes = encrypt_container(archive_bytes, password, args.level, keyfile_bytes)
+        container_bytes = encrypt_container(
+            archive_bytes,
+            password,
+            level=args.level,
+            keyfile_bytes=keyfile_bytes,
+        )
 
-        # 6. [КИРИЛЛ / كيريل] Сохранение файла на диск | حفظ الحاوية على الجهاز
-        write_file_bytes(args.output, container_bytes)
+        # 6. [КИРИЛЛ + ДАНЯ] Проверенная запись контейнера | كتابة الحاوية بعد التحقق
+        # Подставьте реальные аргументы write_verified_container и verify_container
+        write_verified_container(args.output, container_bytes)
+
+        # 7. [КИРИЛЛ / كيريل] Удаление исходников только по явному запросу после успеха
+        # حذف الملفات الأصلية فقط إذا طلب المستخدم ذلك وبعد نجاح الحفظ
+        if args.delete_source:
+            delete_sources_safely(args.sources)
+            logging.info("Исходные файлы удалены по запросу пользователя.")
 
         print("Готово! Контейнер сохранён:", args.output)
         logging.info("Команда pack завершена успешно.")
@@ -150,7 +175,7 @@ def run_pack(args):
 
 
 def run_unpack(args):
-    """Расшифровка и распаковка | فك التشفير والاستخراج"""
+    """Расшифровка, просмотр индекса или распаковка | فك التشفير، عرض الفهرس، أو الاستخراج"""
     logging.info("Запуск unpack.")
 
     try:
@@ -171,11 +196,24 @@ def run_unpack(args):
 
         # 5. [ДАНЯ / دانيا] Расшифровка и проверка пароля/AAD | فك التشفير والتحقق من السلامة
         print("Расшифровка...")
-        archive_bytes = decrypt_container(container_bytes, password, keyfile_bytes)
+        archive_bytes = decrypt_container(
+            container_bytes,
+            password,
+            keyfile_bytes=keyfile_bytes,
+        )
 
-        # 6. [КИРИЛЛ / كيريل] Распаковка в папку | استخراج الملفات للمجلد
+        # 6. [КИРИЛЛ / كيريل] Просмотр/поиск по индексу или распаковка | عرض الفهرس أو الاستخراج
+        if args.list_index or args.search:
+            list_container_index(archive_bytes, query=args.search)
+            logging.info("Выведен индекс контейнера.")
+            return
+
+        if not args.output:
+            print("Ошибка: укажите папку назначения через -o / --output.")
+            sys.exit(1)
+
         print("Распаковка...")
-        unpack_folder(archive_bytes, args.output)
+        unpack_container(archive_bytes, args.output, item_ids=args.ids)
 
         print("Готово! Файлы распакованы в:", args.output)
         logging.info("Команда unpack завершена успешно.")
@@ -185,8 +223,8 @@ def run_unpack(args):
         logging.error("Ошибка unpack: файл не найден.")
         sys.exit(1)
     except ValueError:
-        print("Ошибка: неверный пароль, keyfile или повреждённый контейнер.")
-        logging.error("Ошибка unpack: неверный пароль или повреждён файл.")
+        print("Ошибка: неверный пароль, keyfile, ID или повреждённый контейнер.")
+        logging.error("Ошибка unpack: ошибка значения / пароля / целостности.")
         sys.exit(1)
     except Exception as e:
         print("Ошибка при распаковке:", e)
@@ -196,28 +234,32 @@ def run_unpack(args):
 
 def main():
     """Главная функция: настройка команд консоли | الدالة الرئيسية لقراءة أوامر الكونسول"""
-    parser = argparse.ArgumentParser(description="Утилита для шифрования папок")
+    parser = argparse.ArgumentParser(description="Утилита для шифрования контейнеров")
     subparsers = parser.add_subparsers(dest="command", required=True)
 
     # Команда pack | أمر الضغط والتشفير
     pack_p = subparsers.add_parser("pack", help="Упаковать и зашифровать")
-    pack_p.add_argument("source", help="Папка или файл")
-    pack_p.add_argument("-o", "--output", required=True, help="Выходной файл")
+    pack_p.add_argument("sources", nargs="+", help="Один или несколько файлов/папок")
+    pack_p.add_argument("-o", "--output", required=True, help="Выходной файл контейнера")
+    pack_p.add_argument("-f", "--format", choices=["zip", "tar", "tar.gz"], default="zip")
     pack_p.add_argument("-l", "--level", choices=["fast", "normal", "paranoid"], default="normal")
     pack_p.add_argument("-g", "--generate", action="store_true", help="Сгенерировать пароль")
     pack_p.add_argument("-k", "--keyfile", default=None, help="Путь к keyfile (опционально)")
+    pack_p.add_argument("--delete-source", action="store_true", help="Удалить исходники после успеха")
 
-    # Команда unpack | أمر فك التشفير
+    # Команда unpack | أمر فك التشفير، الفهرس، والاستخراج
     unpack_p = subparsers.add_parser("unpack", help="Расшифровать и распаковать")
     unpack_p.add_argument("source", help="Файл контейнера")
-    unpack_p.add_argument("-o", "--output", required=True, help="Папка для распаковки")
+    unpack_p.add_argument("-o", "--output", default=None, help="Папка для распаковки")
     unpack_p.add_argument("-k", "--keyfile", default=None, help="Путь к keyfile (если был)")
+    unpack_p.add_argument("--list", dest="list_index", action="store_true", help="Показать индекс")
+    unpack_p.add_argument("--search", default=None, help="Поиск по индексу контейнера")
+    unpack_p.add_argument("--ids", nargs="+", default=None, help="Восстановить файлы по ID")
 
     # Команда genpass | أمر توليد كلمة مرور فقط
     gen_p = subparsers.add_parser("genpass", help="Сгенерировать пароль")
     gen_p.add_argument("-l", "--length", type=int, default=12, help="Длина пароля")
 
-    # Читаем команду и вызываем нужную функцию | نقرأ الأمر ونشغّل الدالة المناسبة
     args = parser.parse_args()
 
     if args.command == "pack":
@@ -230,4 +272,9 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except KeyboardInterrupt:
+        print("\nОперация прервана пользователем.")
+        logging.info("Работа прервана пользователем (KeyboardInterrupt).")
+        sys.exit(1)
