@@ -7,7 +7,6 @@ from cryptography.exceptions import InvalidTag
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.kdf.argon2 import Argon2id
 from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
-import nacl.bindings
 from nacl._sodium import ffi, lib
 
 
@@ -271,19 +270,30 @@ def paranoid_decrypt_data(encrypted_data, password, salt, nonce, data_name, secr
         wipe(key)
 
 
-#Идея - округлять данные до :4 либо + :4; взять константу XOR с длиной и результат в
-#(рас)скрытие размера данных, level_paranoid. Это гавно возможно не работает. Я пошел херачить paranoid.
-# Если честно, у меня проблемы с реализацией. Но у меня идея. Что если Кирилл будет генерить новый мусорный файл при шифровании?
-# Ну те именно в шифрованном контейнере окажется мусор
-def hide_len(data, salt):
-    pass
+#(рас)скрытие размера данных, level_paranoid.
+# Кирилл на отдыхе, буду я делать
+# Надо создать мусорный файл который позже будет положеен в контейнер
+def hide_len(len_container):
+    step = 0
+    while len_container > 0 and len_container % 1024 == 0:
+        step += 1
+        len_container //= 1024
+    junk_len = (len_container % 8 or 8) * (1024 ** step)
+    write_size = 10 * 1024 * 1024
+    with open('junk', 'wb') as f:
+        filment = 0
+        while filment < junk_len:
+            write_step = min(write_size, junk_len - filment)
+            f.write(os.urandom(write_step))
+            filment += write_step
 
 
-def de_hide_len(hid_len_data, salt):
-    pass
+def de_hide_len():
+    if os.path.exists('junk'):
+        os.remove('junk')
 
 
-#Keyfile: BLAKE2b-256 с ключом base_key от keyfile_data -> bytearray(32)
+#Keyfile: BLAKE2b-256 с ключом base_key и keyfile_data, затирание byetarray
 #Исходные буферы НЕ затираем, их владелец вызывающий
 def keyfile(base_key, keyfile_data):
     check_bytes(base_key, exact_len=32)
