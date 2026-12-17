@@ -2,6 +2,7 @@ import os
 import json
 import ctypes
 import sys
+from contextlib import contextmanager
 
 from cryptography.hazmat.primitives.ciphers.aead import ChaCha20Poly1305
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
@@ -68,19 +69,45 @@ def aad_maker(level, salt, nonce, iterations=None,data_name=None):
         raise ValueError('Слишком малое число итераций')
     check_bytes(salt, exact_len=16)
     check_bytes(nonce, exact_len=12)
-    aad_pack_dict = {'level': level, 'data_name': data_name, 'iterations': iterations, 'salt': salt.hex(), 'nonce': nonce.hex()}
-    aad_pack = json.dumps(aad_pack_dict, ensure_ascii=False).encode("utf-8")
-    return aad_pack
+    header = dict(level=level, salt=salt.hex(), nonce=nonce.hex())
+    return json.dumps(header, ensure_ascii=False, separators=(",", ":")).encode()
 
 
-def de_aad_maker(aad):
-    check_bytes(aad, exact_len=16)
-    aad_pack_dict = json.loads(aad.decode("utf-8"))
-    return aad_pack_dict['level'], aad_pack_dict['iterations'], aad_pack_dict['salt'], aad_pack_dict['nonce'], aad_pack_dict['data_name']
+def parse(aad, container_name=None):
+    check_bytes(aad)
+    if len(aad) > 4096:
+        raise ValueError('Слишком большой AAD')
+    try:
+        header = json.loads(aad.decode("utf-8"))
+        level = header["level"]
+        salt = bytes.fromhex(header["salt"])
+        nonce = bytes.fromhex(header["nonce"])
+        iterations = header.get("iterations")
+        data_name = header.get("data_name")
+        ideal_aad = aad_maker(level, salt, nonce, iterations, data_name)
+    except ValueError, KeyError, TypeError, RecursionError:
+        raise ValueError("Некорректный AAD")
+    if ideal_aad != aad:
+        raise ValueError("Изменён формат AAD")
+    if data_name is not None:
+        if container_name is None:
+            raise ValueError("Имя контейнера не совпадает")
+        if data_name != os.path.basename(container_name):
+            raise ValueError("Имя контейнера не совпадает")
+    return level, salt, nonce, iterations, data_name
+
+
+def de_aad_maker(aad, container_name=None):
+    result = []
+    for v in parse(aad, container_name):
+        if v is not None:
+            result.append(v)
+    return tuple(result)
 
 
 libsodium_check()
 def AES_NI_is_enabled():
+    libsodium_check()
     return lib.crypto_aead_aes256gcm_is_available() == 1
 
 
@@ -123,102 +150,93 @@ def wipe(buf):
 # Конец заимствования
 
 
-def check_password(password):
-    return True
-
-
-def fast_make_key(password, salt, iterations):
-    if not check_not_none(password):
-        raise ValueError('Пароль отстустрвует')
-    if not isinstance(password, str):
-        raise TypeError('Ошибка формата пароля')
-    check_bytes(salt, exact_len=16)
-    check_int(iterations, min_val=600000)
-    password_bytes = password.encode('utf-8')
-    kdf = PBKDF2HMAC(algorithm=hashes.SHA256(),
-                     length=32,
-                     salt=salt,
-                     iterations=iterations)
-    key = kdf.derive(password_bytes)
-    return key
-
-
-def normal_make_key(password, salt):
+def make_key(level, password, salt, iterations=3):
     if not check_not_none(password):
         raise ValueError('Пароль отстустрвует')
     if not isinstance(password, str):
         raise TypeError('Ошибка формата пароля')
     check_bytes(salt, exact_len=16)
     password_bytes = password.encode('utf-8')
-    kdf = Argon2id(
-        salt=salt,
-        length=32,
-        iterations=3,
-        lanes=4,
-        memory_cost=64 * 1024,
-        ad=None,
-        secret=None,
-    )
+    if level == 1:
+        kdf = PBKDF2HMAC(algorithm=hashes.SHA256(),
+                         length=32,
+                         salt=salt,
+                         iterations=iterations)
+    if level == 2:
+        kdf = Argon2id(
+            salt=salt,
+            length=32,
+            iterations=iterations,
+            lanes=4,
+            memory_cost=64 * 1024,
+            ad=None,
+            secret=None,
+        )
     key = kdf.derive(password_bytes)
     return key
 
 
-def paranoid_make_key(password, salt):
+def paranoid_make_key(password, salt, iterations=5):
     if not check_not_none(password):
         raise ValueError('Пароль отсутствует')
     if not isinstance(password, str):
         raise TypeError('Ошибка формата пароля')
     check_bytes(salt, exact_len=16)
-    password_bytes = password.encode('utf-8')
-    kdf = Argon2id(
-        salt=salt,
-        length=32,
-        iterations=5,
-        lanes=1,
-        memory_cost=512000,
-    )
-    base_key = bytearray(32)
+    kdf = Argon2id(salt=salt, length=32, iterations=iterations,
+                   lanes=1, memory_cost=512000)
+    base = bytearray(32)
+    buf = bytearray(password, "utf-8")
     try:
-        kdf.derive_into(password_bytes, base_key)
-        return keyfile(base_key)
+        kdf.derive_into(buf, base)
+        return base
+    except BaseException:
+        wipe(base)
+        raise
     finally:
-        wipe(base_key)
+        if buf is not password:
+            wipe(buf)
 
 
-def fast_crypt_data(data, password, data_name):
-    check_bytes(data, min_len=1)
-    check_password(password)
-    salt = os.urandom(16)
-    nonce = os.urandom(12)
-    key = fast_make_key(password, salt, iterations=600000)
-    chacha = ChaCha20Poly1305(key)
-    aad = aad_maker(level=1, data_name=data_name, salt=salt, nonce=nonce)
-    encrypted_bytes = chacha.encrypt(nonce, data, aad)
-    return {'crypted': encrypted_bytes, 'salt': salt, 'nonce': nonce}
+def cipher(level, password, salt, n):
+    if level == 1:
+        return ChaCha20Poly1305(make_key(level=1, password=password, salt=salt, iterations=n))
+    if level == 2:
+        return AESGCM(make_key(level=2, password=password, salt=salt, iterations=n))
+    raise ValueError("Некорректный уровеь шифрования")
 
 
-def normal_crypt_data(data, password, data_name, data_size):
-    check_bytes(data, min_len=1)
-    check_password(password)
-    salt = os.urandom(16)
-    nonce = os.urandom(12)
-    key = normal_make_key(password, salt=salt)
-    aesgcm = AESGCM(key)
-    aad = aad_maker(level=2, data_name=data_name, salt=salt, nonce=nonce)
-    encrypted_bytes = aesgcm.encrypt(nonce, data, aad)
-    return {'crypted': encrypted_bytes, 'salt': salt, 'nonce': nonce}
+def encrypt(data, password, level, iterations=None):
+    max_data_size(data)
+    salt, nonce = os.urandom(16), os.urandom(12)
+    aad = aad_maker(level, salt, nonce, iterations)
+    chipher = cipher(level, password, salt, iterations)
+    return {"crypted": chipher.encrypt(nonce, data, aad), "aad": aad}
 
 
-def paranoid_crypt_data(data, password, data_name):
-    check_bytes(data, min_len=1)
-    check_password(password)
+def session_key(password, salt, keyfile_data, iterations):
+    if not isinstance(keyfile_data, bytearray):
+        raise TypeError("Keyfile нужен только в bytearray")
+    check_bytes(keyfile_data, min_len=1)
+    base = paranoid_make_key(password, salt, iterations)
+    try:
+        key = keyfile(base, keyfile_data)
+    finally:
+        wipe(base)
+    try:
+        yield key
+    finally:
+        wipe(key)
+
+
+def paranoid_crypt_data(data, password, data_name, keyfile_data, iterations=None):
+    max_data_size(data)
+    check_bytes(data, min_len=16)
     if not AES_NI_is_enabled():
         raise RuntimeError('Paranoid недоступен: нет аппаратного AES (AES-NI)')
     salt = os.urandom(16)
     nonce = os.urandom(12)
     aad = aad_maker(level=3, data_name=data_name, salt=salt, nonce=nonce)
-    key = paranoid_make_key(password, salt)
-    try:
+    with session_key(password, salt, keyfile_data, iterations or 5) as key:
         crypted = bytearray(len(data) + 16)
         crypted_len = ffi.new("unsigned long long *")
         result = lib.crypto_aead_aes256gcm_encrypt(
@@ -228,35 +246,19 @@ def paranoid_crypt_data(data, password, data_name):
             ffi.NULL, c_buf(nonce), c_buf(key))
         if result != 0 or crypted_len[0] != len(crypted):
             raise RuntimeError('Ошибка шифрования AES-256-GCM')
-        return {'crypted': bytes(crypted), 'salt': salt, 'nonce': nonce}
-    finally:
-        wipe(key)
+        return {"crypted": bytes(crypted), "aad": aad}
 
 
-def fast_decrypt_data(encrypted_data, password, salt, nonce, data_name):
+def decrypt(encrypted_data, password, aad):
+    check_bytes(encrypted_data, min_len=17)
+    check_bytes(aad)
+    aad = bytes(aad)
+    level, salt, nonce, n, data_name = parse(aad, None)
+    chipher = cipher(level, password, salt, n)
     try:
-        check_bytes(encrypted_data, min_len=17)
-        check_bytes(nonce, exact_len=12)
-        key = fast_make_key(password, salt, iterations=600000)
-        chacha = ChaCha20Poly1305(key)
-        aad = aad_maker(level=1, data_name=data_name, salt=salt, nonce=nonce)
-        decrypted_bytes = chacha.decrypt(nonce, encrypted_data, aad)
-        return decrypted_bytes
+        return chipher.decrypt(nonce, encrypted_data, aad)
     except InvalidTag:
-        raise ValueError('Некорректные данные или данные повреждены')
-
-
-def normal_decrypt_data(encrypted_data, password, salt, nonce, data_name):
-    try:
-        check_bytes(encrypted_data, min_len=17)
-        check_bytes(nonce, exact_len=12)
-        key = normal_make_key(password, salt)
-        aesgcm = AESGCM(key)
-        aad = aad_maker(level=2, data_name=data_name, salt=salt, nonce=nonce)
-        decrypted_bytes = aesgcm.decrypt(nonce, encrypted_data, aad)
-        return decrypted_bytes
-    except InvalidTag:
-        raise ValueError('Некорректные данные или данные повреждены')
+        raise ValueError("Неверный пароль или файл поврежден")
 
 
 def paranoid_decrypt_data(encrypted_data, password, salt, nonce, data_name):
@@ -321,4 +323,5 @@ def keyfile(base_key, keyfile_data):
             raise RuntimeError('Ошибка хэширования keyfile')
     except BaseException:
         wipe(final_key)
+        raise
     return final_key
