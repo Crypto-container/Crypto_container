@@ -23,10 +23,10 @@ from container_io import (  # замените на реальное имя фа
 
 # --- Импорты из криптомодуля Димы ---
 from crypto_mod import (  # замените на реальное имя файла Димы при сборке
-    de_hide_len,
+    decrypt,
     fast_crypt_data,
     fast_decrypt_data,
-    hide_len,
+    hide_len_size,
     normal_crypt_data,
     normal_decrypt_data,
     paranoid_crypt_data,
@@ -41,6 +41,8 @@ LEVEL_NAMES = {
 }
 
 CONTAINER_HEADER_VERSION = 1
+CONTAINER_EXTENSIONS = (".cnt", ".bin", ".enc", ".vault", ".pkg")
+PARANOID_ROUND_NUM = 1
 
 
 def normalize_unicode(text: str) -> str:
@@ -80,7 +82,11 @@ def resolve_container_output_path(output: str | None, container_name: str | None
 
 def validate_keyfile_early(keyfile_path: str | None, level: int | None) -> str | None:
     """Проверяет обязательность и корректность keyfile до начала упаковки/распаковки."""
-    norm_path = normalize_unicode(keyfile_path.strip()) if keyfile_path and keyfile_path.strip() else None
+    norm_path = (
+        normalize_unicode(keyfile_path.strip())
+        if keyfile_path and keyfile_path.strip()
+        else None
+    )
     if level == 3 and not norm_path:
         raise ContainerError("Для уровня 3 (paranoid) обязательно укажите --keyfile до начала работы.")
     if norm_path:
@@ -140,6 +146,8 @@ def validate_password_for_level(password: str, level: int) -> tuple[bool, list[s
 
 def generate_password_for_level(level: int) -> str:
     """Генерирует пароль, гарантированно удовлетворяющий требованиям выбранного уровня."""
+    rng = secrets.SystemRandom()
+
     if level == 1:
         length, min_digits, min_upper, min_special = 12, 3, 1, 1
         special_pool = ["!", "@", "#"]
@@ -155,17 +163,16 @@ def generate_password_for_level(level: int) -> str:
     chars.extend(secrets.choice(string.ascii_uppercase) for _ in range(min_upper))
 
     if level == 3:
-        chosen_specials = secrets.sample(special_pool, k=min_special)
+        chosen_specials = rng.sample(special_pool, k=min_special)
         chars.extend(chosen_specials)
-        pool = string.ascii_letters + string.digits + "".join(special_pool)
     else:
         chars.extend(secrets.choice(special_pool) for _ in range(min_special))
-        pool = string.ascii_letters + string.digits + "".join(special_pool)
 
+    pool = string.ascii_letters + string.digits + "".join(special_pool)
     while len(chars) < length:
         chars.append(secrets.choice(pool))
 
-    secrets.SystemRandom().shuffle(chars)
+    rng.shuffle(chars)
     candidate = normalize_unicode("".join(chars))
     ok, _ = validate_password_for_level(candidate, level)
     if not ok:
@@ -232,9 +239,25 @@ def _encrypt_payload(
 
     if level == 1:
         res = fast_crypt_data(payload, password, data_name)
-    elif level == 2:
+        return {
+            "version": 1,
+            "level": level,
+            "data_name": data_name,
+            "salt": res["salt"].hex(),
+            "nonce": res["nonce"].hex(),
+            "crypted": res["crypted"].hex(),
+        }
+    if level == 2:
         res = normal_crypt_data(payload, password, data_name, len(payload))
-    elif level == 3:
+        return {
+            "version": 1,
+            "level": level,
+            "data_name": data_name,
+            "salt": res["salt"].hex(),
+            "nonce": res["nonce"].hex(),
+            "crypted": res["crypted"].hex(),
+        }
+    if level == 3:
         if not keyfile_path:
             raise ContainerError("Для уровня 3 (paranoid) необходимо указать --keyfile.")
         kf_buf = read_keyfile(normalize_unicode(keyfile_path))
@@ -243,17 +266,22 @@ def _encrypt_payload(
         finally:
             wipe(kf_buf)
             logger.debug("Буфер keyfile затёрт после шифрования.")
-    else:
-        raise ContainerError(f"Неизвестный уровень шифрования: {level}")
 
-    return {
-        "version": 1,
-        "level": level,
-        "data_name": data_name,
-        "salt": res["salt"].hex(),
-        "nonce": res["nonce"].hex(),
-        "crypted": res["crypted"].hex(),
-    }
+        meta = {
+            "version": 1,
+            "level": level,
+            "data_name": data_name,
+            "crypted": res["crypted"].hex(),
+        }
+        if "aad" in res and res["aad"] is not None:
+            meta["aad"] = bytes(res["aad"]).hex()
+        if "salt" in res and res["salt"] is not None:
+            meta["salt"] = bytes(res["salt"]).hex()
+        if "nonce" in res and res["nonce"] is not None:
+            meta["nonce"] = bytes(res["nonce"]).hex()
+        return meta
+
+    raise ContainerError(f"Неизвестный уровень шифрования: {level}")
 
 
 def _decrypt_payload(
@@ -269,22 +297,37 @@ def _decrypt_payload(
     level = envelope.get("level")
     data_name = normalize_unicode(envelope.get("data_name", "archive"))
     try:
-        salt = bytes.fromhex(envelope["salt"])
-        nonce = bytes.fromhex(envelope["nonce"])
         crypted = bytes.fromhex(envelope["crypted"])
     except (KeyError, TypeError, ValueError) as exc:
-        raise ContainerError("Повреждены параметры шифрования в контейнере.") from exc
+        raise ContainerError("Повреждены зашифрованные данные в контейнере.") from exc
 
+    plain: bytes | bytearray
     if level == 1:
+        try:
+            salt = bytes.fromhex(envelope["salt"])
+            nonce = bytes.fromhex(envelope["nonce"])
+        except (KeyError, TypeError, ValueError) as exc:
+            raise ContainerError("Повреждены salt/nonce в контейнере.") from exc
         plain = fast_decrypt_data(crypted, password, salt, nonce, data_name)
     elif level == 2:
+        try:
+            salt = bytes.fromhex(envelope["salt"])
+            nonce = bytes.fromhex(envelope["nonce"])
+        except (KeyError, TypeError, ValueError) as exc:
+            raise ContainerError("Повреждены salt/nonce в контейнере.") from exc
         plain = normal_decrypt_data(crypted, password, salt, nonce, data_name)
     elif level == 3:
         if not keyfile_path:
             raise ContainerError("Для уровня 3 (paranoid) необходимо указать --keyfile.")
         kf_buf = read_keyfile(normalize_unicode(keyfile_path))
         try:
-            plain = paranoid_decrypt_data(crypted, password, salt, nonce, data_name, kf_buf)
+            if "aad" in envelope and envelope["aad"]:
+                aad_bytes = bytes.fromhex(envelope["aad"])
+                plain = decrypt(crypted, password, aad_bytes)
+            else:
+                salt = bytes.fromhex(envelope["salt"])
+                nonce = bytes.fromhex(envelope["nonce"])
+                plain = paranoid_decrypt_data(crypted, password, salt, nonce, data_name)
         finally:
             wipe(kf_buf)
             logger.debug("Буфер keyfile затёрт после расшифрования.")
@@ -350,14 +393,63 @@ def _decode_container_bytes(container_bytes: bytes) -> tuple[str, dict]:
     return archive_format, crypto_meta
 
 
+def _snapshot_sources(paths: list[str]) -> dict[str, tuple[int, int]]:
+    """Фиксирует размер и время изменения источников для контроля изменений во время упаковки."""
+    snap: dict[str, tuple[int, int]] = {}
+    for raw in paths:
+        target = normalize_unicode(raw)
+        if os.path.isfile(target):
+            st = os.stat(target)
+            snap[os.path.abspath(target)] = (st.st_size, st.st_mtime_ns)
+        elif os.path.isdir(target):
+            for root, _, files in os.walk(target):
+                for name in files:
+                    fp = os.path.join(root, name)
+                    if os.path.isfile(fp):
+                        st = os.stat(fp)
+                        snap[os.path.abspath(fp)] = (st.st_size, st.st_mtime_ns)
+    return snap
+
+
+def _verify_sources_unchanged(
+    paths: list[str],
+    initial_snap: dict[str, tuple[int, int]],
+) -> list[str]:
+    """Возвращает список файлов источников, которые изменились или пропали после начала упаковки."""
+    changed: list[str] = []
+    for raw in paths:
+        target = normalize_unicode(raw)
+        if not os.path.lexists(target):
+            changed.append(target)
+            continue
+        if os.path.isfile(target):
+            abs_fp = os.path.abspath(target)
+            st = os.stat(target)
+            if initial_snap.get(abs_fp) != (st.st_size, st.st_mtime_ns):
+                changed.append(target)
+        elif os.path.isdir(target):
+            for root, _, files in os.walk(target):
+                for name in files:
+                    fp = os.path.join(root, name)
+                    abs_fp = os.path.abspath(fp)
+                    if not os.path.exists(fp):
+                        changed.append(fp)
+                        continue
+                    st = os.stat(fp)
+                    if initial_snap.get(abs_fp) != (st.st_size, st.st_mtime_ns):
+                        changed.append(fp)
+    return changed
+
+
 def _safe_delete_sources(
     paths: list[str],
+    allowed_abs_paths: set[str],
     protected_paths: set[str],
     logger: logging.Logger,
 ) -> tuple[list[str], list[str]]:
     """
-    Удаляет исходные файлы/папки после успешной проверки контейнера,
-    защищая контейнер и keyfile. Возвращает (удалённые, не_удалённые).
+    Удаляет только те источники, которые реально входили в итоговый выбор и не защищены.
+    Возвращает (удалённые, не_удалённые).
     """
     deleted: list[str] = []
     failed: list[str] = []
@@ -365,6 +457,12 @@ def _safe_delete_sources(
     for raw in paths:
         target = normalize_unicode(raw)
         abs_target = os.path.abspath(target)
+
+        if abs_target not in allowed_abs_paths:
+            logger.warning("Пропущен файл вне финального списка источников: %s", target)
+            failed.append(target)
+            continue
+
         if abs_target in protected_paths:
             logger.warning("Пропущено удаление защищённого пути: %s", target)
             failed.append(target)
@@ -381,8 +479,9 @@ def _safe_delete_sources(
                 for root, dirs, files in os.walk(target, topdown=False):
                     for name in files:
                         fp = os.path.join(root, name)
-                        if os.path.abspath(fp) in protected_paths:
-                            raise OSError("Внутри каталога найден защищённый файл")
+                        abs_fp = os.path.abspath(fp)
+                        if abs_fp in protected_paths or abs_fp not in allowed_abs_paths:
+                            raise OSError("Обнаружен незапланированный или защищённый файл")
                         os.remove(fp)
                     for name in dirs:
                         os.rmdir(os.path.join(root, name))
@@ -415,6 +514,8 @@ def run_pack(args: argparse.Namespace, logger: logging.Logger) -> int:
         return revised
 
     password = ask_password_for_pack(level=args.level, generate=args.generate, logger=logger)
+    initial_snap = _snapshot_sources(selection)
+
     archive_bytes = pack_with_reselection(
         selection,
         on_reselect,
@@ -425,10 +526,14 @@ def run_pack(args: argparse.Namespace, logger: logging.Logger) -> int:
         return 1
 
     used_sources = final_sources if final_sources is not None else selection
+    if final_sources is not None:
+        initial_snap = _snapshot_sources(used_sources)
 
+    junk_buf = bytearray()
     if args.level == 3:
-        hide_len(len(archive_bytes))
-        logger.debug("Создан файл маскировки длины для уровня paranoid.")
+        junk_len = hide_len_size(archive_bytes, PARANOID_ROUND_NUM)
+        junk_buf = bytearray(secrets.token_bytes(junk_len))
+        logger.debug("Вычислен размер маскировки длины (%d байт) для уровня paranoid.", junk_len)
 
     verified_ok = False
     try:
@@ -450,7 +555,7 @@ def run_pack(args: argparse.Namespace, logger: logging.Logger) -> int:
             try:
                 fmt, meta = _decode_container_bytes(actual_bytes)
                 decrypted_arch, _ = _decrypt_payload(meta, password, keyfile_path, logger)
-                return decrypted_arch == archive_bytes and fmt == args.format
+                return bool(decrypted_arch == archive_bytes and fmt == args.format)
             except Exception:
                 return False
 
@@ -458,44 +563,104 @@ def run_pack(args: argparse.Namespace, logger: logging.Logger) -> int:
         verified_ok = True
     finally:
         if args.level == 3:
-            de_hide_len()
+            wipe(junk_buf)
 
     if not verified_ok:
         raise ContainerError("Проверка контейнера не пройдена: исходные файлы не затронуты.")
 
     if args.delete_source:
-        confirm = normalize_unicode(
-            input(
-                f"Подтвердите удаление {len(used_sources)} выбранных источников после упаковки (y/n): "
+        modified_sources = _verify_sources_unchanged(used_sources, initial_snap)
+        if modified_sources:
+            logger.warning(
+                "Удаление отменено: исходные файлы изменились во время упаковки: %s",
+                ", ".join(modified_sources),
             )
-            .strip()
-            .lower()
-        )
-        if confirm in ("y", "yes", "д", "да"):
-            protected = {os.path.abspath(output_path)}
-            if keyfile_path:
-                protected.add(os.path.abspath(keyfile_path))
-            deleted, failed = _safe_delete_sources(used_sources, protected, logger)
-            logger.info("Удалено источников: %d", len(deleted))
-            if failed:
-                logger.warning("Не удалось удалить или пропущено (%d): %s", len(failed), ", ".join(failed))
         else:
-            logger.info("Удаление исходных файлов отменено пользователем.")
+            confirm = normalize_unicode(
+                input(
+                    f"Подтвердите удаление {len(used_sources)} выбранных источников после упаковки (y/n): "
+                )
+                .strip()
+                .lower()
+            )
+            if confirm in ("y", "yes", "д", "да"):
+                allowed_abs = {os.path.abspath(p) for p in used_sources}
+                for p in list(allowed_abs):
+                    if os.path.isdir(p):
+                        for root, dirs, files in os.walk(p):
+                            for name in files:
+                                allowed_abs.add(os.path.abspath(os.path.join(root, name)))
+                            for name in dirs:
+                                allowed_abs.add(os.path.abspath(os.path.join(root, name)))
+
+                protected = {os.path.abspath(output_path)}
+                if keyfile_path:
+                    protected.add(os.path.abspath(keyfile_path))
+
+                deleted, failed = _safe_delete_sources(used_sources, allowed_abs, protected, logger)
+                logger.info("Удалено источников: %d", len(deleted))
+                if failed:
+                    logger.warning(
+                        "Не удалось удалить или пропущено (%d): %s", len(failed), ", ".join(failed)
+                    )
+            else:
+                logger.info("Удаление исходных файлов отменено пользователем.")
 
     logger.info("Контейнер '%s' успешно создан и проверен: %s", container_label, output_path)
     return 0
 
 
-def _select_ids_by_numbers(entries: list[dict], raw_numbers: list[str]) -> list[str]:
+def _pick_container_interactive(search_dir: str = ".") -> str:
+    """Находит контейнеры в указанном каталоге и предлагает выбрать один по номеру."""
+    norm_dir = normalize_unicode(search_dir or ".")
+    if not os.path.isdir(norm_dir):
+        raise ContainerError(f"Каталог не найден: {norm_dir}")
+
+    candidates: list[str] = []
+    for entry in sorted(os.listdir(norm_dir)):
+        full_path = os.path.join(norm_dir, entry)
+        if not os.path.isfile(full_path):
+            continue
+        if entry.lower().endswith(CONTAINER_EXTENSIONS) or "." not in entry:
+            candidates.append(full_path)
+
+    if not candidates:
+        raise ContainerError(f"В каталоге '{norm_dir}' не найдено подходящих контейнеров.")
+
+    print(f"Доступные контейнеры в '{norm_dir}':")
+    for idx, path in enumerate(candidates, start=1):
+        print(f"  {idx}. {os.path.basename(path)} ({path})")
+
+    while True:
+        choice = normalize_unicode(input("Выберите номер контейнера (или Enter для отмены): ").strip())
+        if not choice:
+            raise ContainerError("Выбор контейнера отменён пользователем.")
+        if choice.isdigit():
+            num = int(choice)
+            if 1 <= num <= len(candidates):
+                return candidates[num - 1]
+        print(f"Введите число от 1 до {len(candidates)}.")
+
+
+def _select_ids_by_numbers(
+    entries: list[dict],
+    raw_numbers: list[str],
+    scoped_entries: list[dict] | None = None,
+) -> list[str]:
+    """
+    Переводит порядковые номера (1..N) в ID файлов.
+    Если передан scoped_entries (например, результаты --search), нумерация идёт по ним.
+    """
+    pool = scoped_entries if scoped_entries is not None else entries
     selected: list[str] = []
     seen_ids: set[str] = set()
     for token in raw_numbers:
         if not token.isdigit():
             raise ContainerError(f"Некорректный порядковый номер файла: {token}")
         idx = int(token)
-        if idx < 1 or idx > len(entries):
-            raise ContainerError(f"Порядковый номер вне диапазона (1..{len(entries)}): {idx}")
-        file_id = entries[idx - 1]["id"]
+        if idx < 1 or idx > len(pool):
+            raise ContainerError(f"Порядковый номер вне диапазона (1..{len(pool)}): {idx}")
+        file_id = pool[idx - 1]["id"]
         if file_id not in seen_ids:
             seen_ids.add(file_id)
             selected.append(file_id)
@@ -503,7 +668,16 @@ def _select_ids_by_numbers(entries: list[dict], raw_numbers: list[str]) -> list[
 
 
 def run_unpack(args: argparse.Namespace, logger: logging.Logger) -> int:
-    container_path = normalize_unicode(args.container)
+    if args.select_container or not args.container:
+        search_dir = (
+            args.container
+            if args.container and os.path.isdir(normalize_unicode(args.container))
+            else "."
+        )
+        container_path = normalize_unicode(_pick_container_interactive(search_dir))
+    else:
+        container_path = normalize_unicode(args.container)
+
     output_dir = normalize_unicode(args.output_dir)
     search_query = normalize_unicode(args.search) if args.search is not None else None
     keyfile_path = validate_keyfile_early(args.keyfile, None)
@@ -519,18 +693,22 @@ def run_unpack(args: argparse.Namespace, logger: logging.Logger) -> int:
     archive_format, enc_meta = _decode_container_bytes(raw_container)
     archive_bytes, _ = _decrypt_payload(enc_meta, password, keyfile_path, logger)
 
-    # Разбираем архив один раз через OpenArchive без повторного прохода
     opened = OpenArchive(archive_bytes, archive_format)
     entries = opened.list_files()
 
+    active_view_entries: list[dict] | None = None
+
     if search_query:
         found = search_files(entries, search_query)
+        active_view_entries = found
         for pos, item in enumerate(found, start=1):
             print(f"{pos}. {item['id']} | {item['path']} | {item['size']} B")
         if not args.list_index and not args.ids and not args.index_nums and not args.extract:
             return 0
 
     if args.list_index:
+        if active_view_entries is None:
+            active_view_entries = entries
         for pos, item in enumerate(entries, start=1):
             print(f"{pos}. {item['id']} | {item['path']} | {item['size']} B")
         if not args.ids and not args.index_nums and not args.extract:
@@ -538,7 +716,11 @@ def run_unpack(args: argparse.Namespace, logger: logging.Logger) -> int:
 
     selected_ids: list[str] | None = None
     if args.index_nums:
-        selected_ids = _select_ids_by_numbers(entries, args.index_nums)
+        selected_ids = _select_ids_by_numbers(
+            entries,
+            args.index_nums,
+            scoped_entries=active_view_entries,
+        )
     elif args.ids:
         selected_ids = [normalize_unicode(x) for x in args.ids]
 
@@ -573,7 +755,12 @@ def build_parser() -> argparse.ArgumentParser:
     pack_p.add_argument("--delete-source", action="store_true", help="Удалить исходники после успеха")
 
     unpack_p = subparsers.add_parser("unpack", help="Просмотр индекса, поиск и распаковка")
-    unpack_p.add_argument("container", help="Путь к контейнеру")
+    unpack_p.add_argument("container", nargs="?", default=None, help="Путь к контейнеру или каталог")
+    unpack_p.add_argument(
+        "--select-container",
+        action="store_true",
+        help="Выбрать существующий контейнер из списка",
+    )
     unpack_p.add_argument("-d", "--output-dir", default="unpacked", help="Папка назначения")
     unpack_p.add_argument("--list", dest="list_index", action="store_true", help="Показать индекс")
     unpack_p.add_argument("--search", default=None, help="Поиск по индексу")
@@ -582,7 +769,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--index-nums",
         nargs="+",
         default=None,
-        help="Порядковые номера файлов из индекса (1, 2, ...)",
+        help="Порядковые номера файлов из списка/поиска (1, 2, ...)",
     )
     unpack_p.add_argument("--extract", action="store_true", help="Распаковать архив")
 
