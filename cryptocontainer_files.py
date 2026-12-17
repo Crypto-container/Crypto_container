@@ -8,6 +8,7 @@ import json
 import logging
 import os
 import stat
+import struct
 import sys
 import tarfile
 import tempfile
@@ -24,6 +25,8 @@ MAX_KEYFILE_SIZE = 16 * 1024 * 1024
 MAX_CONTAINER_SIZE = MAX_TOTAL_SIZE + 256 * 1024 * 1024
 MAX_INDEX_SIZE = 4 * 1024 * 1024
 FORMATS = ('zip', 'tar', 'tar.gz')
+JUNK_ID = 'Junk'
+_JUNK_TRAILER = struct.Struct('>4sQ')
 
 RESERVED_NAMES = frozenset(
     {
@@ -137,7 +140,36 @@ def create_junk(size: int) -> dict:
         raise TypeError('Размер junk должен быть целым числом')
     if not 0 <= size <= MAX_TOTAL_SIZE:
         raise ContainerError('Размер junk должен быть от 0 до 1 ГиБ')
-    return {'id': 'junk', 'size': size, 'data': os.urandom(size)}
+    return {'id': JUNK_ID, 'size': size, 'data': os.urandom(size)}
+
+
+def add_junk(archive: bytes, junk_size: int) -> bytes:
+    """До шифрования paranoid: архив | случайные байты | Junk | длина заполнения."""
+    if not isinstance(archive, bytes) or not archive:
+        raise ContainerError('Ожидается непустой архив в bytes')
+    if type(junk_size) is not int:
+        raise TypeError('Размер junk должен быть целым числом')
+    if len(archive) + junk_size + _JUNK_TRAILER.size > MAX_TOTAL_SIZE:
+        raise ContainerError('Архив с заполнением превышает лимит paranoid в 1 ГиБ')
+    block = create_junk(junk_size)
+    trailer = _JUNK_TRAILER.pack(block['id'].encode('ascii'), block['size'])
+    return b''.join((archive, block['data'], trailer))
+
+
+def remove_junk(payload: bytes | bytearray) -> bytes | bytearray:
+    """После проверки тега paranoid вернуть архив. Изменяемый буфер обрезается на месте."""
+    if not isinstance(payload, (bytes, bytearray)):
+        raise TypeError('Ожидаются расшифрованные байты')
+    if not _JUNK_TRAILER.size < len(payload) <= MAX_TOTAL_SIZE:
+        raise ContainerError('Неверный размер блока paranoid')
+    ident, size = _JUNK_TRAILER.unpack_from(payload, len(payload) - _JUNK_TRAILER.size)
+    end = len(payload) - _JUNK_TRAILER.size - size
+    if ident != JUNK_ID.encode('ascii') or end <= 0:
+        raise ContainerError('Повреждён служебный блок Junk')
+    if isinstance(payload, bytearray):
+        del payload[end:]
+        return payload
+    return payload[:end]
 
 
 def _collect(paths):
