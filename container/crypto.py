@@ -329,8 +329,6 @@ def paranoid_decrypt_data(encrypted_data, password, aad, container_name, keyfile
     salt = header['salt']
     nonce = header['nonce']
     n = header['iterations']
-    if level == 3:
-        raise ValueError('Для уровня 3 используйте paranoid_decrypt_data')
     if level != 3:
         raise ValueError("Неверный режим")
     with session_key(password, salt, keyfile_data, n or 5) as key:
