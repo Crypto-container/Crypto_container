@@ -13,7 +13,7 @@ from cryptography.hazmat.primitives.kdf.argon2 import Argon2id
 from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
 from nacl._sodium import ffi, lib
 
-lock_warned = False
+_lock_warned = False
 
 
 def libsodium_check():
@@ -42,6 +42,8 @@ def check_not_none(value):
 def check_bytes(value, exact_len=None, min_len=None):
     if not check_not_none(value):
         raise ValueError('Параметр отсутствует')
+    if isinstance(value, bool):
+        raise ValueError('Объект булевое а не число')
     if not isinstance(value, (bytes, bytearray)):
         raise TypeError('Ошибка формата параметра')
     if exact_len is not None and len(value) != exact_len:
@@ -62,7 +64,7 @@ def check_int(value, min_val=None):
 
 
 def aad_maker(level, salt, nonce, iterations=None, data_name=None):
-    if level not in (1, 2, 3) or isinstance(level, int):
+    if level not in (1, 2, 3) or not isinstance(level, int):
         raise ValueError('Неверная сложность шифрования')
     if iterations is not None:
         if not isinstance(iterations, int):
@@ -84,12 +86,17 @@ def aad_maker(level, salt, nonce, iterations=None, data_name=None):
             raise ValueError('Для paranoid обязательно имя контейнера')
         if data_name != os.path.basename(data_name):
             raise ValueError('Имя контейнера должно быть именем файла, не путём')
+        if len(data_name.encode('utf-8')) > 255:
+            raise ValueError('Имя контейнера слишком длинное')
         header['data_name'] = data_name
     elif data_name is not None:
         raise ValueError('Имя контейнера допустимо только для уровня 3')
     if iterations is not None:
         header['iterations'] = iterations
-    return json.dumps(header, ensure_ascii=False, separators=(",", ":")).encode()
+    aad = json.dumps(header, ensure_ascii=False, separators=(",", ":")).encode()
+    if len(aad) > 4096:
+        raise ValueError('Слишком большой AAD')
+    return aad
 
 
 def parse(aad, container_name=None):
@@ -113,15 +120,14 @@ def parse(aad, container_name=None):
             raise ValueError("Имя контейнера не совпадает")
         if data_name != os.path.basename(container_name):
             raise ValueError("Имя контейнера не совпадает")
-    return level, salt, nonce, iterations, data_name
+    return {'level': level, 'salt': salt, 'nonce': nonce,
+        'iterations': iterations, 'data_name': data_name}
 
 
 def de_aad_maker(aad, container_name=None):
-    result = []
-    for v in parse(aad, container_name):
-        if v is not None:
-            result.append(v)
-    return tuple(result)
+    level, salt, nonce, iterations, data_name = parse(aad, container_name)
+    return {'level': level, 'salt': salt, 'nonce': nonce,
+            'iterations': iterations, 'data_name': data_name}
 
 
 libsodium_check()
