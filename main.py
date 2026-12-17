@@ -6,6 +6,7 @@ import os
 import secrets
 import string
 import sys
+import unicodedata
 
 # --- Импорты из модуля Кирилла ---
 from container_io import (  # замените на реальное имя файла Кирилла при сборке
@@ -13,7 +14,6 @@ from container_io import (  # замените на реальное имя фа
     FORMATS,
     OpenArchive,
     SelectionTooLarge,
-    list_files,
     pack_with_reselection,
     read_container,
     read_keyfile,
@@ -40,6 +40,54 @@ LEVEL_NAMES = {
     3: "paranoid (уровень 3)",
 }
 
+CONTAINER_HEADER_VERSION = 1
+
+
+def normalize_unicode(text: str) -> str:
+    """Приводит строки (например, 'й' и 'и + ˘') к единой форме NFC."""
+    return unicodedata.normalize("NFC", text)
+
+
+def resolve_container_output_path(output: str | None, container_name: str | None) -> str:
+    """Формирует итоговый путь контейнера с учётом --name и -o/--output."""
+    clean_name = (
+        normalize_unicode(container_name.strip())
+        if container_name and container_name.strip()
+        else None
+    )
+    clean_output = (
+        normalize_unicode(output.strip()) if output and output.strip() else None
+    )
+
+    if clean_name:
+        if os.path.basename(clean_name) != clean_name or "/" in clean_name or "\\" in clean_name:
+            raise ContainerError("Имя контейнера не должно содержать разделители пути.")
+        if clean_name in (".", ".."):
+            raise ContainerError("Недопустимое имя контейнера.")
+
+        if clean_output:
+            if os.path.isdir(clean_output) or clean_output.endswith(("/", "\\")):
+                return os.path.join(clean_output, clean_name)
+            parent_dir = os.path.dirname(clean_output)
+            return os.path.join(parent_dir, clean_name) if parent_dir else clean_name
+        return clean_name
+
+    if clean_output:
+        return clean_output
+
+    raise ContainerError("Необходимо указать имя контейнера (--name) или путь вывода (-o/--output).")
+
+
+def validate_keyfile_early(keyfile_path: str | None, level: int | None) -> str | None:
+    """Проверяет обязательность и корректность keyfile до начала упаковки/распаковки."""
+    norm_path = normalize_unicode(keyfile_path.strip()) if keyfile_path and keyfile_path.strip() else None
+    if level == 3 and not norm_path:
+        raise ContainerError("Для уровня 3 (paranoid) обязательно укажите --keyfile до начала работы.")
+    if norm_path:
+        kf = read_keyfile(norm_path)
+        wipe(kf)
+    return norm_path
+
 
 def setup_logging(verbose: bool = False) -> logging.Logger:
     logger = logging.getLogger("crypto_container_cli")
@@ -54,10 +102,11 @@ def setup_logging(verbose: bool = False) -> logging.Logger:
 
 def validate_password_for_level(password: str, level: int) -> tuple[bool, list[str]]:
     """
-    Уровень 1 (fast): минимум 8 символов, 3 цифры, 1 заглавная буква, 1 спецсимвол.
-    Уровень 2 (normal): минимум 12 символов, 3 цифры, 1 заглавная буква, 1 спецсимвол.
-    Уровень 3 (paranoid): минимум 16 символов, 6 цифр, 2 заглавные буквы, 2 разных спецсимвола.
+    Уровень 1 (fast): >= 8 символов, >= 3 цифр, >= 1 заглавная, >= 1 спецсимвол.
+    Уровень 2 (normal): >= 12 символов, >= 3 цифр, >= 1 заглавная, >= 1 спецсимвол.
+    Уровень 3 (paranoid): >= 16 символов, >= 6 цифр, >= 2 заглавные, >= 2 разных спецсимвола.
     """
+    password = normalize_unicode(password)
     if level not in (1, 2, 3):
         return False, [f"неизвестный уровень шифрования: {level}"]
 
@@ -90,12 +139,13 @@ def validate_password_for_level(password: str, level: int) -> tuple[bool, list[s
 
 
 def generate_password_for_level(level: int) -> str:
+    """Генерирует пароль, гарантированно удовлетворяющий требованиям выбранного уровня."""
     if level == 1:
         length, min_digits, min_upper, min_special = 12, 3, 1, 1
-        special_pool = ["!"]
+        special_pool = ["!", "@", "#"]
     elif level == 2:
         length, min_digits, min_upper, min_special = 16, 4, 2, 2
-        special_pool = ["@", "#"]
+        special_pool = ["!", "@", "#", "$"]
     else:
         length, min_digits, min_upper, min_special = 24, 6, 3, 3
         special_pool = ["!", "@", "#", "$", "%", "^", "&", "*"]
@@ -105,17 +155,22 @@ def generate_password_for_level(level: int) -> str:
     chars.extend(secrets.choice(string.ascii_uppercase) for _ in range(min_upper))
 
     if level == 3:
-        chars.extend(secrets.sample(special_pool, k=min_special))
+        chosen_specials = secrets.sample(special_pool, k=min_special)
+        chars.extend(chosen_specials)
         pool = string.ascii_letters + string.digits + "".join(special_pool)
     else:
         chars.extend(secrets.choice(special_pool) for _ in range(min_special))
-        pool = string.ascii_letters + string.digits + special_pool[0]
+        pool = string.ascii_letters + string.digits + "".join(special_pool)
 
     while len(chars) < length:
         chars.append(secrets.choice(pool))
 
     secrets.SystemRandom().shuffle(chars)
-    return "".join(chars)
+    candidate = normalize_unicode("".join(chars))
+    ok, _ = validate_password_for_level(candidate, level)
+    if not ok:
+        return generate_password_for_level(level)
+    return candidate
 
 
 def ask_password_for_pack(level: int, generate: bool, logger: logging.Logger) -> str:
@@ -124,7 +179,9 @@ def ask_password_for_pack(level: int, generate: bool, logger: logging.Logger) ->
         pwd = generate_password_for_level(level)
         print(f"Сгенерированный пароль ({label}): {pwd}")
         while True:
-            ans = input("Вы сохранили этот пароль в надёжном месте? (y/n): ").strip().lower()
+            ans = normalize_unicode(
+                input("Вы сохранили этот пароль в надёжном месте? (y/n): ").strip().lower()
+            )
             if ans in ("y", "yes", "д", "да"):
                 return pwd
             if ans in ("n", "no", "н", "нет"):
@@ -132,7 +189,7 @@ def ask_password_for_pack(level: int, generate: bool, logger: logging.Logger) ->
             print("Введите 'y' или 'n'.")
 
     while True:
-        pwd = getpass.getpass(f"Введите пароль ({label}): ")
+        pwd = normalize_unicode(getpass.getpass(f"Введите пароль ({label}): "))
         if not pwd:
             print("Ошибка: пароль не может быть пустым.")
             continue
@@ -140,7 +197,7 @@ def ask_password_for_pack(level: int, generate: bool, logger: logging.Logger) ->
         if not ok:
             print(f"Пароль не подходит для уровня {level}: {', '.join(errors)}.")
             continue
-        pwd2 = getpass.getpass("Повторите пароль: ")
+        pwd2 = normalize_unicode(getpass.getpass("Повторите пароль: "))
         if pwd != pwd2:
             print("Ошибка: пароли не совпадают.")
             continue
@@ -148,14 +205,18 @@ def ask_password_for_pack(level: int, generate: bool, logger: logging.Logger) ->
         return pwd
 
 
-def _choose_sources_again(current_selection: tuple[str, ...], message: str) -> list[str] | None:
+def _choose_sources_again(
+    current_selection: tuple[str, ...], message: str
+) -> list[str] | None:
     print(f"\nВнимание: {message}")
     print("Текущий выбор:", ", ".join(current_selection))
     while True:
-        raw = input("Введите новые пути через пробел или оставьте пустым для отмены: ").strip()
+        raw = normalize_unicode(
+            input("Введите новые пути через пробел или оставьте пустым для отмены: ").strip()
+        )
         if not raw:
             return None
-        return raw.split()
+        return [normalize_unicode(item) for item in raw.split()]
 
 
 def _encrypt_payload(
@@ -166,6 +227,9 @@ def _encrypt_payload(
     keyfile_path: str | None,
     logger: logging.Logger,
 ) -> dict:
+    password = normalize_unicode(password)
+    data_name = normalize_unicode(data_name)
+
     if level == 1:
         res = fast_crypt_data(payload, password, data_name)
     elif level == 2:
@@ -173,7 +237,7 @@ def _encrypt_payload(
     elif level == 3:
         if not keyfile_path:
             raise ContainerError("Для уровня 3 (paranoid) необходимо указать --keyfile.")
-        kf_buf = read_keyfile(keyfile_path)
+        kf_buf = read_keyfile(normalize_unicode(keyfile_path))
         try:
             res = paranoid_crypt_data(payload, password, data_name, kf_buf)
         finally:
@@ -198,11 +262,18 @@ def _decrypt_payload(
     keyfile_path: str | None,
     logger: logging.Logger,
 ) -> tuple[bytes, int]:
+    password = normalize_unicode(password)
+    if not isinstance(envelope, dict):
+        raise ContainerError("Некорректный блок криптографических метаданных.")
+
     level = envelope.get("level")
-    data_name = envelope.get("data_name", "archive")
-    salt = bytes.fromhex(envelope["salt"])
-    nonce = bytes.fromhex(envelope["nonce"])
-    crypted = bytes.fromhex(envelope["crypted"])
+    data_name = normalize_unicode(envelope.get("data_name", "archive"))
+    try:
+        salt = bytes.fromhex(envelope["salt"])
+        nonce = bytes.fromhex(envelope["nonce"])
+        crypted = bytes.fromhex(envelope["crypted"])
+    except (KeyError, TypeError, ValueError) as exc:
+        raise ContainerError("Повреждены параметры шифрования в контейнере.") from exc
 
     if level == 1:
         plain = fast_decrypt_data(crypted, password, salt, nonce, data_name)
@@ -211,7 +282,7 @@ def _decrypt_payload(
     elif level == 3:
         if not keyfile_path:
             raise ContainerError("Для уровня 3 (paranoid) необходимо указать --keyfile.")
-        kf_buf = read_keyfile(keyfile_path)
+        kf_buf = read_keyfile(normalize_unicode(keyfile_path))
         try:
             plain = paranoid_decrypt_data(crypted, password, salt, nonce, data_name, kf_buf)
         finally:
@@ -228,121 +299,252 @@ def _decrypt_payload(
     return bytes(plain), level
 
 
-def _encode_container_bytes(archive_bytes: bytes, archive_format: str, enc_meta: dict) -> bytes:
+def _encode_container_bytes(
+    archive_format: str,
+    enc_meta: dict,
+    container_name: str | None = None,
+) -> bytes:
+    """
+    Сохраняет только заголовок и зашифрованные данные (без незашифрованной копии архива).
+    """
     header_obj = {
+        "header_version": CONTAINER_HEADER_VERSION,
         "archive_format": archive_format,
+        "container_name": normalize_unicode(container_name) if container_name else None,
         "crypto": enc_meta,
     }
     header_raw = json.dumps(header_obj, ensure_ascii=False).encode("utf-8")
-    return len(header_raw).to_bytes(4, "big") + header_raw + archive_bytes
+    return len(header_raw).to_bytes(4, "big") + header_raw
 
 
-def _decode_container_bytes(container_bytes: bytes) -> tuple[str, dict, bytes]:
-    if len(container_bytes) < 4:
-        raise ContainerError("Повреждённый контейнер.")
+def _decode_container_bytes(container_bytes: bytes) -> tuple[str, dict]:
+    """Проверяет структуру и версию заголовка контейнера и извлекает метаданные."""
+    if not isinstance(container_bytes, (bytes, bytearray)) or len(container_bytes) < 4:
+        raise ContainerError("Контейнер повреждён или имеет некорректный размер.")
+
     header_len = int.from_bytes(container_bytes[:4], "big")
-    end_header = 4 + header_len
-    if end_header > len(container_bytes):
-        raise ContainerError("Некорректный заголовок контейнера.")
-    header_raw = container_bytes[4:end_header]
-    archive_bytes = container_bytes[end_header:]
-    header_obj = json.loads(header_raw.decode("utf-8"))
-    return header_obj["archive_format"], header_obj["crypto"], archive_bytes
+    if header_len <= 0 or 4 + header_len > len(container_bytes):
+        raise ContainerError("Некорректная длина заголовка контейнера.")
+
+    header_raw = container_bytes[4 : 4 + header_len]
+    try:
+        header_obj = json.loads(header_raw.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise ContainerError("Повреждён заголовок контейнера.") from exc
+
+    if not isinstance(header_obj, dict):
+        raise ContainerError("Неверная структура заголовка контейнера.")
+
+    version = header_obj.get("header_version")
+    if type(version) is not int or version != CONTAINER_HEADER_VERSION:
+        raise ContainerError(f"Неподдерживаемая версия заголовка контейнера: {version}")
+
+    archive_format = header_obj.get("archive_format")
+    if archive_format not in FORMATS:
+        raise ContainerError("Неизвестный формат архива в заголовке контейнера.")
+
+    crypto_meta = header_obj.get("crypto")
+    if not isinstance(crypto_meta, dict):
+        raise ContainerError("Отсутствуют криптографические метаданные в заголовке.")
+
+    return archive_format, crypto_meta
 
 
-def _delete_paths(paths: list[str], logger: logging.Logger) -> None:
+def _safe_delete_sources(
+    paths: list[str],
+    protected_paths: set[str],
+    logger: logging.Logger,
+) -> tuple[list[str], list[str]]:
+    """
+    Удаляет исходные файлы/папки после успешной проверки контейнера,
+    защищая контейнер и keyfile. Возвращает (удалённые, не_удалённые).
+    """
+    deleted: list[str] = []
+    failed: list[str] = []
+
     for raw in paths:
-        if os.path.isfile(raw) or os.path.islink(raw):
-            os.remove(raw)
-        elif os.path.isdir(raw):
-            for root, dirs, files in os.walk(raw, topdown=False):
-                for name in files:
-                    os.remove(os.path.join(root, name))
-                for name in dirs:
-                    os.rmdir(os.path.join(root, name))
-            os.rmdir(raw)
-        logger.debug("Удалён источник: %s", raw)
+        target = normalize_unicode(raw)
+        abs_target = os.path.abspath(target)
+        if abs_target in protected_paths:
+            logger.warning("Пропущено удаление защищённого пути: %s", target)
+            failed.append(target)
+            continue
+
+        if not os.path.lexists(target):
+            failed.append(target)
+            continue
+
+        try:
+            if os.path.isfile(target) or os.path.islink(target):
+                os.remove(target)
+            elif os.path.isdir(target):
+                for root, dirs, files in os.walk(target, topdown=False):
+                    for name in files:
+                        fp = os.path.join(root, name)
+                        if os.path.abspath(fp) in protected_paths:
+                            raise OSError("Внутри каталога найден защищённый файл")
+                        os.remove(fp)
+                    for name in dirs:
+                        os.rmdir(os.path.join(root, name))
+                os.rmdir(target)
+            deleted.append(target)
+        except OSError as exc:
+            logger.warning("Не удалось удалить '%s': %s", target, exc)
+            failed.append(target)
+
+    return deleted, failed
 
 
 def run_pack(args: argparse.Namespace, logger: logging.Logger) -> int:
+    keyfile_path = validate_keyfile_early(args.keyfile, args.level)
+    output_path = resolve_container_output_path(args.output, args.name)
+    container_label = (
+        normalize_unicode(args.name.strip())
+        if args.name and args.name.strip()
+        else os.path.basename(output_path)
+    )
+
+    selection: list[str] = [normalize_unicode(s) for s in args.sources]
+    final_sources: list[str] | None = None
+
+    def on_reselect(current_sel: tuple[str, ...], msg: str) -> list[str] | None:
+        nonlocal final_sources
+        revised = _choose_sources_again(current_sel, msg)
+        if revised is not None:
+            final_sources = [normalize_unicode(x) for x in revised]
+        return revised
+
     password = ask_password_for_pack(level=args.level, generate=args.generate, logger=logger)
     archive_bytes = pack_with_reselection(
-        args.sources,
-        lambda sel, msg: _choose_sources_again(sel, msg),
+        selection,
+        on_reselect,
         archive_format=args.format,
     )
     if archive_bytes is None:
         logger.info("Упаковка отменена пользователем.")
         return 1
 
+    used_sources = final_sources if final_sources is not None else selection
+
     if args.level == 3:
         hide_len(len(archive_bytes))
         logger.debug("Создан файл маскировки длины для уровня paranoid.")
 
+    verified_ok = False
     try:
         enc_meta = _encrypt_payload(
             payload=archive_bytes,
             password=password,
             level=args.level,
-            data_name=os.path.basename(args.output),
-            keyfile_path=args.keyfile,
+            data_name=container_label,
+            keyfile_path=keyfile_path,
             logger=logger,
         )
-        container_bytes = _encode_container_bytes(archive_bytes, args.format, enc_meta)
+        container_bytes = _encode_container_bytes(
+            archive_format=args.format,
+            enc_meta=enc_meta,
+            container_name=container_label,
+        )
 
         def verify_container(actual_bytes: bytes) -> bool:
             try:
-                fmt, meta, arch = _decode_container_bytes(actual_bytes)
-                decrypted_arch, _ = _decrypt_payload(meta, password, args.keyfile, logger)
-                return decrypted_arch == arch and fmt == args.format
+                fmt, meta = _decode_container_bytes(actual_bytes)
+                decrypted_arch, _ = _decrypt_payload(meta, password, keyfile_path, logger)
+                return decrypted_arch == archive_bytes and fmt == args.format
             except Exception:
                 return False
 
-        write_verified_container(args.output, container_bytes, verify_container)
+        write_verified_container(output_path, container_bytes, verify_container)
+        verified_ok = True
     finally:
         if args.level == 3:
             de_hide_len()
 
-    if args.delete_source:
-        _delete_paths(args.sources, logger)
+    if not verified_ok:
+        raise ContainerError("Проверка контейнера не пройдена: исходные файлы не затронуты.")
 
-    logger.info("Контейнер успешно создан и проверен: %s", args.output)
+    if args.delete_source:
+        confirm = normalize_unicode(
+            input(
+                f"Подтвердите удаление {len(used_sources)} выбранных источников после упаковки (y/n): "
+            )
+            .strip()
+            .lower()
+        )
+        if confirm in ("y", "yes", "д", "да"):
+            protected = {os.path.abspath(output_path)}
+            if keyfile_path:
+                protected.add(os.path.abspath(keyfile_path))
+            deleted, failed = _safe_delete_sources(used_sources, protected, logger)
+            logger.info("Удалено источников: %d", len(deleted))
+            if failed:
+                logger.warning("Не удалось удалить или пропущено (%d): %s", len(failed), ", ".join(failed))
+        else:
+            logger.info("Удаление исходных файлов отменено пользователем.")
+
+    logger.info("Контейнер '%s' успешно создан и проверен: %s", container_label, output_path)
     return 0
 
 
+def _select_ids_by_numbers(entries: list[dict], raw_numbers: list[str]) -> list[str]:
+    selected: list[str] = []
+    seen_ids: set[str] = set()
+    for token in raw_numbers:
+        if not token.isdigit():
+            raise ContainerError(f"Некорректный порядковый номер файла: {token}")
+        idx = int(token)
+        if idx < 1 or idx > len(entries):
+            raise ContainerError(f"Порядковый номер вне диапазона (1..{len(entries)}): {idx}")
+        file_id = entries[idx - 1]["id"]
+        if file_id not in seen_ids:
+            seen_ids.add(file_id)
+            selected.append(file_id)
+    return selected
+
+
 def run_unpack(args: argparse.Namespace, logger: logging.Logger) -> int:
-    if not os.path.exists(args.container):
-        logger.error("Файл контейнера не найден: %s", args.container)
-        return 1
+    container_path = normalize_unicode(args.container)
+    output_dir = normalize_unicode(args.output_dir)
+    search_query = normalize_unicode(args.search) if args.search is not None else None
+    keyfile_path = validate_keyfile_early(args.keyfile, None)
 
-    password = getpass.getpass("Введите пароль контейнера: ")
+    if not os.path.exists(container_path):
+        raise ContainerError(f"Файл контейнера не найден: {container_path}")
+
+    password = normalize_unicode(getpass.getpass("Введите пароль контейнера: "))
     if not password:
-        logger.error("Пароль не может быть пустым.")
-        return 1
+        raise ContainerError("Пароль не может быть пустым.")
 
-    raw_container = read_container(args.container)
-    archive_format, enc_meta, _ = _decode_container_bytes(raw_container)
-    archive_bytes, _ = _decrypt_payload(enc_meta, password, args.keyfile, logger)
+    raw_container = read_container(container_path)
+    archive_format, enc_meta = _decode_container_bytes(raw_container)
+    archive_bytes, _ = _decrypt_payload(enc_meta, password, keyfile_path, logger)
 
+    # Разбираем архив один раз через OpenArchive без повторного прохода
     opened = OpenArchive(archive_bytes, archive_format)
-    entries = list_files(archive_bytes, archive_format)
+    entries = opened.list_files()
 
-    if args.search:
-        found = search_files(entries, args.search)
-        for item in found:
-            print(f"{item['id']} | {item['path']} | {item['size']} B")
-        if not args.list_index and not args.ids and not args.extract:
+    if search_query:
+        found = search_files(entries, search_query)
+        for pos, item in enumerate(found, start=1):
+            print(f"{pos}. {item['id']} | {item['path']} | {item['size']} B")
+        if not args.list_index and not args.ids and not args.index_nums and not args.extract:
             return 0
 
     if args.list_index:
-        for item in entries:
-            print(f"{item['id']} | {item['path']} | {item['size']} B")
-        if not args.ids and not args.extract:
+        for pos, item in enumerate(entries, start=1):
+            print(f"{pos}. {item['id']} | {item['path']} | {item['size']} B")
+        if not args.ids and not args.index_nums and not args.extract:
             return 0
 
-    if args.ids or args.extract or (not args.list_index and not args.search):
-        restored = opened.restore_files(args.output_dir, selected_ids=args.ids)
-        logger.info("Восстановлено файлов: %d -> %s", len(restored), args.output_dir)
+    selected_ids: list[str] | None = None
+    if args.index_nums:
+        selected_ids = _select_ids_by_numbers(entries, args.index_nums)
+    elif args.ids:
+        selected_ids = [normalize_unicode(x) for x in args.ids]
+
+    if selected_ids is not None or args.extract or (not args.list_index and not search_query):
+        restored = opened.restore_files(output_dir, selected_ids=selected_ids)
+        logger.info("Восстановлено файлов: %d -> %s", len(restored), output_dir)
 
     return 0
 
@@ -356,7 +558,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     pack_p = subparsers.add_parser("pack", help="Упаковать и зашифровать файлы/папки")
     pack_p.add_argument("sources", nargs="+", help="Файлы или папки")
-    pack_p.add_argument("-o", "--output", required=True, help="Путь к контейнеру")
+    pack_p.add_argument("-o", "--output", default=None, help="Путь к контейнеру или целевой каталог")
+    pack_p.add_argument("-n", "--name", default=None, help="Имя контейнера, заданное пользователем")
     pack_p.add_argument("-f", "--format", choices=FORMATS, default="zip", help="Формат архива")
     pack_p.add_argument(
         "-l",
@@ -375,6 +578,12 @@ def build_parser() -> argparse.ArgumentParser:
     unpack_p.add_argument("--list", dest="list_index", action="store_true", help="Показать индекс")
     unpack_p.add_argument("--search", default=None, help="Поиск по индексу")
     unpack_p.add_argument("--ids", nargs="+", default=None, help="ID файлов для восстановления")
+    unpack_p.add_argument(
+        "--index-nums",
+        nargs="+",
+        default=None,
+        help="Порядковые номера файлов из индекса (1, 2, ...)",
+    )
     unpack_p.add_argument("--extract", action="store_true", help="Распаковать архив")
 
     return parser
@@ -395,14 +604,18 @@ def main() -> int:
         print("\nОперация прервана пользователем.")
         return 130
     except SelectionTooLarge as exc:
-        logger.error(str(exc))
+        logger.error("Ошибка размера выбора: %s", exc)
         return 1
     except ContainerError as exc:
-        logger.error(str(exc))
+        logger.error("Ошибка контейнера/валидации: %s", exc)
+        return 1
+    except OSError as exc:
+        logger.error("Ошибка файловой системы: %s", exc)
         return 1
     except Exception as exc:
-        logger.error("Ошибка выполнения: %s", exc)
+        logger.error("Критическая или криптографическая ошибка: %s", exc)
         return 1
 
 
 if __name__ == "__main__":
+    sys.exit(main())
