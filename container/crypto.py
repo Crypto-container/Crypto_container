@@ -3,6 +3,7 @@ import json
 import ctypes
 import sys
 from contextlib import contextmanager
+import warnings
 
 from cryptography.hazmat.primitives.ciphers.aead import ChaCha20Poly1305
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
@@ -11,6 +12,8 @@ from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.kdf.argon2 import Argon2id
 from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
 from nacl._sodium import ffi, lib
+
+lock_warned = False
 
 
 def libsodium_check():
@@ -145,17 +148,25 @@ def os_lock(buf, lock=True):
 
 
 def lock_memory(buf):
+    global _lock_warned
     try:
-        return os_lock(buf, lock=True)
+        ok = os_lock(buf, lock=True)
     except Exception:
-        return False
+        ok = False
+    if not ok and not _lock_warned:          # предупреждаем один раз, а не молчим
+        _lock_warned = True
+        warnings.warn(
+            'mlock/VirtualLock не удался (лимит RLIMIT_MEMLOCK?), '
+            'ключевые буферы могут попасть в swap',
+            RuntimeWarning, stacklevel=2)
+    return ok
 
 
 def c_buf(buf):
     return ffi.from_buffer("unsigned char[]", buf)
 
 
-def wipe(buf):
+def wipe(buf, unlock=True):
     if buf is None:
         return
     if not isinstance(buf, bytearray):
@@ -163,6 +174,11 @@ def wipe(buf):
     if len(buf) == 0:
         return
     lib.sodium_memzero(c_buf(buf), len(buf))
+    if unlock:
+        try:
+            os_lock(buf, lock=False)
+        except Exception:
+            pass
 # Конец заимствования
 
 
@@ -204,16 +220,21 @@ def paranoid_make_key(password, salt, iterations=5):
     kdf = Argon2id(salt=salt, length=32, iterations=iterations,
                    lanes=1, memory_cost=512000)
     base = bytearray(32)
-    buf = bytearray(password, "utf-8")
+    lock_memory(base)
     try:
-        kdf.derive_into(buf, base)
-        return base
+        pw = password.encode('utf-8')
+        buf = bytearray(len(pw))
+        lock_memory(buf)
+        try:
+            buf[:] = pw
+            del pw
+            kdf.derive_into(buf, base)
+            return base
+        finally:
+            wipe(buf)
     except BaseException:
         wipe(base)
         raise
-    finally:
-        if buf is not password:
-            wipe(buf)
 
 
 def cipher(level, password, salt, n):
@@ -242,6 +263,7 @@ def session_key(password, salt, keyfile_data, iterations):
         key = keyfile(base, keyfile_data)
     finally:
         wipe(base)
+    lock_memory(key)
     try:
         yield key
     finally:
@@ -312,22 +334,21 @@ def paranoid_decrypt_data(encrypted_data, password, aad, container_name, keyfile
             raise
 
 
-def hide_len_size(data, round_num):
+def hide_len_size(data, round_num, max_total=2 ** 30):
     check_bytes(data, min_len=1)
     check_int(round_num, min_val=1)
+    if round_num > 1024:
+        raise ValueError('Число округления вне диапазона слишком большое')
     len_container = len(data)
     step = 1
     while len_container >= step * 1024:
         step *= 1024
-    new_len = len_container // step
-    digs = len(str(new_len))
-    stepen = max(0, digs - 2)
+    stepen = max(0, len(str(len_container // step)) - 2)
     step_bytes = round_num * (10 ** stepen) * step
     rest = len_container % step_bytes
-    if rest == 0:
-        junk_len = step_bytes
-    if rest > 0:
-        junk_len = step_bytes - rest
+    junk_len = step_bytes if rest == 0 else step_bytes - rest
+    if len_container + junk_len > max_total:
+        raise ValueError('Паддинг превышает лимит размера контейнера')
     return junk_len
 
 
@@ -339,6 +360,7 @@ def keyfile(base_key, keyfile_data):
     if len(keyfile_data) > 2 ** 30:
         raise ValueError('Keyfile слишком большой')
     final_key = bytearray(32)
+    lock_memory(final_key)
     try:
         result = lib.crypto_generichash_blake2b_salt_personal(
             c_buf(final_key), 32,
