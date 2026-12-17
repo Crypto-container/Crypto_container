@@ -127,6 +127,19 @@ def read_keyfile(path):
     return data
 
 
+def create_junk(size: int) -> dict:
+    """Создаёт безымянный блок заполнения в памяти. Размер задаётся в байтах.
+
+    Вызывающий код добавляет data после архива перед шифрованием.
+    Блок не является файлом архива и не включается в индекс.
+    """
+    if type(size) is not int:
+        raise TypeError('Размер junk должен быть целым числом')
+    if not 0 <= size <= MAX_TOTAL_SIZE:
+        raise ContainerError('Размер junk должен быть от 0 до 1 ГиБ')
+    return {'id': 'junk', 'size': size, 'data': os.urandom(size)}
+
+
 def _collect(paths):
     files, dirs, names, seen_roots = [], set(), set(), set()
 
