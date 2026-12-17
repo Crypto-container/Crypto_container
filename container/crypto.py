@@ -58,18 +58,21 @@ def check_int(value, min_val=None):
     return True
 
 
-def aad_maker(level, salt, nonce, iterations=None,data_name=None):
-    if not check_not_none(level):
-        raise ValueError('Режим не указан')
-    if level not in [1, 2, 3]:
+def aad_maker(level, salt, nonce, iterations=None, data_name=None):
+    if level not in (1, 2, 3):
         raise ValueError('Неверная сложность шифрования')
-    if not check_not_none(data_name):
-        raise ValueError('Название не указано')
-    if iterations != None and iterations < 600000:
-        raise ValueError('Слишком малое число итераций')
+    if iterations is not None:
+        if (level == 1 and 600000 < iterations < 2000000) or (level == 2 and 3 < iterations < 10) or (level == 3 and 5 < iterations < 5):
+            raise ValueError('Недопустимое число итераций для выбранного уровня')
     check_bytes(salt, exact_len=16)
     check_bytes(nonce, exact_len=12)
-    header = dict(level=level, salt=salt.hex(), nonce=nonce.hex())
+    header = {'level': level, 'salt': salt.hex(), 'nonce': nonce.hex()}
+    if level == 3 and not data_name:
+        raise ValueError('Для paranoid обязательно имя контейнера')
+    if iterations is not None:
+        header['iterations'] = iterations  # Исправлена опечатка
+    if data_name is not None:
+        header['data_name'] = data_name
     return json.dumps(header, ensure_ascii=False, separators=(",", ":")).encode()
 
 
@@ -85,7 +88,7 @@ def parse(aad, container_name=None):
         iterations = header.get("iterations")
         data_name = header.get("data_name")
         ideal_aad = aad_maker(level, salt, nonce, iterations, data_name)
-    except ValueError, KeyError, TypeError, RecursionError:
+    except (ValueError, KeyError, TypeError, RecursionError):
         raise ValueError("Некорректный AAD")
     if ideal_aad != aad:
         raise ValueError("Изменён формат AAD")
@@ -199,10 +202,10 @@ def paranoid_make_key(password, salt, iterations=5):
 
 def cipher(level, password, salt, n):
     if level == 1:
-        return ChaCha20Poly1305(make_key(level=1, password=password, salt=salt, iterations=n))
+        return ChaCha20Poly1305(make_key(level=1, password=password, salt=salt, iterations=n or 600000))
     if level == 2:
-        return AESGCM(make_key(level=2, password=password, salt=salt, iterations=n))
-    raise ValueError("Некорректный уровеь шифрования")
+        return AESGCM(make_key(level=2, password=password, salt=salt, iterations=n or 3))
+    raise ValueError("Для уровня 3 используйте paranoid_crypt_data")
 
 
 def encrypt(data, password, level, iterations=None):
@@ -213,6 +216,7 @@ def encrypt(data, password, level, iterations=None):
     return {"crypted": chipher.encrypt(nonce, data, aad), "aad": aad}
 
 
+@contextmanager
 def session_key(password, salt, keyfile_data, iterations):
     if not isinstance(keyfile_data, bytearray):
         raise TypeError("Keyfile нужен только в bytearray")
@@ -230,12 +234,12 @@ def session_key(password, salt, keyfile_data, iterations):
 
 def paranoid_crypt_data(data, password, data_name, keyfile_data, iterations=None):
     max_data_size(data)
-    check_bytes(data, min_len=16)
+    check_bytes(data)
     if not AES_NI_is_enabled():
         raise RuntimeError('Paranoid недоступен: нет аппаратного AES (AES-NI)')
     salt = os.urandom(16)
     nonce = os.urandom(12)
-    aad = aad_maker(level=3, data_name=data_name, salt=salt, nonce=nonce)
+    aad = aad_maker(level=3, salt=salt, nonce=nonce, iterations=iterations, data_name=data_name)
     with session_key(password, salt, keyfile_data, iterations or 5) as key:
         crypted = bytearray(len(data) + 16)
         crypted_len = ffi.new("unsigned long long *")
@@ -261,29 +265,31 @@ def decrypt(encrypted_data, password, aad):
         raise ValueError("Неверный пароль или файл поврежден")
 
 
-def paranoid_decrypt_data(encrypted_data, password, salt, nonce, data_name):
+def paranoid_decrypt_data(encrypted_data, password, aad, container_name, keyfile_data):
     check_bytes(encrypted_data, min_len=17)
-    check_bytes(salt, exact_len=16)
-    check_bytes(nonce, exact_len=12)
+    check_bytes(aad)
     if not AES_NI_is_enabled():
         raise RuntimeError('Paranoid недоступен: нет аппаратного AES (AES-NI)')
-    aad = aad_maker(level=3, data_name=data_name, salt=salt, nonce=nonce)
-    key = paranoid_make_key(password, salt)
-    decrypted = bytearray(len(encrypted_data) - 16)
-    try:
-        decrypted_len = ffi.new("unsigned long long *")
-        result = lib.crypto_aead_aes256gcm_decrypt(
-            c_buf(decrypted), decrypted_len,
-            ffi.NULL,
-            c_buf(encrypted_data), len(encrypted_data),
-            c_buf(aad), len(aad),
-            c_buf(nonce), c_buf(key))
-        if result != 0:
+    aad_bytes = bytes(aad)
+    level, salt, nonce, n, data_name = parse(aad_bytes, container_name)
+    if level != 3:
+        raise ValueError("Неверный режим")
+    with session_key(password, salt, keyfile_data, n or 5) as key:
+        decrypted = bytearray(len(encrypted_data) - 16)
+        try:
+            decrypted_len = ffi.new("unsigned long long *")
+            result = lib.crypto_aead_aes256gcm_decrypt(
+                c_buf(decrypted), decrypted_len,
+                ffi.NULL,
+                c_buf(encrypted_data), len(encrypted_data),
+                c_buf(aad_bytes), len(aad_bytes),
+                c_buf(nonce), c_buf(key))
+            if result != 0:
+                raise ValueError('Некорректные данные или данные повреждены')
+            return decrypted
+        except BaseException:
             wipe(decrypted)
-            raise ValueError('Некорректные данные или данные повреждены')
-        return decrypted
-    finally:
-        wipe(key)
+            raise
 
 
 def hide_len_size(data, round_num):
