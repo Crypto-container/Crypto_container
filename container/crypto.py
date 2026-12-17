@@ -121,7 +121,7 @@ def parse(aad, container_name=None):
         if data_name != os.path.basename(container_name):
             raise ValueError("Имя контейнера не совпадает")
     return {'level': level, 'salt': salt, 'nonce': nonce,
-        'iterations': iterations, 'data_name': data_name}
+            'iterations': iterations, 'data_name': data_name}
 
 
 def de_aad_maker(aad, container_name=None):
@@ -129,6 +129,8 @@ def de_aad_maker(aad, container_name=None):
 
 
 libsodium_check()
+
+
 def AES_NI_is_enabled():
     libsodium_check()
     return lib.crypto_aead_aes256gcm_is_available() == 1
@@ -157,7 +159,7 @@ def lock_memory(buf):
         ok = os_lock(buf, lock=True)
     except Exception:
         ok = False
-    if not ok and not _lock_warned:          # предупреждаем один раз, а не молчим
+    if not ok and not _lock_warned:  # предупреждаем один раз, а не молчим
         _lock_warned = True
         warnings.warn(
             'mlock/VirtualLock не удался (лимит RLIMIT_MEMLOCK?), '
@@ -183,6 +185,8 @@ def wipe(buf, unlock=True):
             os_lock(buf, lock=False)
         except Exception:
             pass
+
+
 # Конец заимствования
 
 
@@ -203,6 +207,7 @@ def make_key(level, password, salt, iterations=None):
                          salt=salt,
                          iterations=iterations)
     if level == 2:
+        check_int(iterations, min_val=3)
         kdf = Argon2id(
             salt=salt,
             length=32,
@@ -247,7 +252,7 @@ def cipher(level, password, salt, n):
         return ChaCha20Poly1305(make_key(level=1, password=password, salt=salt, iterations=n or 600000))
     if level == 2:
         return AESGCM(make_key(level=2, password=password, salt=salt, iterations=n or 3))
-    raise ValueError("Для уровня 3 используйте paranoid_crypt_data")
+    raise ValueError("Для уровня paranoid используйте paranoid_crypt_data")
 
 
 def encrypt(data, password, level, iterations=None):
@@ -308,7 +313,7 @@ def decrypt(encrypted_data, password, aad):
     nonce = header['nonce']
     n = header['iterations']
     if level == 3:
-        raise ValueError('Для уровня 3 используйте paranoid_decrypt_data')
+        raise ValueError('Для уровня paranoid используйте paranoid_decrypt_data')
     chipher = cipher(level, password, salt, n)
     try:
         return chipher.decrypt(nonce, encrypted_data, aad)
