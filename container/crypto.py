@@ -42,8 +42,6 @@ def check_not_none(value):
 def check_bytes(value, exact_len=None, min_len=None):
     if not check_not_none(value):
         raise ValueError('Параметр отсутствует')
-    if isinstance(value, bool):
-        raise ValueError('Объект булевое а не число')
     if not isinstance(value, (bytes, bytearray)):
         raise TypeError('Ошибка формата параметра')
     if exact_len is not None and len(value) != exact_len:
@@ -56,6 +54,8 @@ def check_bytes(value, exact_len=None, min_len=None):
 def check_int(value, min_val=None):
     if not check_not_none(value):
         raise ValueError('Параметр отсутствует')
+    if isinstance(value, bool):
+        raise ValueError('Объект булевое а не число')
     if not isinstance(value, int):
         raise TypeError('Параметр не число')
     if min_val is not None and value < min_val:
@@ -64,7 +64,7 @@ def check_int(value, min_val=None):
 
 
 def aad_maker(level, salt, nonce, iterations=None, data_name=None):
-    if level not in (1, 2, 3) or not isinstance(level, int):
+    if level not in (1, 2, 3) or not isinstance(level, int) or isinstance(level, bool):
         raise ValueError('Неверная сложность шифрования')
     if iterations is not None:
         if not isinstance(iterations, int):
@@ -125,9 +125,7 @@ def parse(aad, container_name=None):
 
 
 def de_aad_maker(aad, container_name=None):
-    level, salt, nonce, iterations, data_name = parse(aad, container_name)
-    return {'level': level, 'salt': salt, 'nonce': nonce,
-            'iterations': iterations, 'data_name': data_name}
+    return parse(aad, container_name)
 
 
 libsodium_check()
@@ -193,6 +191,7 @@ def make_key(level, password, salt, iterations=None):
         raise ValueError('Пароль отстустрвует')
     if not isinstance(password, str):
         raise TypeError('Ошибка формата пароля')
+    check_int(level)
     check_bytes(salt, exact_len=16)
     password_bytes = password.encode('utf-8')
     if level != 1 and level != 2:
@@ -303,7 +302,13 @@ def decrypt(encrypted_data, password, aad):
     if len(encrypted_data) - 16 > 2 ** 30:
         raise ValueError('слишком большой набор данных')
     aad = bytes(aad)
-    level, salt, nonce, n, data_name = parse(aad, None)
+    header = parse(aad, None)
+    level = header['level']
+    salt = header['salt']
+    nonce = header['nonce']
+    n = header['iterations']
+    if level == 3:
+        raise ValueError('Для уровня 3 используйте paranoid_decrypt_data')
     chipher = cipher(level, password, salt, n)
     try:
         return chipher.decrypt(nonce, encrypted_data, aad)
@@ -319,7 +324,13 @@ def paranoid_decrypt_data(encrypted_data, password, aad, container_name, keyfile
     aad_bytes = bytes(aad)
     if len(encrypted_data) - 16 > 2 ** 30:
         raise ValueError('слишком большой набор данных')
-    level, salt, nonce, n, data_name = parse(aad_bytes, container_name)
+    header = parse(aad, container_name)
+    level = header['level']
+    salt = header['salt']
+    nonce = header['nonce']
+    n = header['iterations']
+    if level == 3:
+        raise ValueError('Для уровня 3 используйте paranoid_decrypt_data')
     if level != 3:
         raise ValueError("Неверный режим")
     with session_key(password, salt, keyfile_data, n or 5) as key:
