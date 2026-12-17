@@ -23,10 +23,10 @@ from container_io import (  # замените на реальное имя фа
 
 # --- Импорты из криптомодуля Димы ---
 from crypto_mod import (  # замените на реальное имя файла Димы при сборке
-    de_hide_len,
+    decrypt,
     fast_crypt_data,
     fast_decrypt_data,
-    hide_len,
+    hide_len_size,
     normal_crypt_data,
     normal_decrypt_data,
     paranoid_crypt_data,
@@ -42,6 +42,7 @@ LEVEL_NAMES = {
 
 CONTAINER_HEADER_VERSION = 1
 CONTAINER_EXTENSIONS = (".cnt", ".bin", ".enc", ".vault", ".pkg")
+PARANOID_ROUND_NUM = 1
 
 
 def normalize_unicode(text: str) -> str:
@@ -164,11 +165,10 @@ def generate_password_for_level(level: int) -> str:
     if level == 3:
         chosen_specials = rng.sample(special_pool, k=min_special)
         chars.extend(chosen_specials)
-        pool = string.ascii_letters + string.digits + "".join(special_pool)
     else:
         chars.extend(secrets.choice(special_pool) for _ in range(min_special))
-        pool = string.ascii_letters + string.digits + "".join(special_pool)
 
+    pool = string.ascii_letters + string.digits + "".join(special_pool)
     while len(chars) < length:
         chars.append(secrets.choice(pool))
 
@@ -239,9 +239,25 @@ def _encrypt_payload(
 
     if level == 1:
         res = fast_crypt_data(payload, password, data_name)
-    elif level == 2:
+        return {
+            "version": 1,
+            "level": level,
+            "data_name": data_name,
+            "salt": res["salt"].hex(),
+            "nonce": res["nonce"].hex(),
+            "crypted": res["crypted"].hex(),
+        }
+    if level == 2:
         res = normal_crypt_data(payload, password, data_name, len(payload))
-    elif level == 3:
+        return {
+            "version": 1,
+            "level": level,
+            "data_name": data_name,
+            "salt": res["salt"].hex(),
+            "nonce": res["nonce"].hex(),
+            "crypted": res["crypted"].hex(),
+        }
+    if level == 3:
         if not keyfile_path:
             raise ContainerError("Для уровня 3 (paranoid) необходимо указать --keyfile.")
         kf_buf = read_keyfile(normalize_unicode(keyfile_path))
@@ -250,17 +266,22 @@ def _encrypt_payload(
         finally:
             wipe(kf_buf)
             logger.debug("Буфер keyfile затёрт после шифрования.")
-    else:
-        raise ContainerError(f"Неизвестный уровень шифрования: {level}")
 
-    return {
-        "version": 1,
-        "level": level,
-        "data_name": data_name,
-        "salt": res["salt"].hex(),
-        "nonce": res["nonce"].hex(),
-        "crypted": res["crypted"].hex(),
-    }
+        meta = {
+            "version": 1,
+            "level": level,
+            "data_name": data_name,
+            "crypted": res["crypted"].hex(),
+        }
+        if "aad" in res and res["aad"] is not None:
+            meta["aad"] = bytes(res["aad"]).hex()
+        if "salt" in res and res["salt"] is not None:
+            meta["salt"] = bytes(res["salt"]).hex()
+        if "nonce" in res and res["nonce"] is not None:
+            meta["nonce"] = bytes(res["nonce"]).hex()
+        return meta
+
+    raise ContainerError(f"Неизвестный уровень шифрования: {level}")
 
 
 def _decrypt_payload(
@@ -276,22 +297,37 @@ def _decrypt_payload(
     level = envelope.get("level")
     data_name = normalize_unicode(envelope.get("data_name", "archive"))
     try:
-        salt = bytes.fromhex(envelope["salt"])
-        nonce = bytes.fromhex(envelope["nonce"])
         crypted = bytes.fromhex(envelope["crypted"])
     except (KeyError, TypeError, ValueError) as exc:
-        raise ContainerError("Повреждены параметры шифрования в контейнере.") from exc
+        raise ContainerError("Повреждены зашифрованные данные в контейнере.") from exc
 
+    plain: bytes | bytearray
     if level == 1:
+        try:
+            salt = bytes.fromhex(envelope["salt"])
+            nonce = bytes.fromhex(envelope["nonce"])
+        except (KeyError, TypeError, ValueError) as exc:
+            raise ContainerError("Повреждены salt/nonce в контейнере.") from exc
         plain = fast_decrypt_data(crypted, password, salt, nonce, data_name)
     elif level == 2:
+        try:
+            salt = bytes.fromhex(envelope["salt"])
+            nonce = bytes.fromhex(envelope["nonce"])
+        except (KeyError, TypeError, ValueError) as exc:
+            raise ContainerError("Повреждены salt/nonce в контейнере.") from exc
         plain = normal_decrypt_data(crypted, password, salt, nonce, data_name)
     elif level == 3:
         if not keyfile_path:
             raise ContainerError("Для уровня 3 (paranoid) необходимо указать --keyfile.")
         kf_buf = read_keyfile(normalize_unicode(keyfile_path))
         try:
-            plain = paranoid_decrypt_data(crypted, password, salt, nonce, data_name, kf_buf)
+            if "aad" in envelope and envelope["aad"]:
+                aad_bytes = bytes.fromhex(envelope["aad"])
+                plain = decrypt(crypted, password, aad_bytes)
+            else:
+                salt = bytes.fromhex(envelope["salt"])
+                nonce = bytes.fromhex(envelope["nonce"])
+                plain = paranoid_decrypt_data(crypted, password, salt, nonce, data_name)
         finally:
             wipe(kf_buf)
             logger.debug("Буфер keyfile затёрт после расшифрования.")
@@ -493,9 +529,11 @@ def run_pack(args: argparse.Namespace, logger: logging.Logger) -> int:
     if final_sources is not None:
         initial_snap = _snapshot_sources(used_sources)
 
+    junk_buf = bytearray()
     if args.level == 3:
-        hide_len(len(archive_bytes))
-        logger.debug("Создан файл маскировки длины для уровня paranoid.")
+        junk_len = hide_len_size(archive_bytes, PARANOID_ROUND_NUM)
+        junk_buf = bytearray(secrets.token_bytes(junk_len))
+        logger.debug("Вычислен размер маскировки длины (%d байт) для уровня paranoid.", junk_len)
 
     verified_ok = False
     try:
@@ -517,7 +555,7 @@ def run_pack(args: argparse.Namespace, logger: logging.Logger) -> int:
             try:
                 fmt, meta = _decode_container_bytes(actual_bytes)
                 decrypted_arch, _ = _decrypt_payload(meta, password, keyfile_path, logger)
-                return decrypted_arch == archive_bytes and fmt == args.format
+                return bool(decrypted_arch == archive_bytes and fmt == args.format)
             except Exception:
                 return False
 
@@ -525,7 +563,7 @@ def run_pack(args: argparse.Namespace, logger: logging.Logger) -> int:
         verified_ok = True
     finally:
         if args.level == 3:
-            de_hide_len()
+            wipe(junk_buf)
 
     if not verified_ok:
         raise ContainerError("Проверка контейнера не пройдена: исходные файлы не затронуты.")
@@ -631,7 +669,11 @@ def _select_ids_by_numbers(
 
 def run_unpack(args: argparse.Namespace, logger: logging.Logger) -> int:
     if args.select_container or not args.container:
-        search_dir = args.container if args.container and os.path.isdir(normalize_unicode(args.container)) else "."
+        search_dir = (
+            args.container
+            if args.container and os.path.isdir(normalize_unicode(args.container))
+            else "."
+        )
         container_path = normalize_unicode(_pick_container_interactive(search_dir))
     else:
         container_path = normalize_unicode(args.container)
@@ -651,7 +693,6 @@ def run_unpack(args: argparse.Namespace, logger: logging.Logger) -> int:
     archive_format, enc_meta = _decode_container_bytes(raw_container)
     archive_bytes, _ = _decrypt_payload(enc_meta, password, keyfile_path, logger)
 
-    # Разбираем архив один раз через OpenArchive без повторного прохода
     opened = OpenArchive(archive_bytes, archive_format)
     entries = opened.list_files()
 
