@@ -38,7 +38,7 @@ def check_not_none(value):
 
 def check_bytes(value, exact_len=None, min_len=None):
     if not check_not_none(value):
-        raise ValueError('Параметр отстуствует')
+        raise ValueError('Параметр отсутствует')
     if not isinstance(value, (bytes, bytearray)):
         raise TypeError('Ошибка формата параметра')
     if exact_len is not None and len(value) != exact_len:
@@ -50,7 +50,7 @@ def check_bytes(value, exact_len=None, min_len=None):
 
 def check_int(value, min_val=None):
     if not check_not_none(value):
-        raise ValueError('Параметр отстуствует')
+        raise ValueError('Параметр отсутствует')
     if not isinstance(value, int):
         raise TypeError('Параметр не число')
     if min_val is not None and value < min_val:
@@ -59,20 +59,33 @@ def check_int(value, min_val=None):
 
 
 def aad_maker(level, salt, nonce, iterations=None, data_name=None):
-    if level not in (1, 2, 3):
+    if level not in (1, 2, 3) or isinstance(level, int):
         raise ValueError('Неверная сложность шифрования')
     if iterations is not None:
-        if (level == 1 and 600000 < iterations < 2000000) or (level == 2 and 3 < iterations < 10) or (level == 3 and 5 < iterations < 5):
-            raise ValueError('Недопустимое число итераций для выбранного уровня')
+        if not isinstance(iterations, int):
+            raise ValueError('Число итераций должно быть целым числом')
+        if level == 1:
+            if iterations < 600000 or iterations > 2000000:
+                raise ValueError('Недопустимое число итераций для уровня 1')
+        elif level == 2:
+            if iterations < 3 or iterations > 10:
+                raise ValueError('Недопустимое число итераций для уровня 2')
+        elif level == 3:
+            if iterations < 5 or iterations > 10:
+                raise ValueError('Недопустимое число итераций для уровня 3')
     check_bytes(salt, exact_len=16)
     check_bytes(nonce, exact_len=12)
     header = {'level': level, 'salt': salt.hex(), 'nonce': nonce.hex()}
-    if level == 3 and not data_name:
-        raise ValueError('Для paranoid обязательно имя контейнера')
-    if iterations is not None:
-        header['iterations'] = iterations  # Исправлена опечатка
-    if data_name is not None:
+    if level == 3:
+        if not isinstance(data_name, str) or not data_name:
+            raise ValueError('Для paranoid обязательно имя контейнера')
+        if data_name != os.path.basename(data_name):
+            raise ValueError('Имя контейнера должно быть именем файла, не путём')
         header['data_name'] = data_name
+    elif data_name is not None:
+        raise ValueError('Имя контейнера допустимо только для уровня 3')
+    if iterations is not None:
+        header['iterations'] = iterations
     return json.dumps(header, ensure_ascii=False, separators=(",", ":")).encode()
 
 
@@ -153,14 +166,17 @@ def wipe(buf):
 # Конец заимствования
 
 
-def make_key(level, password, salt, iterations=3):
+def make_key(level, password, salt, iterations=None):
     if not check_not_none(password):
         raise ValueError('Пароль отстустрвует')
     if not isinstance(password, str):
         raise TypeError('Ошибка формата пароля')
     check_bytes(salt, exact_len=16)
     password_bytes = password.encode('utf-8')
+    if level != 1 and level != 2:
+        raise ValueError('Неверный уровеь шифрования')
     if level == 1:
+        check_int(iterations, min_val=600000)
         kdf = PBKDF2HMAC(algorithm=hashes.SHA256(),
                          length=32,
                          salt=salt,
@@ -256,6 +272,8 @@ def paranoid_crypt_data(data, password, data_name, keyfile_data, iterations=None
 def decrypt(encrypted_data, password, aad):
     check_bytes(encrypted_data, min_len=17)
     check_bytes(aad)
+    if len(encrypted_data) - 16 > 2 ** 30:
+        raise ValueError('слишком большой набор данных')
     aad = bytes(aad)
     level, salt, nonce, n, data_name = parse(aad, None)
     chipher = cipher(level, password, salt, n)
@@ -271,6 +289,8 @@ def paranoid_decrypt_data(encrypted_data, password, aad, container_name, keyfile
     if not AES_NI_is_enabled():
         raise RuntimeError('Paranoid недоступен: нет аппаратного AES (AES-NI)')
     aad_bytes = bytes(aad)
+    if len(encrypted_data) - 16 > 2 ** 30:
+        raise ValueError('слишком большой набор данных')
     level, salt, nonce, n, data_name = parse(aad_bytes, container_name)
     if level != 3:
         raise ValueError("Неверный режим")
@@ -284,7 +304,7 @@ def paranoid_decrypt_data(encrypted_data, password, aad, container_name, keyfile
                 c_buf(encrypted_data), len(encrypted_data),
                 c_buf(aad_bytes), len(aad_bytes),
                 c_buf(nonce), c_buf(key))
-            if result != 0:
+            if result != 0 or decrypted_len[0] != len(decrypted):
                 raise ValueError('Некорректные данные или данные повреждены')
             return decrypted
         except BaseException:
