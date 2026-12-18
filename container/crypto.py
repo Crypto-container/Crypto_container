@@ -13,7 +13,7 @@ from cryptography.hazmat.primitives.kdf.argon2 import Argon2id
 from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
 from nacl._sodium import ffi, lib
 
-_lock_warned = False
+lock_warned = False
 
 
 def libsodium_check():
@@ -120,14 +120,14 @@ def check_int(value, min_val=None):
 
 
 def aad_maker(level, salt, nonce, iterations=None, data_name=None):
-    """Собирает идеальный AAD-заголовок контейнера в формате JSON.
+    """Собирает правильный AAD-заголовок контейнера в формате JSON.
 
         Args:
             level: Уровень шифрования(1, 2 или 3).
             salt: Соль ровно 16 байт.
             nonce: Nonce ровно 12 байт.
-            iterations: Число итераций KDF на уровне fast: 600000..2000000,
-                уровне normal:3..10, уровне paranoid: 5..10; None по умолчанию.
+            iterations: Число итераций KDF на уровне fast: 600000-2000000,
+                уровне normal:3-10, уровне paranoid: 5-10; None по умолчанию.
             data_name: Имя файла контейнера без пути (обязательно для
                 уровня paranoid, до 255 байт UTF-8; для уровней fast
                 и normal None).
@@ -172,19 +172,19 @@ def aad_maker(level, salt, nonce, iterations=None, data_name=None):
     if iterations is not None:
         header['iterations'] = iterations
     aad = json.dumps(header,
-                     ensure_ascii=False, separators=(",", ":")).encode()
+                     ensure_ascii=False, separators=(',', ':')).encode()
     if len(aad) > 4096:
         raise ValueError('Слишком большой AAD')
     return aad
 
 
 def parse(aad, container_name=None):
-    """Разбирает и валидирует AAD, проверяя каноничность формата.
+    """Разбирает и валидирует AAD, проверяя правильность формата.
 
         Args:
             aad: AAD-заголовок (bytes/bytearray, до 4096 байт).
             container_name: Имя или путь контейнера для сверки с именем
-                в AAD уровня 3; None для уровней fast
+                в AAD уровня paranoid; None для уровней fast
                 и normal.
 
         Returns:
@@ -192,29 +192,29 @@ def parse(aad, container_name=None):
                 'iterations' (int или None), 'data_name' (str или None).
 
         Raises:
-            ValueError: AAD повреждён, неканоничен, слишком велик или
+            ValueError: AAD повреждён, слишком большой или
                 имя контейнера не совпадает.
     """
     check_bytes(aad)
     if len(aad) > 4096:
         raise ValueError('Слишком большой AAD')
     try:
-        header = json.loads(aad.decode("utf-8"))
-        level = header["level"]
-        salt = bytes.fromhex(header["salt"])
-        nonce = bytes.fromhex(header["nonce"])
-        iterations = header.get("iterations")
-        data_name = header.get("data_name")
-        ideal_aad = aad_maker(level, salt, nonce, iterations, data_name)
+        header = json.loads(aad.decode('utf-8'))
+        level = header['level']
+        salt = bytes.fromhex(header['salt'])
+        nonce = bytes.fromhex(header['nonce'])
+        iterations = header.get('iterations')
+        data_name = header.get('data_name')
+        correct_aad = aad_maker(level, salt, nonce, iterations, data_name)
     except (ValueError, KeyError, TypeError, RecursionError):
-        raise ValueError("Некорректный AAD")
-    if ideal_aad != aad:
-        raise ValueError("Изменён формат AAD")
+        raise ValueError('Некорректный AAD')
+    if correct_aad != aad:
+        raise ValueError('Изменён формат AAD')
     if data_name is not None:
         if container_name is None:
-            raise ValueError("Имя контейнера не совпадает")
+            raise ValueError('Имя контейнера не совпадает')
         if data_name != os.path.basename(container_name):
-            raise ValueError("Имя контейнера не совпадает")
+            raise ValueError('Имя контейнера не совпадает')
     return {'level': level, 'salt': salt, 'nonce': nonce,
             'iterations': iterations, 'data_name': data_name}
 
@@ -258,13 +258,13 @@ def os_lock(buf, lock=True):
 
 
 def lock_memory(buf):
-    global _lock_warned
+    global lock_warned
     try:
         ok = os_lock(buf, lock=True)
     except Exception:
         ok = False
-    if not ok and not _lock_warned:
-        _lock_warned = True
+    if not ok and not lock_warned:
+        lock_warned = True
         warnings.warn(
             'mlock/VirtualLock не удался (лимит RLIMIT_MEMLOCK?), '
             'ключевые буферы могут попасть в swap',
@@ -273,7 +273,7 @@ def lock_memory(buf):
 
 
 def c_buf(buf):
-    return ffi.from_buffer("unsigned char[]", buf)
+    return ffi.from_buffer('unsigned char[]', buf)
 
 
 def wipe(buf, unlock=True):
@@ -299,8 +299,8 @@ def make_key(level, password, salt, iterations=None):
             level: 1 — PBKDF2-HMAC-SHA256, 2 — Argon2id (64 MiB).
             password: Непустая строка-пароль.
             salt: Соль, ровно 16 байт.
-            iterations: Для уровня fast — не менее 600000;
-                для уровня normal — не менее 3.
+            iterations: Для уровня fast: не менее 600000;
+                для уровня normal: не менее 3.
 
         Returns:
             bytes: ключ длиной 32 байта.
@@ -349,11 +349,11 @@ def paranoid_make_key(password, salt, iterations=5):
         Args:
             password: Непустая строка-пароль.
             salt: Соль, ровно 16 байт.
-            iterations: Число проходов Argon2id (по умолчанию 5).
+            iterations: Число проходов Argon2id.
 
         Returns:
-            bytearray: ключ 32 байта в заблокированной памяти; вызывающий
-                обязан затереть его wipe() после использования.
+            bytearray: ключ 32 байта в заблокированной памяти; его нужно
+                затереть wipe() после использования.
 
         Raises:
             ValueError: Пустой пароль или неверная соль.
@@ -393,7 +393,7 @@ def cipher(level, password, salt, n):
             normal — AES-256-GCM.
             password: Строка-пароль.
             salt: Соль, ровно 16 байт.
-            n: Итерации KDF; None — 600000 (уровень fast)
+            n: Итерации KDF; None: 600000 (уровень fast)
                 или 3 (уровень normal).
 
         Returns:
@@ -411,7 +411,7 @@ def cipher(level, password, salt, n):
         return AESGCM(make_key(level=2,
                                password=password, salt=salt,
                                iterations=n or 3))
-    raise ValueError("Для уровня paranoid используйте paranoid_crypt_data")
+    raise ValueError('Для уровня paranoid используйте paranoid_crypt_data')
 
 
 def encrypt(data, password, level, iterations=None):
@@ -436,7 +436,7 @@ def encrypt(data, password, level, iterations=None):
     salt, nonce = os.urandom(16), os.urandom(12)
     aad = aad_maker(level, salt, nonce, iterations)
     chipher = cipher(level, password, salt, iterations)
-    return {"crypted": chipher.encrypt(nonce, data, aad), "aad": aad}
+    return {'crypted': chipher.encrypt(nonce, data, aad), 'aad': aad}
 
 
 @contextmanager
@@ -458,7 +458,7 @@ def session_key(password, salt, keyfile_data, iterations):
             ValueError: Пустой keyfile или неверные пароль/соль.
     """
     if not isinstance(keyfile_data, bytearray):
-        raise TypeError("Keyfile нужен только в bytearray")
+        raise TypeError('Keyfile нужен только в bytearray')
     check_bytes(keyfile_data, min_len=1)
     base = paranoid_make_key(password, salt, iterations)
     try:
@@ -483,7 +483,7 @@ def paranoid_crypt_data(data, password,
             password: Строка-пароль.
             data_name: Имя файла контейнера без пути.
             keyfile_data: Содержимое keyfile (bytearray).
-            iterations: Проходы Argon2id (5..10) или None — 5.
+            iterations: Проходы Argon2id (5-10) или None: 5.
 
         Returns:
             dict: 'crypted' (bytes, len(data)+16) и 'aad' (bytes).
@@ -503,7 +503,7 @@ def paranoid_crypt_data(data, password,
                     iterations=iterations, data_name=data_name)
     with session_key(password, salt, keyfile_data, iterations or 5) as key:
         crypted = bytearray(len(data) + 16)
-        crypted_len = ffi.new("unsigned long long *")
+        crypted_len = ffi.new('unsigned long long *')
         result = lib.crypto_aead_aes256gcm_encrypt(
             c_buf(crypted), crypted_len,
             c_buf(data), len(data),
@@ -511,15 +511,15 @@ def paranoid_crypt_data(data, password,
             ffi.NULL, c_buf(nonce), c_buf(key))
         if result != 0 or crypted_len[0] != len(crypted):
             raise RuntimeError('Ошибка шифрования AES-256-GCM')
-        return {"crypted": bytes(crypted), "aad": aad}
+        return {'crypted': bytes(crypted), 'aad': aad}
 
 
 def decrypt(encrypted_data, password, aad):
     """Расшифровывает контейнер уровня fast и normal
-    и проверяет целостность.
+            и проверяет целостность.
 
         Args:
-            encrypted_data: Шифртекст с тегом (не короче 17 байт).
+            encrypted_data: Шифртекст с тегом (не меньше 17 байт).
             password: Строка-пароль.
             aad: AAD-заголовок, полученный при шифровании.
 
@@ -528,7 +528,7 @@ def decrypt(encrypted_data, password, aad):
 
         Raises:
             ValueError: Неверный пароль, повреждённые данные/AAD,
-                уровень 3 или недопустимые размеры.
+                уровень paranoid или недопустимые размеры.
             TypeError: Неверные типы параметров.
     """
     check_bytes(encrypted_data, min_len=17)
@@ -548,7 +548,7 @@ def decrypt(encrypted_data, password, aad):
     try:
         return chipher.decrypt(nonce, encrypted_data, aad)
     except InvalidTag:
-        raise ValueError("Неверный пароль или файл поврежден")
+        raise ValueError('Неверный пароль или файл поврежден')
 
 
 def paranoid_decrypt_data(encrypted_data,
@@ -560,14 +560,14 @@ def paranoid_decrypt_data(encrypted_data,
 
         Args:
             encrypted_data: Шифртекст с тегом (не короче 17 байт).
-            password: Строка-пароль.
+            password: пароль(строка).
             aad: AAD-заголовок уровня paranoid.
             container_name: Имя/путь контейнера; basename должен совпасть
                 с именем в AAD.
             keyfile_data: Содержимое keyfile (bytearray).
 
         Returns:
-            bytearray: исходные данные; затрите wipe() после использования.
+            bytearray: исходные данные; затирание wipe() после использования.
 
         Raises:
             RuntimeError: Нет аппаратного AES-NI.
@@ -588,11 +588,11 @@ def paranoid_decrypt_data(encrypted_data,
     nonce = header['nonce']
     n = header['iterations']
     if level != 3:
-        raise ValueError("Неверный режим")
+        raise ValueError('Неверный режим')
     with session_key(password, salt, keyfile_data, n or 5) as key:
         decrypted = bytearray(len(encrypted_data) - 16)
         try:
-            decrypted_len = ffi.new("unsigned long long *")
+            decrypted_len = ffi.new('unsigned long long *')
             result = lib.crypto_aead_aes256gcm_decrypt(
                 c_buf(decrypted), decrypted_len,
                 ffi.NULL,
@@ -613,7 +613,7 @@ def hide_len_size(data, round_num, max_total=2 ** 30):
         Args:
             data: Непустые данные.
             round_num: Множитель округления, 1..1024.
-            max_total: Лимит суммарного размера данных с паддингом.
+            max_total: Лимит суммарного размера данных с мусором.
 
         Returns:
             int: сколько байт мусора добавить, чтобы размер округлился
@@ -646,11 +646,11 @@ def hide_len_size(data, round_num, max_total=2 ** 30):
 
 
 def keyfile(base_key, keyfile_data):
-    """Примешивает keyfile к базовому ключу через BLAKE2b (libsodium).
+    """Добаляет keyfile к базовому ключу через BLAKE2b.
 
         Args:
-            base_key: Базовый ключ, ровно 32 байта.
-            keyfile_data: Содержимое keyfile (bytearray, 1..2**30 байт).
+            base_key: Базовый ключ, 32 байта.
+            keyfile_data: Содержимое keyfile (bytearray, 1-2**30 байт).
 
         Returns:
             bytearray: итоговый ключ 32 байта в заблокированной памяти;
