@@ -17,11 +17,31 @@ _lock_warned = False
 
 
 def libsodium_check():
+    """Инициализирует libsodium и проверяет успешность инициализации.
+
+        Returns:
+            None.
+
+        Raises:
+            RuntimeError: libsodium не удалось инициализировать.
+    """
     if lib.sodium_init() < 0:
         raise RuntimeError('Не удалось инициализировать libsodium')
 
 
 def max_data_size(data):
+    """Проверяет что размер данных не превышает лимит 2**30 байт.
+
+        Args:
+            data: Проверяемые данные (bytes или bytearray, непустые).
+
+        Returns:
+            True, если размер допустим.
+
+        Raises:
+            ValueError: Данные пустые или больше 2**30 байт.
+            TypeError: Данные не bytes/bytearray.
+    """
     max_data_siz = 2 ** 30
     check_bytes(data)
     if len(data) > max_data_siz:
@@ -30,6 +50,15 @@ def max_data_size(data):
 
 
 def check_not_none(value):
+    """Проверяет что значение не None и не пустая строка/буфер.
+
+        Args:
+            value: Произвольное значение.
+
+        Returns:
+            False для None, пустых str/bytes/bytearray; True иначе
+            (число 0 считается присутствующим).
+    """
     if value is None:
         return False
     if isinstance(value, str) and len(value) == 0:
@@ -40,6 +69,20 @@ def check_not_none(value):
 
 
 def check_bytes(value, exact_len=None, min_len=None):
+    """Проверяет тип и длину байтового буфера.
+
+        Args:
+            value: Проверяемый объект (bytes или bytearray).
+            exact_len: Точная требуемая длина в байтах или None.
+            min_len: Минимальная допустимая длина или None.
+
+        Returns:
+            True, если все проверки пройдены.
+
+        Raises:
+            ValueError: Буфер пуст или длина не удовлетворяет условиям.
+            TypeError: Значение не bytes/bytearray.
+    """
     if not check_not_none(value):
         raise ValueError('Параметр отсутствует')
     if not isinstance(value, (bytes, bytearray)):
@@ -52,6 +95,19 @@ def check_bytes(value, exact_len=None, min_len=None):
 
 
 def check_int(value, min_val=None):
+    """Проверяет что значение — целое число не меньше минимума.
+
+        Args:
+            value: Проверяемое значение (int).
+            min_val: Минимально допустимое значение или None.
+
+        Returns:
+            True, если все проверки пройдены.
+
+        Raises:
+            ValueError: None, bool или число меньше min_val.
+            TypeError: Значение не int.
+    """
     if not check_not_none(value):
         raise ValueError('Параметр отсутствует')
     if isinstance(value, bool):
@@ -64,6 +120,26 @@ def check_int(value, min_val=None):
 
 
 def aad_maker(level, salt, nonce, iterations=None, data_name=None):
+    """Собирает идеальный AAD-заголовок контейнера в формате JSON.
+
+        Args:
+            level: Уровень шифрования(1, 2 или 3).
+            salt: Соль ровно 16 байт.
+            nonce: Nonce ровно 12 байт.
+            iterations: Число итераций KDF на уровне 1: 600000..2000000,
+                уровне 2:3..10, уровне 3: 5..10; None по умолчанию.
+            data_name: Имя файла контейнера без пути (обязательно для
+                уровня 3, до 255 байт UTF-8; для уровней fast
+                и normal None).
+
+        Returns:
+            bytes: компактный JSON без пробелов, не длиннее 4096 байт.
+
+        Raises:
+            ValueError: Неверный уровень, длины, итерации, имя или AAD
+                длиннее 4096 байт.
+        TypeError: salt/nonce не bytes/bytearray.
+    """
     if (level not in (1, 2, 3) or not isinstance(level, int)
             or isinstance(level, bool)):
         raise ValueError('Неверная сложность шифрования')
@@ -103,6 +179,22 @@ def aad_maker(level, salt, nonce, iterations=None, data_name=None):
 
 
 def parse(aad, container_name=None):
+    """Разбирает и валидирует AAD, проверяя каноничность формата.
+
+        Args:
+            aad: AAD-заголовок (bytes/bytearray, до 4096 байт).
+            container_name: Имя или путь контейнера для сверки с именем
+                в AAD уровня 3; None для уровней fast
+                и normal.
+
+        Returns:
+            dict: ключи 'level' (int), 'salt' (bytes), 'nonce' (bytes),
+            'iterations' (int или None), 'data_name' (str или None).
+
+        Raises:
+            ValueError: AAD повреждён, неканоничен, слишком велик или
+                имя контейнера не совпадает.
+    """
     check_bytes(aad)
     if len(aad) > 4096:
         raise ValueError('Слишком большой AAD')
@@ -128,10 +220,32 @@ def parse(aad, container_name=None):
 
 
 def de_aad_maker(aad, container_name=None):
+    """Алиас parse для обратной совместимости.
+
+        Args:
+            aad: AAD-заголовок контейнера.
+            container_name: Имя контейнера для уровня 3 или None.
+
+        Returns:
+            dict: результат parse с теми же ключами.
+
+        Raises:
+            ValueError: см parse.
+    """
     return parse(aad, container_name)
 
 
 def AES_NI_is_enabled():
+    """Проверяет доступность аппаратного AES-NI для уровня
+    paranoid.
+
+        Returns:
+            bool: True, если libsodium может использовать AES-256-GCM
+            с аппаратным ускорением.
+
+        Raises:
+            RuntimeError: libsodium не удалось инициализировать.
+    """
     libsodium_check()
     return lib.crypto_aead_aes256gcm_is_available() == 1
 
@@ -191,12 +305,26 @@ def wipe(buf, unlock=True):
             os_lock(buf, lock=False)
         except Exception:
             pass
-
-
 # Конец заимствования
 
 
 def make_key(level, password, salt, iterations=None):
+    """Выводит 32-байтный ключ из пароля (PBKDF2 или Argon2id).
+
+        Args:
+            level: 1 — PBKDF2-HMAC-SHA256, 2 — Argon2id (64 MiB).
+            password: Непустая строка-пароль.
+            salt: Соль, ровно 16 байт.
+            iterations: Для уровня fast — не менее 600000;
+                для уровня normal — не менее 3.
+
+        Returns:
+            bytes: ключ длиной 32 байта.
+
+        Raises:
+            ValueError: Пустой пароль, неверный уровень, соль или итерации.
+            TypeError: Пароль не str или salt не bytes/bytearray.
+    """
     if not check_not_none(password):
         raise ValueError('Пароль отстустрвует')
     if not isinstance(password, str):
@@ -232,6 +360,21 @@ def make_key(level, password, salt, iterations=None):
 
 
 def paranoid_make_key(password, salt, iterations=5):
+    """Выводит базовый ключ Argon2id (500 MiB) в защищённый буфер.
+
+        Args:
+            password: Непустая строка-пароль.
+            salt: Соль, ровно 16 байт.
+            iterations: Число проходов Argon2id (по умолчанию 5).
+
+        Returns:
+            bytearray: ключ 32 байта в заблокированной памяти; вызывающий
+            обязан затереть его wipe() после использования.
+
+        Raises:
+            ValueError: Пустой пароль или неверная соль.
+            TypeError: Пароль не str или salt не bytes/bytearray.
+    """
     if not check_not_none(password):
         raise ValueError('Пароль отсутствует')
     if not isinstance(password, str):
@@ -258,17 +401,53 @@ def paranoid_make_key(password, salt, iterations=5):
 
 
 def cipher(level, password, salt, n):
+    """Создаёт AEAD-шифр для уровней fast и noraml
+     с ключом из пароля.
+
+        Args:
+            level: fast — ChaCha20-Poly1305,
+            normal — AES-256-GCM.
+            password: Строка-пароль.
+            salt: Соль, ровно 16 байт.
+            n: Итерации KDF; None — 600000 (уровень fast)
+            или 3 (уровень normal).
+
+        Returns:
+            ChaCha20Poly1305 или AESGCM: готовый объект шифра.
+
+        Raises:
+            ValueError: Уровень 3 (нужен paranoid_crypt_data) или
+                неверные параметры ключа.
+    """
     if level == 1:
         return ChaCha20Poly1305(make_key(level=1,
                                          password=password,
                                          salt=salt, iterations=n or 600000))
     if level == 2:
         return AESGCM(make_key(level=2,
-                               password=password, salt=salt, iterations=n or 3))
+                               password=password, salt=salt,
+                               iterations=n or 3))
     raise ValueError("Для уровня paranoid используйте paranoid_crypt_data")
 
 
 def encrypt(data, password, level, iterations=None):
+    """Шифрует данные уровнями fasts и noraml со случайными солью и nonce.
+
+        Args:
+            data: Непустые данные до 2**30 байт.
+            password: Строка-пароль.
+            level: fast(1) или normal(2).
+            iterations: Итерации KDF или None (значения по умолчанию).
+
+        Returns:
+            dict: 'crypted' (bytes, шифртекст+тег, len(data)+16) и
+            'aad' (bytes, заголовок для decrypt).
+
+        Raises:
+            ValueError: Пустые или слишком большие данные, неверный уровень
+                или итерации.
+            TypeError: Неверные типы параметров.
+    """
     max_data_size(data)
     salt, nonce = os.urandom(16), os.urandom(12)
     aad = aad_maker(level, salt, nonce, iterations)
@@ -278,6 +457,22 @@ def encrypt(data, password, level, iterations=None):
 
 @contextmanager
 def session_key(password, salt, keyfile_data, iterations):
+    """Контекстный менеджер сессионного ключа уровня paranoid.
+
+        Args:
+            password: Строка-пароль.
+            salt: Соль, ровно 16 байт.
+            keyfile_data: Содержимое keyfile (bytearray, непустой).
+            iterations: Проходы Argon2id для paranoid_make_key.
+
+        Yields:
+            bytearray: ключ 32 байта в заблокированной памяти; при
+            выходе из with гарантированно затирается wipe().
+
+        Raises:
+            TypeError: keyfile_data не bytearray.
+            ValueError: Пустой keyfile или неверные пароль/соль.
+    """
     if not isinstance(keyfile_data, bytearray):
         raise TypeError("Keyfile нужен только в bytearray")
     check_bytes(keyfile_data, min_len=1)
@@ -297,6 +492,23 @@ def paranoid_crypt_data(data, password,
                         data_name,
                         keyfile_data,
                         iterations=None):
+    """Шифрует данные уровня paranoid (AES-256-GCM libsodium + keyfile).
+
+        Args:
+            data: Непустые данные до 2**30 байт.
+            password: Строка-пароль.
+            data_name: Имя файла контейнера без пути.
+            keyfile_data: Содержимое keyfile (bytearray).
+            iterations: Проходы Argon2id (5..10) или None — 5.
+
+        Returns:
+            dict: 'crypted' (bytes, len(data)+16) и 'aad' (bytes).
+
+        Raises:
+            RuntimeError: Нет аппаратного AES-NI или ошибка шифрования.
+            ValueError: Неверные данные, имя контейнера или итерации.
+            TypeError: Неверные типы параметров.
+    """
     max_data_size(data)
     check_bytes(data)
     if not AES_NI_is_enabled():
@@ -319,6 +531,22 @@ def paranoid_crypt_data(data, password,
 
 
 def decrypt(encrypted_data, password, aad):
+    """Расшифровывает контейнер уровня fast и normal
+    и проверяет целостность.
+
+        Args:
+            encrypted_data: Шифртекст с тегом (не короче 17 байт).
+            password: Строка-пароль.
+            aad: AAD-заголовок, полученный при шифровании.
+
+        Returns:
+            bytes: исходные данные.
+
+        Raises:
+            ValueError: Неверный пароль, повреждённые данные/AAD,
+                уровень 3 или недопустимые размеры.
+            TypeError: Неверные типы параметров.
+    """
     check_bytes(encrypted_data, min_len=17)
     check_bytes(aad)
     if len(encrypted_data) - 16 > 2 ** 30:
@@ -344,6 +572,25 @@ def paranoid_decrypt_data(encrypted_data,
                           aad,
                           container_name,
                           keyfile_data):
+    """Расшифровывает контейнер уровня paranoid с проверкой имени и keyfile.
+
+        Args:
+            encrypted_data: Шифртекст с тегом (не короче 17 байт).
+            password: Строка-пароль.
+            aad: AAD-заголовок уровня paranoid.
+            container_name: Имя/путь контейнера; basename должен совпасть
+                с именем в AAD.
+            keyfile_data: Содержимое keyfile (bytearray).
+
+        Returns:
+            bytearray: исходные данные; затрите wipe() после использования.
+
+        Raises:
+            RuntimeError: Нет аппаратного AES-NI.
+            ValueError: Неверный пароль/keyfile/имя, повреждённые данные
+                или неверный режим.
+            TypeError: Неверные типы параметров.
+    """
     check_bytes(encrypted_data, min_len=17)
     check_bytes(aad)
     if not AES_NI_is_enabled():
@@ -377,6 +624,23 @@ def paranoid_decrypt_data(encrypted_data,
 
 
 def hide_len_size(data, round_num, max_total=2 ** 30):
+    """Вычисляет длину мусорного файла, скрывающего размер данных.
+
+        Args:
+            data: Непустые данные.
+            round_num: Множитель округления, 1..1024.
+            max_total: Лимит суммарного размера данных с паддингом.
+
+        Returns:
+            int: сколько байт мусора добавить, чтобы размер округлился
+            вверх до round_num * 10**k * 1024**m; если размер уже
+            кратен — добавляется целый блок.
+
+        Raises:
+            ValueError: Пустые данные, round_num вне диапазона или
+                паддинг превышает max_total.
+            TypeError: Неверные типы параметров.
+    """
     check_bytes(data, min_len=1)
     check_int(round_num, min_val=1)
     if round_num > 1024:
@@ -398,6 +662,22 @@ def hide_len_size(data, round_num, max_total=2 ** 30):
 
 
 def keyfile(base_key, keyfile_data):
+    """Примешивает keyfile к базовому ключу через BLAKE2b (libsodium).
+
+        Args:
+            base_key: Базовый ключ, ровно 32 байта.
+            keyfile_data: Содержимое keyfile (bytearray, 1..2**30 байт).
+
+        Returns:
+            bytearray: итоговый ключ 32 байта в заблокированной памяти;
+            затрите wipe() после использования.
+
+        Raises:
+            ValueError: Неверная длина ключа, пустой/слишком большой
+                keyfile.
+            TypeError: keyfile_data не bytearray.
+            RuntimeError: Ошибка хэширования libsodium.
+    """
     check_bytes(base_key, exact_len=32)
     check_bytes(keyfile_data, min_len=1)
     if not isinstance(keyfile_data, bytearray):
