@@ -64,7 +64,8 @@ def check_int(value, min_val=None):
 
 
 def aad_maker(level, salt, nonce, iterations=None, data_name=None):
-    if level not in (1, 2, 3) or not isinstance(level, int) or isinstance(level, bool):
+    if (level not in (1, 2, 3) or not isinstance(level, int)
+            or isinstance(level, bool)):
         raise ValueError('Неверная сложность шифрования')
     if iterations is not None:
         if not isinstance(iterations, int):
@@ -85,7 +86,8 @@ def aad_maker(level, salt, nonce, iterations=None, data_name=None):
         if not isinstance(data_name, str) or not data_name:
             raise ValueError('Для paranoid обязательно имя контейнера')
         if data_name != os.path.basename(data_name):
-            raise ValueError('Имя контейнера должно быть именем файла, не путём')
+            raise ValueError(
+                'Имя контейнера должно быть именем файла, не путём')
         if len(data_name.encode('utf-8')) > 255:
             raise ValueError('Имя контейнера слишком длинное')
         header['data_name'] = data_name
@@ -93,7 +95,8 @@ def aad_maker(level, salt, nonce, iterations=None, data_name=None):
         raise ValueError('Имя контейнера допустимо только для уровня 3')
     if iterations is not None:
         header['iterations'] = iterations
-    aad = json.dumps(header, ensure_ascii=False, separators=(",", ":")).encode()
+    aad = json.dumps(header,
+                     ensure_ascii=False, separators=(",", ":")).encode()
     if len(aad) > 4096:
         raise ValueError('Слишком большой AAD')
     return aad
@@ -256,9 +259,12 @@ def paranoid_make_key(password, salt, iterations=5):
 
 def cipher(level, password, salt, n):
     if level == 1:
-        return ChaCha20Poly1305(make_key(level=1, password=password, salt=salt, iterations=n or 600000))
+        return ChaCha20Poly1305(make_key(level=1,
+                                         password=password,
+                                         salt=salt, iterations=n or 600000))
     if level == 2:
-        return AESGCM(make_key(level=2, password=password, salt=salt, iterations=n or 3))
+        return AESGCM(make_key(level=2,
+                               password=password, salt=salt, iterations=n or 3))
     raise ValueError("Для уровня paranoid используйте paranoid_crypt_data")
 
 
@@ -287,14 +293,18 @@ def session_key(password, salt, keyfile_data, iterations):
         wipe(key)
 
 
-def paranoid_crypt_data(data, password, data_name, keyfile_data, iterations=None):
+def paranoid_crypt_data(data, password,
+                        data_name,
+                        keyfile_data,
+                        iterations=None):
     max_data_size(data)
     check_bytes(data)
     if not AES_NI_is_enabled():
         raise RuntimeError('Paranoid недоступен: нет аппаратного AES (AES-NI)')
     salt = os.urandom(16)
     nonce = os.urandom(12)
-    aad = aad_maker(level=3, salt=salt, nonce=nonce, iterations=iterations, data_name=data_name)
+    aad = aad_maker(level=3, salt=salt, nonce=nonce,
+                    iterations=iterations, data_name=data_name)
     with session_key(password, salt, keyfile_data, iterations or 5) as key:
         crypted = bytearray(len(data) + 16)
         crypted_len = ffi.new("unsigned long long *")
@@ -320,7 +330,8 @@ def decrypt(encrypted_data, password, aad):
     nonce = header['nonce']
     n = header['iterations']
     if level == 3:
-        raise ValueError('Для уровня paranoid используйте paranoid_decrypt_data')
+        raise ValueError(
+            'Для уровня paranoid используйте paranoid_decrypt_data')
     chipher = cipher(level, password, salt, n)
     try:
         return chipher.decrypt(nonce, encrypted_data, aad)
@@ -328,7 +339,11 @@ def decrypt(encrypted_data, password, aad):
         raise ValueError("Неверный пароль или файл поврежден")
 
 
-def paranoid_decrypt_data(encrypted_data, password, aad, container_name, keyfile_data):
+def paranoid_decrypt_data(encrypted_data,
+                          password,
+                          aad,
+                          container_name,
+                          keyfile_data):
     check_bytes(encrypted_data, min_len=17)
     check_bytes(aad)
     if not AES_NI_is_enabled():

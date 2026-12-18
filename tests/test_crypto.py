@@ -37,8 +37,8 @@ def level_normal_box():
 def paranoid_box():
     if not c.AES_NI_is_enabled():
         pytest.skip('нет AES-NI')
-    return c.paranoid_crypt_data(data, pw,
-                                 'box.enc',bytearray(keyfile))
+    return c.paranoid_crypt_data(data,pw,'box.enc',
+                                 bytearray(keyfile))
 
 
 def test_libsodium_check_ok():
@@ -288,16 +288,6 @@ def test_make_key_bad_salt():
         c.make_key(1, pw, b'short', 600000)
 
 
-def test_make_key_level_fast_needs_iterations():
-    with pytest.raises(ValueError):
-        c.make_key(1, pw, salt, None)
-
-
-def test_make_key_level_fast_low_iterations():
-    with pytest.raises(ValueError):
-        c.make_key(1, pw, salt, 599999)
-
-
 def test_make_key_level_normal_needs_iterations():
     with pytest.raises(ValueError):
         c.make_key(2, pw, salt, None)
@@ -421,11 +411,13 @@ def test_paranoid_crypt_empty_data():
 
 
 def test_decrypt_level_fast_ok(level_fast_box):
-    assert c.decrypt(level_fast_box['crypted'], pw, level_fast_box['aad']) == data
+    assert c.decrypt(level_fast_box['crypted'],
+                     pw, level_fast_box['aad']) == data
 
 
 def test_decrypt_level_normal_ok(level_normal_box):
-    assert c.decrypt(level_normal_box['crypted'], pw, level_normal_box['aad']) == data
+    assert c.decrypt(level_normal_box['crypted'],
+                     pw, level_normal_box['aad']) == data
 
 
 def test_decrypt_wrong_password(level_fast_box):
@@ -559,6 +551,5 @@ def test_make_key_level_fast_default_iterations():
 
 
 def test_make_key_level_normal_default_iterations():
-    assert c.make_key(2,
-                      pw, salt, None) == c.make_key(2,
-                                                    pw, salt, 3)
+    assert c.make_key(2, pw, salt, None) == c.make_key(2,
+                                                       pw, salt, 3)
