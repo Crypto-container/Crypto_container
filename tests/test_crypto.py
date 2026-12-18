@@ -233,16 +233,6 @@ def test_parse_too_big():
         c.parse(b'x' * 4097)
 
 
-def test_de_aad_maker_ok():
-    aad = c.aad_maker(1, salt, nonce)
-    assert c.de_aad_maker(aad)['level'] == 1
-
-
-def test_de_aad_maker_bad():
-    with pytest.raises(ValueError):
-        c.de_aad_maker(b'bad')
-
-
 def test_aes_ni_returns_bool():
     assert isinstance(c.AES_NI_is_enabled(), bool)
 

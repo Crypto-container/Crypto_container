@@ -126,10 +126,10 @@ def aad_maker(level, salt, nonce, iterations=None, data_name=None):
             level: Уровень шифрования(1, 2 или 3).
             salt: Соль ровно 16 байт.
             nonce: Nonce ровно 12 байт.
-            iterations: Число итераций KDF на уровне 1: 600000..2000000,
-                уровне 2:3..10, уровне 3: 5..10; None по умолчанию.
+            iterations: Число итераций KDF на уровне fast: 600000..2000000,
+                уровне normal:3..10, уровне paranoid: 5..10; None по умолчанию.
             data_name: Имя файла контейнера без пути (обязательно для
-                уровня 3, до 255 байт UTF-8; для уровней fast
+                уровня paranoid, до 255 байт UTF-8; для уровней fast
                 и normal None).
 
         Returns:
@@ -137,8 +137,8 @@ def aad_maker(level, salt, nonce, iterations=None, data_name=None):
 
         Raises:
             ValueError: Неверный уровень, длины, итерации, имя или AAD
-            длиннее 4096 байт.
-        TypeError: salt/nonce не bytes/bytearray.
+                длиннее 4096 байт.
+            TypeError: salt/nonce не bytes/bytearray.
     """
     if (level not in (1, 2, 3) or not isinstance(level, int)
             or isinstance(level, bool)):
@@ -189,7 +189,7 @@ def parse(aad, container_name=None):
 
         Returns:
             dict: ключи 'level' (int), 'salt' (bytes), 'nonce' (bytes),
-            'iterations' (int или None), 'data_name' (str или None).
+                'iterations' (int или None), 'data_name' (str или None).
 
         Raises:
             ValueError: AAD повреждён, неканоничен, слишком велик или
@@ -219,29 +219,13 @@ def parse(aad, container_name=None):
             'iterations': iterations, 'data_name': data_name}
 
 
-def de_aad_maker(aad, container_name=None):
-    """Алиас parse для обратной совместимости.
-
-        Args:
-            aad: AAD-заголовок контейнера.
-            container_name: Имя контейнера для уровня 3 или None.
-
-        Returns:
-            dict: результат parse с теми же ключами.
-
-        Raises:
-            ValueError: см parse.
-    """
-    return parse(aad, container_name)
-
-
 def AES_NI_is_enabled():
     """Проверяет доступность аппаратного AES-NI для уровня
     paranoid.
 
         Returns:
             bool: True, если libsodium может использовать AES-256-GCM
-            с аппаратным ускорением.
+                с аппаратным ускорением.
 
         Raises:
             RuntimeError: libsodium не удалось инициализировать.
@@ -369,7 +353,7 @@ def paranoid_make_key(password, salt, iterations=5):
 
         Returns:
             bytearray: ключ 32 байта в заблокированной памяти; вызывающий
-            обязан затереть его wipe() после использования.
+                обязан затереть его wipe() после использования.
 
         Raises:
             ValueError: Пустой пароль или неверная соль.
@@ -410,13 +394,13 @@ def cipher(level, password, salt, n):
             password: Строка-пароль.
             salt: Соль, ровно 16 байт.
             n: Итерации KDF; None — 600000 (уровень fast)
-            или 3 (уровень normal).
+                или 3 (уровень normal).
 
         Returns:
             ChaCha20Poly1305 или AESGCM: готовый объект шифра.
 
         Raises:
-            ValueError: Уровень 3 (нужен paranoid_crypt_data) или
+            ValueError: Уровень paranoid (нужен paranoid_crypt_data) или
                 неверные параметры ключа.
     """
     if level == 1:
@@ -441,7 +425,7 @@ def encrypt(data, password, level, iterations=None):
 
         Returns:
             dict: 'crypted' (bytes, шифртекст+тег, len(data)+16) и
-            'aad' (bytes, заголовок для decrypt).
+                'aad' (bytes, заголовок для decrypt).
 
         Raises:
             ValueError: Пустые или слишком большие данные, неверный уровень
@@ -467,7 +451,7 @@ def session_key(password, salt, keyfile_data, iterations):
 
         Yields:
             bytearray: ключ 32 байта в заблокированной памяти; при
-            выходе из with гарантированно затирается wipe().
+                выходе из with гарантированно затирается wipe().
 
         Raises:
             TypeError: keyfile_data не bytearray.
@@ -633,8 +617,8 @@ def hide_len_size(data, round_num, max_total=2 ** 30):
 
         Returns:
             int: сколько байт мусора добавить, чтобы размер округлился
-            вверх до round_num * 10**k * 1024**m; если размер уже
-            кратен — добавляется целый блок.
+                вверх до round_num * 10**k * 1024**m; если размер уже
+                кратен — добавляется целый блок.
 
         Raises:
             ValueError: Пустые данные, round_num вне диапазона или
