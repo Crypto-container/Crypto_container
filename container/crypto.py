@@ -34,7 +34,7 @@ def check_not_none(value):
         return False
     if isinstance(value, str) and len(value) == 0:
         return False
-    if isinstance(value, (bytes, bytearray)c) and len(value) == 0:
+    if isinstance(value, (bytes, bytearray)) and len(value) == 0:
         return False
     return True
 
@@ -204,12 +204,16 @@ def make_key(level, password, salt, iterations=None):
     if level != 1 and level != 2:
         raise ValueError('Неверный уровеь шифрования')
     if level == 1:
+        if iterations is None:
+            iterations = 600000
         check_int(iterations, min_val=600000)
         kdf = PBKDF2HMAC(algorithm=hashes.SHA256(),
                          length=32,
                          salt=salt,
                          iterations=iterations)
     if level == 2:
+        if iterations is None:
+            iterations = 3
         check_int(iterations, min_val=3)
         kdf = Argon2id(
             salt=salt,
