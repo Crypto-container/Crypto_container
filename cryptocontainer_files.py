@@ -7,16 +7,19 @@
 
 from __future__ import annotations
 
+import fnmatch
 import functools
 import io
 import json
 import logging
 import os
+import re
 import stat
 import struct
 import sys
 import tarfile
 import tempfile
+import unicodedata
 import uuid
 import zipfile
 import zlib
@@ -646,20 +649,103 @@ def list_files(archive_bytes, archive_format):
     return _read_archive(archive_bytes, archive_format)[0]
 
 
+def _normalize_search(text):
+    return unicodedata.normalize('NFC', text).casefold().replace('ё', 'е').replace('\\', '/')
+
+
+def _word_distance(term, word, limit):
+    """Расстояние OSA с перестановкой соседних букв, до limit ошибок."""
+    if term == word:
+        return 0
+    if not limit or abs(len(term) - len(word)) > limit:
+        return limit + 1
+
+    # За пределами полосы шириной ±limit совпадение уже невозможно.
+    missed = limit + 1
+    previous = {j: j for j in range(min(len(word), limit) + 1)}
+    older = {}
+    for i, char in enumerate(term, 1):
+        row = {0: i}
+        for j in range(max(1, i - limit), min(len(word), i + limit) + 1):
+            cost = min(
+                previous.get(j, missed) + 1,
+                row.get(j - 1, missed) + 1,
+                previous.get(j - 1, missed) + (char != word[j - 1]),
+            )
+            if i > 1 and j > 1 and char == word[j - 2] and term[i - 2] == word[j - 1]:
+                cost = min(cost, older.get(j - 2, missed) + 1)
+            row[j] = cost
+        if min(row.values()) > limit:
+            return missed
+        older, previous = previous, row
+    return min(previous[len(word)], missed)
+
+
+def _search_rank(path, needle, terms):
+    """Меньший ранг означает более точное совпадение."""
+    name = path.rsplit('/', 1)[-1]
+    stem = os.path.splitext(name)[0]
+    if needle in (name, path):
+        return (0, 0)
+    if needle == stem:
+        return (1, 0)
+    if name.startswith(needle):
+        return (2, 0)
+    if needle in path:
+        return (3, 0)
+    if not terms:
+        return None
+
+    words = re.findall(r'[^\W_]+', stem)
+    errors = 0
+    for term in terms:
+        if term in stem:
+            continue
+        limit = (len(term) >= 4) + (len(term) >= 7) + (len(term) >= 11)
+        best = min((_word_distance(term, word, limit) for word in words), default=limit + 1)
+        if best > limit:
+            return None
+        errors += best
+    return (5, errors) if errors else (4, 0)
+
+
 @_log_operation('Поиск')
 def search_files(entries, query):
-    """Ищет подстроку в относительных путях без учёта регистра.
+    """Ищет по пути, маске или словам имени с учётом опечаток.
 
     Args:
         entries: Записи индекса с полем path.
-        query: Строка поиска. Пустая строка соответствует всем путям.
+        query: Регистр и различие е/ё игнорируются. Пустой запрос вернёт всё.
+            Маски с * и ? применяются к имени или к пути при наличии /.
 
     Returns:
-        Новый список совпавших записей в исходном порядке. Сами словари
-        остаются общими с исходным индексом.
+        Исходные записи по точности совпадения. При равной точности
+        сохраняется порядок индекса.
     """
-    needle = query.casefold()
-    return [entry for entry in entries if needle in entry['path'].casefold()]
+    needle = _normalize_search(query).strip()
+    if not needle:
+        return list(entries)
+    if '*' in needle or '?' in needle:
+        matches = []
+        for entry in entries:
+            path = _normalize_search(entry['path'])
+            target = path if '/' in needle else path.rsplit('/', 1)[-1]
+            if fnmatch.fnmatchcase(target, needle):
+                matches.append(entry)
+        return matches
+
+    # Пути, явные расширения и числа ищем буквально, чтобы не выбрать
+    # похожую версию файла при выборочной распаковке.
+    terms = needle.split()
+    if not all(term.isalpha() for term in terms):
+        terms = []
+    ranked = []
+    for entry in entries:
+        rank = _search_rank(_normalize_search(entry['path']), needle, terms)
+        if rank is not None:
+            ranked.append((rank, entry))
+    ranked.sort(key=lambda pair: pair[0])
+    return [entry for _, entry in ranked]
 
 
 @_log_operation('Восстановление')
