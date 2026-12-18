@@ -34,7 +34,7 @@ def check_not_none(value):
         return False
     if isinstance(value, str) and len(value) == 0:
         return False
-    if isinstance(value, (bytes, bytearray)) and len(value) == 0:
+    if isinstance(value, (bytes, bytearray)c) and len(value) == 0:
         return False
     return True
 
@@ -128,9 +128,6 @@ def de_aad_maker(aad, container_name=None):
     return parse(aad, container_name)
 
 
-libsodium_check()
-
-
 def AES_NI_is_enabled():
     libsodium_check()
     return lib.crypto_aead_aes256gcm_is_available() == 1
@@ -142,12 +139,18 @@ def os_lock(buf, lock=True):
         return False
     addr = ctypes.addressof((ctypes.c_char * len(buf)).from_buffer(buf))
     if sys.platform == 'win32':
-        fn = ctypes.windll.kernel32.VirtualLock if lock else ctypes.windll.kernel32.VirtualUnlock
+        if lock:
+            fn = ctypes.windll.kernel32.VirtualLock
+        else:
+            fn = ctypes.windll.kernel32.VirtualUnlock
         fn.argtypes = [ctypes.c_void_p, ctypes.c_size_t]
         fn.restype = ctypes.c_int
         return bool(fn(addr, len(buf)))
     libc = ctypes.CDLL(None, use_errno=True)
-    fn = libc.mlock if lock else libc.munlock
+    if lock:
+        fn = libc.mlock
+    else:
+        libc.munlock
     fn.argtypes = [ctypes.c_void_p, ctypes.c_size_t]
     fn.restype = ctypes.c_int
     return fn(addr, len(buf)) == 0
@@ -159,7 +162,7 @@ def lock_memory(buf):
         ok = os_lock(buf, lock=True)
     except Exception:
         ok = False
-    if not ok and not _lock_warned:  # предупреждаем один раз, а не молчим
+    if not ok and not _lock_warned:
         _lock_warned = True
         warnings.warn(
             'mlock/VirtualLock не удался (лимит RLIMIT_MEMLOCK?), '
@@ -366,7 +369,10 @@ def hide_len_size(data, round_num, max_total=2 ** 30):
     stepen = max(0, len(str(len_container // step)) - 2)
     step_bytes = round_num * (10 ** stepen) * step
     rest = len_container % step_bytes
-    junk_len = step_bytes if rest == 0 else step_bytes - rest
+    if rest == 0:
+        junk_len = step_bytes
+    else:
+        junk_len = step_bytes - rest
     if len_container + junk_len > max_total:
         raise ValueError('Паддинг превышает лимит размера контейнера')
     return junk_len
