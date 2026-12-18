@@ -150,7 +150,7 @@ def os_lock(buf, lock=True):
     if lock:
         fn = libc.mlock
     else:
-        libc.munlock
+        fn = libc.munlock
     fn.argtypes = [ctypes.c_void_p, ctypes.c_size_t]
     fn.restype = ctypes.c_int
     return fn(addr, len(buf)) == 0
