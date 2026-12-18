@@ -6,3 +6,13 @@ __pycache__/
 .idea/
 *.enc
 data/restored/
+*.log
+.venv/
+__pycache__/
+*.cnt
+restored/
+restored2/
+unpacked/
+key.bin
+sample.txt
+smoke_check.py
