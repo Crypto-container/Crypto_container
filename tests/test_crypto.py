@@ -37,7 +37,7 @@ def level_normal_box():
 def paranoid_box():
     if not c.AES_NI_is_enabled():
         pytest.skip('нет AES-NI')
-    return c.paranoid_crypt_data(data, pw,'box.enc',
+    return c.paranoid_crypt_data(data, pw, 'box.enc',
                                  bytearray(keyfile))
 
 

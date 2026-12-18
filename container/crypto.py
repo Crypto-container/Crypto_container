@@ -137,7 +137,7 @@ def aad_maker(level, salt, nonce, iterations=None, data_name=None):
 
         Raises:
             ValueError: Неверный уровень, длины, итерации, имя или AAD
-                длиннее 4096 байт.
+            длиннее 4096 байт.
         TypeError: salt/nonce не bytes/bytearray.
     """
     if (level not in (1, 2, 3) or not isinstance(level, int)
