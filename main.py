@@ -1,3 +1,8 @@
+"""
+Crypto Container Launcher: 
+Реализует выбор для пользователя между использованием CLI через CMD 
+и удобным интерактивным меню с навигацией цифрами.
+"""
 import sys
 import os
 
@@ -222,7 +227,7 @@ def interactive_mode():
 
 def cmd_mode():
     """Эмуляция терминала для ручного ввода команд."""
-print("\nЗапущен режим CMD.")
+    print("\nЗапущен режим CMD.")
     print("Введите команду без 'python main.py' (например: pack file.txt -o out.cnt).")
     print("Для выхода введите 'exit'.")
     import shlex
@@ -242,7 +247,7 @@ print("\nЗапущен режим CMD.")
             print("\nВыход из CMD режима.")
             break
 
-if name == "main":
+if __name__ == "__main__":
     # Если скрипт запущен с аргументами (например, в CI/CD или старыми скриптами), 
     # пропускаем меню и сразу запускаем CLI.
     if len(sys.argv) > 1:
@@ -266,3 +271,4 @@ if name == "main":
     except KeyboardInterrupt:
         print("\nПринудительный выход...")
         sys.exit(0)
+
