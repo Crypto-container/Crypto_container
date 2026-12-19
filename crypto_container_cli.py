@@ -57,10 +57,12 @@ NO_ANSWERS = ("n", "no", "н", "нет")
 
 
 def normalize_unicode(text: str) -> str:
+    """Приводит текст к форме Unicode NFC."""
     return unicodedata.normalize("NFC", text)
 
 
 def setup_logging(verbose: bool = False) -> logging.Logger:
+    """Настраивает журнал CLI и включает отладочные сообщения при verbose=True."""
     logger = logging.getLogger("crypto_container_cli")
     logger.setLevel(logging.DEBUG if verbose else logging.INFO)
     if not logger.handlers:
@@ -71,6 +73,7 @@ def setup_logging(verbose: bool = False) -> logging.Logger:
 
 
 def resolve_container_output_path(output: str | None, container_name: str | None) -> str:
+    """Составляет путь к контейнеру по параметрам вывода и имени файла."""
     clean_name = (
         normalize_unicode(container_name.strip())
         if container_name and container_name.strip()
@@ -122,6 +125,7 @@ def _load_keyfile(path: str) -> bytearray:
 
 
 def validate_password_for_level(password: str, level: int) -> tuple[bool, list[str]]:
+    """Возвращает результат проверки пароля и список невыполненных требований."""
     password = normalize_unicode(password)
     if level not in (1, 2, 3):
         return False, [f"неизвестный уровень шифрования: {level}"]
@@ -147,6 +151,7 @@ def validate_password_for_level(password: str, level: int) -> tuple[bool, list[s
 
 
 def generate_password_for_level(level: int) -> str:
+    """Генерирует случайный пароль для выбранного уровня защиты."""
     rng = secrets.SystemRandom()
 
     if level == 1:
@@ -181,6 +186,7 @@ def generate_password_for_level(level: int) -> str:
 
 
 def ask_password_for_pack(level: int, generate: bool, logger: logging.Logger) -> str:
+    """Запрашивает пароль дважды или предлагает сохранить сгенерированный пароль."""
     label = LEVEL_NAMES.get(level, str(level))
     length, digits, upper, special = PASSWORD_LIMITS[level]
     print(f"Выбран {label}. Минимальные требования к паролю")
@@ -574,6 +580,7 @@ def _offer_delete_sources(
 
 
 def choose_pack_level() -> int:
+    """Запрашивает уровень защиты. Enter выбирает уровень 2."""
     print("Выберите уровень защиты")
     descriptions = {
         1: "FAST — быстрый, ChaCha20-Poly1305",
@@ -598,6 +605,7 @@ def choose_pack_level() -> int:
 
 
 def run_pack(args: argparse.Namespace, logger: logging.Logger) -> int:
+    """Создаёт контейнер и проверяет его до сохранения. Возвращает код завершения."""
     output_path = os.path.abspath(resolve_container_output_path(args.output, args.name))
     if os.path.lexists(output_path):
         raise ContainerError(f"Контейнер уже существует и не будет перезаписан: {output_path}")
@@ -784,6 +792,7 @@ def _check_level3_keyfile_arg(keyfile_arg: str | None) -> None:
 
 
 def run_unpack(args: argparse.Namespace, logger: logging.Logger) -> int:
+    """Открывает контейнер для просмотра, поиска или восстановления файлов."""
     keyfile_arg = (
         normalize_unicode(args.keyfile.strip()) if args.keyfile and args.keyfile.strip() else None
     )
@@ -872,6 +881,7 @@ def run_unpack(args: argparse.Namespace, logger: logging.Logger) -> int:
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Создаёт парсер команд pack и unpack без чтения аргументов."""
     parser = argparse.ArgumentParser(description="CLI для зашифрованных контейнеров")
     # Подкоманда не должна сбрасывать параметры перед pack или unpack.
     common = argparse.ArgumentParser(add_help=False, argument_default=argparse.SUPPRESS)
@@ -917,6 +927,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Выполняет команду и возвращает код завершения. По умолчанию читает аргументы из sys.argv."""
     args = build_parser().parse_args(argv)
     logger = setup_logging(verbose=args.verbose)
 

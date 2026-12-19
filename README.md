@@ -26,6 +26,17 @@ python main.py unpack backup.cnt -d restored
 - [Уровни шифрования](docs/crypto.md) — требования к паролю, ключевому файлу и оборудованию.
 - [Файловый модуль](docs/files.md) — API, ограничения, правила поиска и проверка записи.
 
+### Сборка HTML-документации
+
+Для сборки нужен Python 3.11 или новее. Выполните из корня проекта в виртуальном окружении:
+
+```sh
+python -m pip install -r docs/requirements.txt
+python -m sphinx -W --keep-going -b html docs docs/_build/html
+```
+
+Откройте `docs/_build/html/index.html` в браузере. Sphinx читает руководства в Markdown через MyST и собирает справочник API из сигнатур и docstrings трёх модулей. После изменения кода или руководств повторите команду сборки.
+
 ## Проверка проекта
 
 ```sh

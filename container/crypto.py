@@ -220,8 +220,7 @@ def parse(aad, container_name=None):
 
 
 def AES_NI_is_enabled():
-    """Проверяет доступность аппаратного AES-NI для уровня
-    paranoid.
+    """Проверяет доступность аппаратного AES-NI для уровня paranoid.
 
         Returns:
             bool: True, если libsodium может использовать AES-256-GCM
@@ -236,6 +235,7 @@ def AES_NI_is_enabled():
 
 # Начало заимствования - doc.libsodium.org и SjoerdLangkemper
 def os_lock(buf, lock=True):
+    """Запрашивает блокировку или разблокировку буфера в памяти средствами ОС."""
     if len(buf) == 0:
         return False
     addr = ctypes.addressof((ctypes.c_char * len(buf)).from_buffer(buf))
@@ -258,6 +258,7 @@ def os_lock(buf, lock=True):
 
 
 def lock_memory(buf):
+    """Возвращает результат блокировки и предупреждает при первой неудаче."""
     global lock_warned
     try:
         ok = os_lock(buf, lock=True)
@@ -273,10 +274,12 @@ def lock_memory(buf):
 
 
 def c_buf(buf):
+    """Создаёт представление буфера для передачи в libsodium без копирования."""
     return ffi.from_buffer('unsigned char[]', buf)
 
 
 def wipe(buf, unlock=True):
+    """Обнуляет bytearray и при необходимости снимает блокировку памяти."""
     if buf is None:
         return
     if not isinstance(buf, bytearray):
@@ -385,12 +388,10 @@ def paranoid_make_key(password, salt, iterations=5):
 
 
 def cipher(level, password, salt, n):
-    """Создаёт AEAD-шифр для уровней fast и noraml
-     с ключом из пароля.
+    """Создаёт AEAD-шифр с ключом из пароля для уровней fast и normal.
 
         Args:
-            level: fast — ChaCha20-Poly1305,
-            normal — AES-256-GCM.
+            level: 1 — ChaCha20-Poly1305, 2 — AES-256-GCM.
             password: Строка-пароль.
             salt: Соль, ровно 16 байт.
             n: Итерации KDF; None: 600000 (уровень fast)
@@ -646,7 +647,7 @@ def hide_len_size(data, round_num, max_total=2 ** 30):
 
 
 def keyfile(base_key, keyfile_data):
-    """Добаляет keyfile к базовому ключу через BLAKE2b.
+    """Добавляет keyfile к базовому ключу через BLAKE2b.
 
         Args:
             base_key: Базовый ключ, 32 байта.
