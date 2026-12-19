@@ -104,6 +104,41 @@ class CliCase(unittest.TestCase):
         self.assertFalse(os.path.exists(path) and os.listdir(path))
 
 
+class LevelMenu(CliCase):
+    def test_enter_and_invalid_choice(self):
+        for answers, level in [(("",), 2), (("0", "abc", "1"), 1)]:
+            with self.subTest(level=level):
+                path = self.container(f"level-{level}.cnt")
+                code, _ = self.run_cli("pack", self.src, "-o", path,
+                                       answers=answers, password=PASSWORDS[level])
+                self.assertEqual(code, 0)
+                _, info, _ = cli._decode_container_bytes(read_bytes(path))
+                self.assertEqual(info["level"], level)
+                self.assertEqual(self.unpack(level, path, out=str(level))[0], 0)
+                self.assert_restored(str(level))
+
+    def test_unavailable_aes_reprompts(self):
+        with mock.patch.object(cli, "AES_NI_is_enabled", return_value=False), \
+                mock.patch("builtins.input", side_effect=["3", "1"]), \
+                contextlib.redirect_stdout(io.StringIO()) as output:
+            self.assertEqual(cli.choose_pack_level(), 1)
+        self.assertIn("AES-NI", output.getvalue())
+
+    def test_explicit_level_skips_menu(self):
+        with mock.patch.object(cli, "choose_pack_level", side_effect=AssertionError):
+            self.assertEqual(self.pack(1)[0], 0)
+
+    @unittest.skipUnless(HAS_AES_NI, "нужен аппаратный AES")
+    def test_prompted_keyfile_round_trip(self):
+        path = os.path.join(self.tmp, "key file.bin")
+        shutil.copyfile(self.keyfile, path)
+        code, _ = self.run_cli("pack", self.src, "-o", self.container(),
+                               answers=("3", f'"{path}"'), password=PASSWORDS[3])
+        self.assertEqual(code, 0)
+        self.assertEqual(self.unpack(3)[0], 0)
+        self.assert_restored()
+
+
 class ParserOptions(unittest.TestCase):
     def test_common_options_before_and_after_command(self):
         parser = cli.build_parser()
@@ -310,7 +345,7 @@ class Paranoid(CliCase):
 
     def test_level_3_requires_keyfile_before_password(self):
         code, attempts = self.run_cli("pack", self.src, "-o", self.tmp, "-n", "k.cnt", "-l", "3",
-                                      password=PASSWORDS[3])
+                                      answers=("",), password=PASSWORDS[3])
         self.assertEqual(code, 1)
         self.assertEqual(attempts, 0)
 

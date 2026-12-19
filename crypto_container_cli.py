@@ -34,6 +34,8 @@ from container.crypto import (
     wipe,
 )
 
+# Длина, цифры, заглавные буквы, разные спецсимволы.
+PASSWORD_LIMITS = {1: (8, 3, 1, 1), 2: (12, 3, 1, 1), 3: (16, 6, 2, 2)}
 LEVEL_NAMES = {
     1: "fast (уровень 1)",
     2: "normal (уровень 2)",
@@ -124,17 +126,11 @@ def validate_password_for_level(password: str, level: int) -> tuple[bool, list[s
     if level not in (1, 2, 3):
         return False, [f"неизвестный уровень шифрования: {level}"]
 
-    if level == 1:
-        min_len, min_digits, min_upper, min_special, min_unique_specials = 8, 3, 1, 1, 1
-    elif level == 2:
-        min_len, min_digits, min_upper, min_special, min_unique_specials = 12, 3, 1, 1, 1
-    else:
-        min_len, min_digits, min_upper, min_special, min_unique_specials = 16, 6, 2, 2, 2
+    min_len, min_digits, min_upper, min_special = PASSWORD_LIMITS[level]
 
     digits_count = sum(ch.isdigit() for ch in password)
     upper_count = sum(ch.isupper() for ch in password)
     special_chars = [ch for ch in password if not ch.isalnum()]
-    special_count = len(special_chars)
     unique_special_count = len(set(special_chars))
 
     errors: list[str] = []
@@ -144,10 +140,8 @@ def validate_password_for_level(password: str, level: int) -> tuple[bool, list[s
         errors.append(f"минимум {min_digits} цифр")
     if upper_count < min_upper:
         errors.append(f"минимум {min_upper} заглавных букв")
-    if special_count < min_special:
-        errors.append(f"минимум {min_special} спецсимволов")
-    if unique_special_count < min_unique_specials:
-        errors.append(f"минимум {min_unique_specials} разных спецсимвола")
+    if unique_special_count < min_special:
+        errors.append("минимум 1 спецсимвол" if min_special == 1 else "минимум 2 разных спецсимвола")
 
     return len(errors) == 0, errors
 
@@ -188,6 +182,10 @@ def generate_password_for_level(level: int) -> str:
 
 def ask_password_for_pack(level: int, generate: bool, logger: logging.Logger) -> str:
     label = LEVEL_NAMES.get(level, str(level))
+    length, digits, upper, special = PASSWORD_LIMITS[level]
+    print(f"Выбран {label}. Минимальные требования к паролю")
+    print(f"  Длина от {length} символов, цифр — {digits}, заглавных букв — {upper}, "
+          f"разных спецсимволов — {special}.")
     if generate:
         pwd = generate_password_for_level(level)
         print(f"Сгенерированный пароль ({label}): {pwd}")
@@ -575,21 +573,31 @@ def _offer_delete_sources(
         logger.warning("Не удалено или пропущено (%d): %s", len(failed), ", ".join(failed))
 
 
+def choose_pack_level() -> int:
+    print("Выберите уровень защиты")
+    descriptions = {
+        1: "FAST — быстрый, ChaCha20-Poly1305",
+        2: "NORMAL — стандартный, AES-256-GCM (рекомендуется)",
+        3: "PARANOID — AES-256-GCM и ключевой файл",
+    }
+    for level, description in descriptions.items():
+        print(f"  [{level}] {description}. Пароль от {PASSWORD_LIMITS[level][0]} символов.")
+    print("      Уровень 3 скрывает точный размер архива и привязан к имени контейнера.")
+    while True:
+        choice = input("Уровень [1–3] (Enter — 2): ").strip() or "2"
+        if choice not in ("1", "2", "3"):
+            print("Введите 1, 2 или 3.")
+            continue
+        if choice == "3":
+            try:
+                _require_paranoid_support()
+            except (ContainerError, RuntimeError) as exc:
+                print(exc)
+                continue
+        return int(choice)
+
+
 def run_pack(args: argparse.Namespace, logger: logging.Logger) -> int:
-    level = args.level
-    keyfile_arg = (
-        normalize_unicode(args.keyfile.strip()) if args.keyfile and args.keyfile.strip() else None
-    )
-
-    if level == 3:
-        if not keyfile_arg:
-            raise ContainerError(
-                "Для уровня 3 (paranoid) обязательно укажите --keyfile до начала работы."
-            )
-        _require_paranoid_support()
-    elif keyfile_arg:
-        logger.warning("--keyfile используется только на уровне 3 и будет проигнорирован.")
-
     output_path = os.path.abspath(resolve_container_output_path(args.output, args.name))
     if os.path.lexists(output_path):
         raise ContainerError(f"Контейнер уже существует и не будет перезаписан: {output_path}")
@@ -597,7 +605,23 @@ def run_pack(args: argparse.Namespace, logger: logging.Logger) -> int:
         raise ContainerError(f"Каталог для контейнера не существует: {os.path.dirname(output_path)}")
     container_label = normalize_unicode(os.path.basename(output_path))
 
-    keyfile_data = _load_keyfile(keyfile_arg) if level == 3 else None
+    if args.level is None:
+        args.level = choose_pack_level()
+    elif args.level == 3:
+        _require_paranoid_support()
+
+    keyfile_arg = normalize_unicode((args.keyfile or "").strip()) or None
+    keyfile_data = None
+    if args.level == 3:
+        if not keyfile_arg:
+            raw = input("Путь к ключевому файлу (Enter — отмена): ").strip()
+            keyfile_arg = normalize_unicode(raw.removeprefix('"').removesuffix('"'))
+            if not keyfile_arg:
+                raise ContainerError("Создание контейнера отменено.")
+        keyfile_data = _load_keyfile(keyfile_arg)
+    elif keyfile_arg:
+        logger.warning("--keyfile используется только на уровне 3 и будет проигнорирован.")
+
     try:
         return _pack_core(args, logger, output_path, container_label, keyfile_data, keyfile_arg)
     finally:
@@ -865,8 +889,8 @@ def build_parser() -> argparse.ArgumentParser:
     pack_p.add_argument("-n", "--name", default=None, help="Имя контейнера, заданное пользователем")
     pack_p.add_argument("-f", "--format", choices=FORMATS, default="zip", help="Формат архива")
     pack_p.add_argument(
-        "-l", "--level", type=int, choices=[1, 2, 3], default=2,
-        help="Уровень шифрования: 1 (fast), 2 (normal), 3 (paranoid)",
+        "-l", "--level", type=int, choices=[1, 2, 3],
+        help="Уровень шифрования: 1 (fast), 2 (normal), 3 (paranoid). Без -l откроется меню",
     )
     pack_p.add_argument("--generate", action="store_true", help="Сгенерировать пароль")
     pack_p.add_argument("--delete-source", action="store_true", help="Удалить исходники после успеха")
