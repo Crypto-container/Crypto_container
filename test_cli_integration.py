@@ -104,6 +104,18 @@ class CliCase(unittest.TestCase):
         self.assertFalse(os.path.exists(path) and os.listdir(path))
 
 
+class ParserOptions(unittest.TestCase):
+    def test_common_options_before_and_after_command(self):
+        parser = cli.build_parser()
+        options = ["-v", "--keyfile", "secret.bin"]
+        for command in (["pack", "src"], ["unpack", "box.cnt"]):
+            for argv in (options + command, command + options):
+                with self.subTest(argv=argv):
+                    args = parser.parse_args(argv)
+                    self.assertTrue(args.verbose)
+                    self.assertEqual(args.keyfile, "secret.bin")
+
+
 class RoundTrip(CliCase):
     def test_levels_1_2_all_formats(self):
         for level in (1, 2):
@@ -399,6 +411,15 @@ class SearchExtract(CliCase):
     def test_search_without_matches_extracts_nothing(self):
         code, _ = self.unpack(1, extra=("--search", "нет-такого-файла", "--extract"))
         self.assertEqual(code, 0)
+        self.assert_nothing_written()
+
+    def test_search_rejects_id_outside_matches(self):
+        with mock.patch.object(cli, "_print_entries") as display:
+            code, _ = self.unpack(1, extra=("--search", "a.txt"))
+        self.assertEqual(code, 0)
+        file_id = display.call_args.args[0][0]["id"]
+        code, _ = self.unpack(1, extra=("--search", "b.bin", "--ids", file_id))
+        self.assertEqual(code, 1)
         self.assert_nothing_written()
 
     def test_empty_search_extracts_nothing(self):

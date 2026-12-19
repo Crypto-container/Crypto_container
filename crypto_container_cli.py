@@ -764,6 +764,9 @@ def run_unpack(args: argparse.Namespace, logger: logging.Logger) -> int:
         normalize_unicode(args.keyfile.strip()) if args.keyfile and args.keyfile.strip() else None
     )
 
+    if args.search is not None and not args.search.strip():
+        raise ContainerError("Пустой поисковый запрос.")
+
     if args.select_container or not args.container:
         search_dir = (
             args.container
@@ -786,6 +789,8 @@ def run_unpack(args: argparse.Namespace, logger: logging.Logger) -> int:
 
     if level == 3:
         _check_level3_keyfile_arg(keyfile_arg)
+        if crypto_info["data_name"] != container_basename:
+            raise ContainerError("Имя контейнера изменено. Верните исходное имя файла.")
         keyfile_data = _load_keyfile(keyfile_arg)
     else:
         if keyfile_arg:
@@ -812,13 +817,14 @@ def run_unpack(args: argparse.Namespace, logger: logging.Logger) -> int:
         shown_entries = search_files(entries, query)
         _print_entries(shown_entries, f"Результаты поиска '{query}'")
 
-    if args.list_index:
+        if not shown_entries:
+            return 0
+
+    elif args.list_index:
         _print_entries(entries, "Индекс контейнера")
 
     want_extract = bool(args.extract or args.ids or args.index_nums)
-    if not want_extract:
-        if not args.list_index and args.search is None:
-            _print_entries(entries, "Индекс контейнера")
+    if not want_extract and (args.list_index or args.search is not None):
         return 0
 
     output_dir = os.path.abspath(normalize_unicode(args.output_dir))
@@ -827,6 +833,12 @@ def run_unpack(args: argparse.Namespace, logger: logging.Logger) -> int:
         selected_ids = _select_ids_by_numbers(entries, args.index_nums, scoped_entries=scoped)
     elif args.ids:
         selected_ids = [normalize_unicode(i) for i in args.ids]
+        if args.search is not None and not set(selected_ids).issubset(
+            item["id"] for item in shown_entries
+        ):
+            raise ContainerError("Выбранный ID отсутствует в результатах поиска.")
+    elif args.search is not None:
+        selected_ids = [item["id"] for item in shown_entries]
     else:
         selected_ids = None
 
@@ -836,14 +848,13 @@ def run_unpack(args: argparse.Namespace, logger: logging.Logger) -> int:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    common = argparse.ArgumentParser(add_help=False)
-    common.add_argument("-v", "--verbose", action="store_true", help="Подробный вывод")
-    common.add_argument("--keyfile", default=None, help="Путь к keyfile (для уровня 3 / paranoid)")
+    parser = argparse.ArgumentParser(description="CLI для зашифрованных контейнеров")
+    # Подкоманда не должна сбрасывать параметры перед pack или unpack.
+    common = argparse.ArgumentParser(add_help=False, argument_default=argparse.SUPPRESS)
+    for target in (parser, common):
+        target.add_argument("-v", "--verbose", action="store_true", help="Подробный вывод")
+        target.add_argument("--keyfile", help="Путь к keyfile (для уровня 3 / paranoid)")
 
-    parser = argparse.ArgumentParser(
-        description="CLI для зашифрованных контейнеров",
-        parents=[common],
-    )
     subparsers = parser.add_subparsers(dest="command", required=True)
 
     pack_p = subparsers.add_parser(
@@ -870,8 +881,9 @@ def build_parser() -> argparse.ArgumentParser:
     unpack_p.add_argument("-d", "--output-dir", default="unpacked", help="Папка назначения")
     unpack_p.add_argument("--list", dest="list_index", action="store_true", help="Показать индекс")
     unpack_p.add_argument("--search", default=None, help="Поиск по индексу")
-    unpack_p.add_argument("--ids", nargs="+", default=None, help="ID файлов для восстановления")
-    unpack_p.add_argument(
+    selection = unpack_p.add_mutually_exclusive_group()
+    selection.add_argument("--ids", nargs="+", default=None, help="ID файлов для восстановления")
+    selection.add_argument(
         "--index-nums", nargs="+", default=None,
         help="Порядковые номера файлов из списка/поиска (1, 2, ...)",
     )
