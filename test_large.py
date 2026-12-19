@@ -1,5 +1,6 @@
 import hashlib
 import os
+import subprocess
 import tempfile
 import time
 import unittest
@@ -47,8 +48,17 @@ class LargeFileTests(unittest.TestCase):
     def test_reject_file_one_byte_above_limit(self):
         with tempfile.TemporaryDirectory() as td:
             path = Path(td) / 'oversized'
-            with path.open('wb') as file:
-                file.truncate(c.MAX_TOTAL_SIZE + 1)
+            path.touch()
+            if os.name == 'nt':
+                # Windows может выделить весь гигабайт при обычном truncate.
+                subprocess.run(
+                    ['fsutil', 'sparse', 'setflag', str(path)],
+                    check=False, capture_output=True,
+                )
+            with path.open('r+b') as file:
+                file.seek(c.MAX_TOTAL_SIZE)
+                file.write(b'0')
+            self.assertEqual(path.stat().st_size, c.MAX_TOTAL_SIZE + 1)
             for fmt in c.FORMATS:
                 with self.subTest(format=fmt):
                     with self.assertRaises(c.ContainerError):
