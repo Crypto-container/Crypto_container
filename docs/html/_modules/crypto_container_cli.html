@@ -1,0 +1,1275 @@
+<!doctype html>
+<html class="no-js" lang="ru" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><link rel="index" title="Алфавитный указатель" href="../genindex.html"><link rel="search" title="Поиск" href="../search.html">
+
+    <!-- Generated with Sphinx 8.2.3 and Furo 2025.12.19 -->
+        <title>crypto_container_cli - Crypto Container</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">Crypto Container</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon no-toc" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  
+  <span class="sidebar-brand-text">Crypto Container</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Поиск" name="q" aria-label="Поиск">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Руководство пользователя</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html">Работа в командной строке</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../crypto.html">Уровни шифрования</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../files.html">Файловый модуль криптоконтейнера</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Справочник Python API</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../api/cli.html">Командная строка</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/crypto.html">Криптографические функции</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/files.html">Архивы и файловые операции</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon no-toc" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <h1>Исходный код crypto_container_cli</h1><div class="highlight"><pre>
+<span></span><span class="ch">#!/usr/bin/env python3</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">argparse</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">getpass</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">secrets</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">shlex</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">string</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">unicodedata</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">cryptocontainer_files</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">FORMATS</span><span class="p">,</span>
+    <span class="n">MAX_CONTAINER_SIZE</span><span class="p">,</span>
+    <span class="n">ContainerError</span><span class="p">,</span>
+    <span class="n">OpenArchive</span><span class="p">,</span>
+    <span class="n">SelectionTooLarge</span><span class="p">,</span>
+    <span class="n">add_junk</span><span class="p">,</span>
+    <span class="n">pack_with_reselection</span><span class="p">,</span>
+    <span class="n">read_container</span><span class="p">,</span>
+    <span class="n">read_keyfile</span><span class="p">,</span>
+    <span class="n">remove_junk</span><span class="p">,</span>
+    <span class="n">search_files</span><span class="p">,</span>
+    <span class="n">write_verified_container</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">container.crypto</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">AES_NI_is_enabled</span><span class="p">,</span>
+    <span class="n">decrypt</span><span class="p">,</span>
+    <span class="n">encrypt</span><span class="p">,</span>
+    <span class="n">hide_len_size</span><span class="p">,</span>
+    <span class="n">paranoid_crypt_data</span><span class="p">,</span>
+    <span class="n">paranoid_decrypt_data</span><span class="p">,</span>
+    <span class="n">wipe</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="c1"># Длина, цифры, заглавные буквы, разные спецсимволы.</span>
+<span class="n">PASSWORD_LIMITS</span> <span class="o">=</span> <span class="p">{</span><span class="mi">1</span><span class="p">:</span> <span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="mi">2</span><span class="p">:</span> <span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="mi">3</span><span class="p">:</span> <span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)}</span>
+<span class="n">LEVEL_NAMES</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="mi">1</span><span class="p">:</span> <span class="s2">"fast (уровень 1)"</span><span class="p">,</span>
+    <span class="mi">2</span><span class="p">:</span> <span class="s2">"normal (уровень 2)"</span><span class="p">,</span>
+    <span class="mi">3</span><span class="p">:</span> <span class="s2">"paranoid (уровень 3)"</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="n">CONTAINER_HEADER_VERSION</span> <span class="o">=</span> <span class="mi">2</span>
+<span class="n">CRYPTO_META_VERSION</span> <span class="o">=</span> <span class="mi">2</span>
+<span class="n">CONTAINER_EXTENSIONS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">".cnt"</span><span class="p">,</span> <span class="s2">".bin"</span><span class="p">,</span> <span class="s2">".enc"</span><span class="p">,</span> <span class="s2">".vault"</span><span class="p">,</span> <span class="s2">".pkg"</span><span class="p">)</span>
+<span class="n">PARANOID_ROUND_NUM</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="n">MAX_PASSWORD_ATTEMPTS</span> <span class="o">=</span> <span class="mi">3</span>
+<span class="n">MAX_HEADER_SIZE</span> <span class="o">=</span> <span class="mi">64</span> <span class="o">*</span> <span class="mi">1024</span>
+<span class="n">MAX_AAD_SIZE</span> <span class="o">=</span> <span class="mi">4096</span>
+<span class="n">AEAD_TAG_SIZE</span> <span class="o">=</span> <span class="mi">16</span>
+<span class="n">HEADER_RESERVE</span> <span class="o">=</span> <span class="mi">8</span> <span class="o">*</span> <span class="mi">1024</span>
+
+<span class="n">YES_ANSWERS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"y"</span><span class="p">,</span> <span class="s2">"yes"</span><span class="p">,</span> <span class="s2">"д"</span><span class="p">,</span> <span class="s2">"да"</span><span class="p">)</span>
+<span class="n">NO_ANSWERS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"n"</span><span class="p">,</span> <span class="s2">"no"</span><span class="p">,</span> <span class="s2">"н"</span><span class="p">,</span> <span class="s2">"нет"</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="normalize_unicode">
+<a class="viewcode-back" href="../api/cli.html#crypto_container_cli.normalize_unicode">[документация]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">normalize_unicode</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Приводит текст к форме Unicode NFC."""</span>
+    <span class="k">return</span> <span class="n">unicodedata</span><span class="o">.</span><span class="n">normalize</span><span class="p">(</span><span class="s2">"NFC"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="setup_logging">
+<a class="viewcode-back" href="../api/cli.html#crypto_container_cli.setup_logging">[документация]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">setup_logging</span><span class="p">(</span><span class="n">verbose</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">logging</span><span class="o">.</span><span class="n">Logger</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Настраивает журнал CLI и включает отладочные сообщения при verbose=True."""</span>
+    <span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">"crypto_container_cli"</span><span class="p">)</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">setLevel</span><span class="p">(</span><span class="n">logging</span><span class="o">.</span><span class="n">DEBUG</span> <span class="k">if</span> <span class="n">verbose</span> <span class="k">else</span> <span class="n">logging</span><span class="o">.</span><span class="n">INFO</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">logger</span><span class="o">.</span><span class="n">handlers</span><span class="p">:</span>
+        <span class="n">handler</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">StreamHandler</span><span class="p">()</span>
+        <span class="n">handler</span><span class="o">.</span><span class="n">setFormatter</span><span class="p">(</span><span class="n">logging</span><span class="o">.</span><span class="n">Formatter</span><span class="p">(</span><span class="s2">"</span><span class="si">%(levelname)s</span><span class="s2">: </span><span class="si">%(message)s</span><span class="s2">"</span><span class="p">))</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">addHandler</span><span class="p">(</span><span class="n">handler</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">logger</span></div>
+
+
+
+<div class="viewcode-block" id="resolve_container_output_path">
+<a class="viewcode-back" href="../api/cli.html#crypto_container_cli.resolve_container_output_path">[документация]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">resolve_container_output_path</span><span class="p">(</span><span class="n">output</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">container_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Составляет путь к контейнеру по параметрам вывода и имени файла."""</span>
+    <span class="n">clean_name</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">normalize_unicode</span><span class="p">(</span><span class="n">container_name</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
+        <span class="k">if</span> <span class="n">container_name</span> <span class="ow">and</span> <span class="n">container_name</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+        <span class="k">else</span> <span class="kc">None</span>
+    <span class="p">)</span>
+    <span class="n">clean_output</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">normalize_unicode</span><span class="p">(</span><span class="n">output</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span> <span class="k">if</span> <span class="n">output</span> <span class="ow">and</span> <span class="n">output</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">else</span> <span class="kc">None</span>
+    <span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">clean_name</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">clean_name</span><span class="p">)</span> <span class="o">!=</span> <span class="n">clean_name</span> <span class="ow">or</span> <span class="s2">"/"</span> <span class="ow">in</span> <span class="n">clean_name</span> <span class="ow">or</span> <span class="s2">"</span><span class="se">\\</span><span class="s2">"</span> <span class="ow">in</span> <span class="n">clean_name</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="s2">"Имя контейнера не должно содержать разделители пути."</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">clean_name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"."</span><span class="p">,</span> <span class="s2">".."</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="s2">"Недопустимое имя контейнера."</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">clean_output</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="n">clean_output</span><span class="p">)</span> <span class="ow">or</span> <span class="n">clean_output</span><span class="o">.</span><span class="n">endswith</span><span class="p">((</span><span class="s2">"/"</span><span class="p">,</span> <span class="s2">"</span><span class="se">\\</span><span class="s2">"</span><span class="p">)):</span>
+                <span class="n">path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">clean_output</span><span class="p">,</span> <span class="n">clean_name</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">parent_dir</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">clean_output</span><span class="p">)</span>
+                <span class="n">path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">parent_dir</span><span class="p">,</span> <span class="n">clean_name</span><span class="p">)</span> <span class="k">if</span> <span class="n">parent_dir</span> <span class="k">else</span> <span class="n">clean_name</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">path</span> <span class="o">=</span> <span class="n">clean_name</span>
+    <span class="k">elif</span> <span class="n">clean_output</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="n">clean_output</span><span class="p">)</span> <span class="ow">or</span> <span class="n">clean_output</span><span class="o">.</span><span class="n">endswith</span><span class="p">((</span><span class="s2">"/"</span><span class="p">,</span> <span class="s2">"</span><span class="se">\\</span><span class="s2">"</span><span class="p">)):</span>
+            <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span>
+                <span class="s2">"-o указывает на папку: добавьте --name или укажите полный путь к файлу контейнера."</span>
+            <span class="p">)</span>
+        <span class="n">path</span> <span class="o">=</span> <span class="n">clean_output</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span>
+            <span class="s2">"Необходимо указать имя контейнера (--name) или путь вывода (-o/--output)."</span>
+        <span class="p">)</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">path</span><span class="p">)</span> <span class="ow">or</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">path</span><span class="p">)</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"."</span><span class="p">,</span> <span class="s2">".."</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="s2">"Не удалось определить имя файла контейнера."</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">path</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_require_paranoid_support</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">AES_NI_is_enabled</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span>
+            <span class="s2">"Уровень 3 (paranoid) недоступен: процессор без аппаратного AES (AES-NI). "</span>
+            <span class="s2">"Используйте уровень 1 или 2."</span>
+        <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_load_keyfile</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bytearray</span><span class="p">:</span>
+    <span class="k">return</span> <span class="n">read_keyfile</span><span class="p">(</span><span class="n">normalize_unicode</span><span class="p">(</span><span class="n">path</span><span class="p">))</span>
+
+
+<div class="viewcode-block" id="validate_password_for_level">
+<a class="viewcode-back" href="../api/cli.html#crypto_container_cli.validate_password_for_level">[документация]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">validate_password_for_level</span><span class="p">(</span><span class="n">password</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">level</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""Возвращает результат проверки пароля и список невыполненных требований."""</span>
+    <span class="n">password</span> <span class="o">=</span> <span class="n">normalize_unicode</span><span class="p">(</span><span class="n">password</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">level</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">False</span><span class="p">,</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"неизвестный уровень шифрования: </span><span class="si">{</span><span class="n">level</span><span class="si">}</span><span class="s2">"</span><span class="p">]</span>
+
+    <span class="n">min_len</span><span class="p">,</span> <span class="n">min_digits</span><span class="p">,</span> <span class="n">min_upper</span><span class="p">,</span> <span class="n">min_special</span> <span class="o">=</span> <span class="n">PASSWORD_LIMITS</span><span class="p">[</span><span class="n">level</span><span class="p">]</span>
+
+    <span class="n">digits_count</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">ch</span><span class="o">.</span><span class="n">isdigit</span><span class="p">()</span> <span class="k">for</span> <span class="n">ch</span> <span class="ow">in</span> <span class="n">password</span><span class="p">)</span>
+    <span class="n">upper_count</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">ch</span><span class="o">.</span><span class="n">isupper</span><span class="p">()</span> <span class="k">for</span> <span class="n">ch</span> <span class="ow">in</span> <span class="n">password</span><span class="p">)</span>
+    <span class="n">special_chars</span> <span class="o">=</span> <span class="p">[</span><span class="n">ch</span> <span class="k">for</span> <span class="n">ch</span> <span class="ow">in</span> <span class="n">password</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">ch</span><span class="o">.</span><span class="n">isalnum</span><span class="p">()]</span>
+    <span class="n">unique_special_count</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">special_chars</span><span class="p">))</span>
+
+    <span class="n">errors</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">password</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">min_len</span><span class="p">:</span>
+        <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"минимум </span><span class="si">{</span><span class="n">min_len</span><span class="si">}</span><span class="s2"> символов"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">digits_count</span> <span class="o">&lt;</span> <span class="n">min_digits</span><span class="p">:</span>
+        <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"минимум </span><span class="si">{</span><span class="n">min_digits</span><span class="si">}</span><span class="s2"> цифр"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">upper_count</span> <span class="o">&lt;</span> <span class="n">min_upper</span><span class="p">:</span>
+        <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"минимум </span><span class="si">{</span><span class="n">min_upper</span><span class="si">}</span><span class="s2"> заглавных букв"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">unique_special_count</span> <span class="o">&lt;</span> <span class="n">min_special</span><span class="p">:</span>
+        <span class="n">errors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"минимум 1 спецсимвол"</span> <span class="k">if</span> <span class="n">min_special</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="s2">"минимум 2 разных спецсимвола"</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="n">errors</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">,</span> <span class="n">errors</span></div>
+
+
+
+<div class="viewcode-block" id="generate_password_for_level">
+<a class="viewcode-back" href="../api/cli.html#crypto_container_cli.generate_password_for_level">[документация]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">generate_password_for_level</span><span class="p">(</span><span class="n">level</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Генерирует случайный пароль для выбранного уровня защиты."""</span>
+    <span class="n">rng</span> <span class="o">=</span> <span class="n">secrets</span><span class="o">.</span><span class="n">SystemRandom</span><span class="p">()</span>
+
+    <span class="k">if</span> <span class="n">level</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n">length</span><span class="p">,</span> <span class="n">min_digits</span><span class="p">,</span> <span class="n">min_upper</span><span class="p">,</span> <span class="n">min_special</span> <span class="o">=</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span>
+        <span class="n">special_pool</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"!"</span><span class="p">,</span> <span class="s2">"@"</span><span class="p">,</span> <span class="s2">"#"</span><span class="p">]</span>
+    <span class="k">elif</span> <span class="n">level</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="n">length</span><span class="p">,</span> <span class="n">min_digits</span><span class="p">,</span> <span class="n">min_upper</span><span class="p">,</span> <span class="n">min_special</span> <span class="o">=</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span>
+        <span class="n">special_pool</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"!"</span><span class="p">,</span> <span class="s2">"@"</span><span class="p">,</span> <span class="s2">"#"</span><span class="p">,</span> <span class="s2">"$"</span><span class="p">]</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">length</span><span class="p">,</span> <span class="n">min_digits</span><span class="p">,</span> <span class="n">min_upper</span><span class="p">,</span> <span class="n">min_special</span> <span class="o">=</span> <span class="mi">24</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">3</span>
+        <span class="n">special_pool</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"!"</span><span class="p">,</span> <span class="s2">"@"</span><span class="p">,</span> <span class="s2">"#"</span><span class="p">,</span> <span class="s2">"$"</span><span class="p">,</span> <span class="s2">"%"</span><span class="p">,</span> <span class="s2">"^"</span><span class="p">,</span> <span class="s2">"&amp;"</span><span class="p">,</span> <span class="s2">"*"</span><span class="p">]</span>
+
+    <span class="n">chars</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">chars</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">secrets</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">string</span><span class="o">.</span><span class="n">digits</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">min_digits</span><span class="p">))</span>
+    <span class="n">chars</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">secrets</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">string</span><span class="o">.</span><span class="n">ascii_uppercase</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">min_upper</span><span class="p">))</span>
+
+    <span class="k">if</span> <span class="n">level</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
+        <span class="n">chars</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="n">special_pool</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="n">min_special</span><span class="p">))</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">chars</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">secrets</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">special_pool</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">min_special</span><span class="p">))</span>
+
+    <span class="n">pool</span> <span class="o">=</span> <span class="n">string</span><span class="o">.</span><span class="n">ascii_letters</span> <span class="o">+</span> <span class="n">string</span><span class="o">.</span><span class="n">digits</span> <span class="o">+</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">special_pool</span><span class="p">)</span>
+    <span class="k">while</span> <span class="nb">len</span><span class="p">(</span><span class="n">chars</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">length</span><span class="p">:</span>
+        <span class="n">chars</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">secrets</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">pool</span><span class="p">))</span>
+
+    <span class="n">rng</span><span class="o">.</span><span class="n">shuffle</span><span class="p">(</span><span class="n">chars</span><span class="p">)</span>
+    <span class="n">candidate</span> <span class="o">=</span> <span class="n">normalize_unicode</span><span class="p">(</span><span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">chars</span><span class="p">))</span>
+    <span class="n">ok</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">validate_password_for_level</span><span class="p">(</span><span class="n">candidate</span><span class="p">,</span> <span class="n">level</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">ok</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">generate_password_for_level</span><span class="p">(</span><span class="n">level</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">candidate</span></div>
+
+
+
+<div class="viewcode-block" id="ask_password_for_pack">
+<a class="viewcode-back" href="../api/cli.html#crypto_container_cli.ask_password_for_pack">[документация]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">ask_password_for_pack</span><span class="p">(</span><span class="n">level</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">generate</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span> <span class="n">logger</span><span class="p">:</span> <span class="n">logging</span><span class="o">.</span><span class="n">Logger</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Запрашивает пароль дважды или предлагает сохранить сгенерированный пароль."""</span>
+    <span class="n">label</span> <span class="o">=</span> <span class="n">LEVEL_NAMES</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">level</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">level</span><span class="p">))</span>
+    <span class="n">length</span><span class="p">,</span> <span class="n">digits</span><span class="p">,</span> <span class="n">upper</span><span class="p">,</span> <span class="n">special</span> <span class="o">=</span> <span class="n">PASSWORD_LIMITS</span><span class="p">[</span><span class="n">level</span><span class="p">]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Выбран </span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">. Минимальные требования к паролю"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Длина от </span><span class="si">{</span><span class="n">length</span><span class="si">}</span><span class="s2"> символов, цифр — </span><span class="si">{</span><span class="n">digits</span><span class="si">}</span><span class="s2">, заглавных букв — </span><span class="si">{</span><span class="n">upper</span><span class="si">}</span><span class="s2">, "</span>
+          <span class="sa">f</span><span class="s2">"разных спецсимволов — </span><span class="si">{</span><span class="n">special</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">generate</span><span class="p">:</span>
+        <span class="n">pwd</span> <span class="o">=</span> <span class="n">generate_password_for_level</span><span class="p">(</span><span class="n">level</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Сгенерированный пароль (</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">): </span><span class="si">{</span><span class="n">pwd</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="n">ans</span> <span class="o">=</span> <span class="n">normalize_unicode</span><span class="p">(</span>
+                <span class="nb">input</span><span class="p">(</span><span class="s2">"Вы сохранили этот пароль в надёжном месте? (y/n): "</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="n">ans</span> <span class="ow">in</span> <span class="n">YES_ANSWERS</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">pwd</span>
+            <span class="k">if</span> <span class="n">ans</span> <span class="ow">in</span> <span class="n">NO_ANSWERS</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="s2">"Операция отменена: сохранение пароля не подтверждено."</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"Введите 'y' или 'n'."</span><span class="p">)</span>
+
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="n">pwd</span> <span class="o">=</span> <span class="n">normalize_unicode</span><span class="p">(</span><span class="n">getpass</span><span class="o">.</span><span class="n">getpass</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Введите пароль (</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">): "</span><span class="p">))</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">pwd</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"Ошибка: пароль не может быть пустым."</span><span class="p">)</span>
+            <span class="k">continue</span>
+        <span class="n">ok</span><span class="p">,</span> <span class="n">errors</span> <span class="o">=</span> <span class="n">validate_password_for_level</span><span class="p">(</span><span class="n">pwd</span><span class="p">,</span> <span class="n">level</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">ok</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Пароль не подходит для уровня </span><span class="si">{</span><span class="n">level</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">errors</span><span class="p">)</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
+            <span class="k">continue</span>
+        <span class="n">pwd2</span> <span class="o">=</span> <span class="n">normalize_unicode</span><span class="p">(</span><span class="n">getpass</span><span class="o">.</span><span class="n">getpass</span><span class="p">(</span><span class="s2">"Повторите пароль: "</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">pwd</span> <span class="o">!=</span> <span class="n">pwd2</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"Ошибка: пароли не совпадают."</span><span class="p">)</span>
+            <span class="k">continue</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"Пароль принят для уровня </span><span class="si">%d</span><span class="s2">."</span><span class="p">,</span> <span class="n">level</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">pwd</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_split_paths</span><span class="p">(</span><span class="n">raw</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+    <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">"nt"</span><span class="p">:</span>
+        <span class="n">parts</span> <span class="o">=</span> <span class="n">shlex</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">raw</span><span class="p">,</span> <span class="n">posix</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="k">return</span> <span class="p">[</span>
+            <span class="n">p</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">2</span> <span class="ow">and</span> <span class="n">p</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="n">p</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="ow">and</span> <span class="n">p</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">in</span> <span class="s2">"</span><span class="se">\"</span><span class="s2">'"</span> <span class="k">else</span> <span class="n">p</span>
+            <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">parts</span>
+        <span class="p">]</span>
+    <span class="k">return</span> <span class="n">shlex</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">raw</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_choose_sources_again</span><span class="p">(</span>
+    <span class="n">current_selection</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="n">message</span><span class="p">:</span> <span class="nb">str</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Внимание: </span><span class="si">{</span><span class="n">message</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Текущий выбор:"</span><span class="p">,</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">current_selection</span><span class="p">))</span>
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="n">raw</span> <span class="o">=</span> <span class="n">normalize_unicode</span><span class="p">(</span>
+            <span class="nb">input</span><span class="p">(</span>
+                <span class="s2">"Введите новые пути через пробел (пути с пробелами - в кавычках) "</span>
+                <span class="s2">"или оставьте пустым для отмены: "</span>
+            <span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">raw</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">parts</span> <span class="o">=</span> <span class="n">_split_paths</span><span class="p">(</span><span class="n">raw</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Не удалось разобрать пути: </span><span class="si">{</span><span class="n">exc</span><span class="si">}</span><span class="s2">. Проверьте кавычки."</span><span class="p">)</span>
+            <span class="k">continue</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">parts</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">normalize_unicode</span><span class="p">(</span><span class="n">item</span><span class="p">)</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">parts</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_add_paranoid_padding</span><span class="p">(</span><span class="n">archive</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">,</span> <span class="n">logger</span><span class="p">:</span> <span class="n">logging</span><span class="o">.</span><span class="n">Logger</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bytes</span><span class="p">:</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">junk_len</span> <span class="o">=</span> <span class="n">hide_len_size</span><span class="p">(</span><span class="n">archive</span><span class="p">,</span> <span class="n">PARANOID_ROUND_NUM</span><span class="p">)</span>
+        <span class="n">payload</span> <span class="o">=</span> <span class="n">add_junk</span><span class="p">(</span><span class="n">archive</span><span class="p">,</span> <span class="n">junk_len</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"Паддинг не создан: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">exc</span><span class="p">,</span> <span class="n">exc_info</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span>
+            <span class="s2">"Выбор слишком велик для маскировки размера в режиме paranoid "</span>
+            <span class="sa">f</span><span class="s2">"(</span><span class="si">{</span><span class="n">exc</span><span class="si">}</span><span class="s2">). Уменьшите выбор файлов или используйте уровень 1/2."</span>
+        <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"Паддинг для маскировки длины: </span><span class="si">%d</span><span class="s2"> байт (+12 байт трейлер)."</span><span class="p">,</span> <span class="n">junk_len</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">payload</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_encrypt_payload</span><span class="p">(</span>
+    <span class="n">payload</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">,</span>
+    <span class="n">password</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">level</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">data_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">keyfile_data</span><span class="p">:</span> <span class="nb">bytearray</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bytes</span><span class="p">,</span> <span class="nb">dict</span><span class="p">]:</span>
+    <span class="n">password</span> <span class="o">=</span> <span class="n">normalize_unicode</span><span class="p">(</span><span class="n">password</span><span class="p">)</span>
+    <span class="n">data_name</span> <span class="o">=</span> <span class="n">normalize_unicode</span><span class="p">(</span><span class="n">data_name</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">level</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">):</span>
+        <span class="n">res</span> <span class="o">=</span> <span class="n">encrypt</span><span class="p">(</span><span class="n">payload</span><span class="p">,</span> <span class="n">password</span><span class="p">,</span> <span class="n">level</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">level</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">keyfile_data</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="s2">"Для уровня 3 (paranoid) необходимо указать --keyfile."</span><span class="p">)</span>
+        <span class="n">res</span> <span class="o">=</span> <span class="n">paranoid_crypt_data</span><span class="p">(</span><span class="n">payload</span><span class="p">,</span> <span class="n">password</span><span class="p">,</span> <span class="n">data_name</span><span class="p">,</span> <span class="n">keyfile_data</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Неизвестный уровень шифрования: </span><span class="si">{</span><span class="n">level</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="n">meta</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"version"</span><span class="p">:</span> <span class="n">CRYPTO_META_VERSION</span><span class="p">,</span>
+        <span class="s2">"level"</span><span class="p">:</span> <span class="n">level</span><span class="p">,</span>
+        <span class="s2">"data_name"</span><span class="p">:</span> <span class="n">data_name</span><span class="p">,</span>
+        <span class="s2">"aad"</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">(</span><span class="n">res</span><span class="p">[</span><span class="s2">"aad"</span><span class="p">])</span><span class="o">.</span><span class="n">hex</span><span class="p">(),</span>
+    <span class="p">}</span>
+    <span class="k">return</span> <span class="n">res</span><span class="p">[</span><span class="s2">"crypted"</span><span class="p">],</span> <span class="n">meta</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_encode_container_bytes</span><span class="p">(</span>
+    <span class="n">archive_format</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">crypto_meta</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span>
+    <span class="n">container_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">ciphertext</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bytes</span><span class="p">:</span>
+    <span class="n">header_obj</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"header_version"</span><span class="p">:</span> <span class="n">CONTAINER_HEADER_VERSION</span><span class="p">,</span>
+        <span class="s2">"archive_format"</span><span class="p">:</span> <span class="n">archive_format</span><span class="p">,</span>
+        <span class="s2">"container_name"</span><span class="p">:</span> <span class="n">normalize_unicode</span><span class="p">(</span><span class="n">container_name</span><span class="p">)</span> <span class="k">if</span> <span class="n">container_name</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="s2">"crypto"</span><span class="p">:</span> <span class="n">crypto_meta</span><span class="p">,</span>
+    <span class="p">}</span>
+    <span class="n">header_raw</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">header_obj</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">header_raw</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">MAX_HEADER_SIZE</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="s2">"Заголовок контейнера слишком велик."</span><span class="p">)</span>
+    <span class="k">return</span> <span class="sa">b</span><span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="n">header_raw</span><span class="p">)</span><span class="o">.</span><span class="n">to_bytes</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="s2">"big"</span><span class="p">),</span> <span class="n">header_raw</span><span class="p">,</span> <span class="n">ciphertext</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_decode_container_bytes</span><span class="p">(</span><span class="n">container_bytes</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">dict</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">]:</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">container_bytes</span><span class="p">,</span> <span class="p">(</span><span class="nb">bytes</span><span class="p">,</span> <span class="nb">bytearray</span><span class="p">))</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">container_bytes</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">4</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="s2">"Контейнер повреждён или имеет некорректный размер."</span><span class="p">)</span>
+
+    <span class="n">header_len</span> <span class="o">=</span> <span class="nb">int</span><span class="o">.</span><span class="n">from_bytes</span><span class="p">(</span><span class="n">container_bytes</span><span class="p">[:</span><span class="mi">4</span><span class="p">],</span> <span class="s2">"big"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="p">(</span>
+        <span class="n">header_len</span> <span class="o">&lt;=</span> <span class="mi">0</span>
+        <span class="ow">or</span> <span class="n">header_len</span> <span class="o">&gt;</span> <span class="n">MAX_HEADER_SIZE</span>
+        <span class="ow">or</span> <span class="mi">4</span> <span class="o">+</span> <span class="n">header_len</span> <span class="o">&gt;=</span> <span class="nb">len</span><span class="p">(</span><span class="n">container_bytes</span><span class="p">)</span>
+    <span class="p">):</span>
+        <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="s2">"Некорректная длина заголовка контейнера."</span><span class="p">)</span>
+
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">header_obj</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="nb">bytes</span><span class="p">(</span><span class="n">container_bytes</span><span class="p">[</span><span class="mi">4</span> <span class="p">:</span> <span class="mi">4</span> <span class="o">+</span> <span class="n">header_len</span><span class="p">])</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">))</span>
+    <span class="k">except</span> <span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="ne">RecursionError</span><span class="p">)</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="s2">"Повреждён заголовок контейнера."</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">header_obj</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="s2">"Неверная структура заголовка контейнера."</span><span class="p">)</span>
+
+    <span class="n">version</span> <span class="o">=</span> <span class="n">header_obj</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"header_version"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">version</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="nb">int</span> <span class="ow">or</span> <span class="n">version</span> <span class="o">!=</span> <span class="n">CONTAINER_HEADER_VERSION</span><span class="p">:</span>
+        <span class="n">shown</span> <span class="o">=</span> <span class="n">version</span> <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">version</span><span class="p">)</span> <span class="ow">is</span> <span class="nb">int</span> <span class="k">else</span> <span class="s2">"?"</span>
+        <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"Unsupported container version: </span><span class="si">{</span><span class="n">shown</span><span class="si">}</span><span class="s2"> "</span>
+            <span class="sa">f</span><span class="s2">"(поддерживается только версия </span><span class="si">{</span><span class="n">CONTAINER_HEADER_VERSION</span><span class="si">}</span><span class="s2">)."</span>
+        <span class="p">)</span>
+
+    <span class="n">archive_format</span> <span class="o">=</span> <span class="n">header_obj</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"archive_format"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">archive_format</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">or</span> <span class="n">archive_format</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">FORMATS</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="s2">"Неизвестный формат архива в заголовке контейнера."</span><span class="p">)</span>
+
+    <span class="n">container_name</span> <span class="o">=</span> <span class="n">header_obj</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"container_name"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">container_name</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">container_name</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="s2">"Неверное имя контейнера в заголовке."</span><span class="p">)</span>
+
+    <span class="n">crypto_meta</span> <span class="o">=</span> <span class="n">header_obj</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"crypto"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">crypto_meta</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="s2">"Отсутствуют криптографические метаданные в заголовке."</span><span class="p">)</span>
+
+    <span class="n">meta_version</span> <span class="o">=</span> <span class="n">crypto_meta</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"version"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">meta_version</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="nb">int</span> <span class="ow">or</span> <span class="n">meta_version</span> <span class="o">!=</span> <span class="n">CRYPTO_META_VERSION</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="s2">"Неподдерживаемая версия криптографических метаданных."</span><span class="p">)</span>
+
+    <span class="n">level</span> <span class="o">=</span> <span class="n">crypto_meta</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"level"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">level</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="nb">int</span> <span class="ow">or</span> <span class="n">level</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="s2">"Неверный уровень шифрования в заголовке контейнера."</span><span class="p">)</span>
+
+    <span class="n">data_name</span> <span class="o">=</span> <span class="n">crypto_meta</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"data_name"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">data_name</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data_name</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="s2">"Неверное имя данных в заголовке контейнера."</span><span class="p">)</span>
+
+    <span class="n">aad_hex</span> <span class="o">=</span> <span class="n">crypto_meta</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"aad"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">aad_hex</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">aad_hex</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="s2">"В заголовке отсутствует AAD."</span><span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">aad</span> <span class="o">=</span> <span class="nb">bytes</span><span class="o">.</span><span class="n">fromhex</span><span class="p">(</span><span class="n">aad_hex</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="s2">"AAD в заголовке повреждён."</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">aad</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">aad</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">MAX_AAD_SIZE</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="s2">"AAD в заголовке имеет недопустимый размер."</span><span class="p">)</span>
+
+    <span class="n">ciphertext</span> <span class="o">=</span> <span class="nb">bytes</span><span class="p">(</span><span class="n">container_bytes</span><span class="p">[</span><span class="mi">4</span> <span class="o">+</span> <span class="n">header_len</span> <span class="p">:])</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">ciphertext</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">AEAD_TAG_SIZE</span> <span class="o">+</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="s2">"Шифротекст повреждён или слишком короткий."</span><span class="p">)</span>
+
+    <span class="n">crypto_info</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"level"</span><span class="p">:</span> <span class="n">level</span><span class="p">,</span>
+        <span class="s2">"data_name"</span><span class="p">:</span> <span class="n">normalize_unicode</span><span class="p">(</span><span class="n">data_name</span><span class="p">)</span> <span class="k">if</span> <span class="n">data_name</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="s2">"aad"</span><span class="p">:</span> <span class="n">aad</span><span class="p">,</span>
+    <span class="p">}</span>
+    <span class="k">return</span> <span class="n">archive_format</span><span class="p">,</span> <span class="n">crypto_info</span><span class="p">,</span> <span class="n">ciphertext</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_decrypt_payload</span><span class="p">(</span>
+    <span class="n">crypto_info</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span>
+    <span class="n">ciphertext</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">,</span>
+    <span class="n">password</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">container_basename</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">keyfile_data</span><span class="p">:</span> <span class="nb">bytearray</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bytes</span><span class="p">:</span>
+    <span class="n">password</span> <span class="o">=</span> <span class="n">normalize_unicode</span><span class="p">(</span><span class="n">password</span><span class="p">)</span>
+    <span class="n">level</span> <span class="o">=</span> <span class="n">crypto_info</span><span class="p">[</span><span class="s2">"level"</span><span class="p">]</span>
+    <span class="n">aad</span> <span class="o">=</span> <span class="n">crypto_info</span><span class="p">[</span><span class="s2">"aad"</span><span class="p">]</span>
+
+    <span class="k">if</span> <span class="n">level</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">bytes</span><span class="p">(</span><span class="n">decrypt</span><span class="p">(</span><span class="n">ciphertext</span><span class="p">,</span> <span class="n">password</span><span class="p">,</span> <span class="n">aad</span><span class="p">))</span>
+
+    <span class="k">if</span> <span class="n">level</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">keyfile_data</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="s2">"Для уровня 3 (paranoid) необходимо указать --keyfile."</span><span class="p">)</span>
+        <span class="n">plain</span> <span class="o">=</span> <span class="n">paranoid_decrypt_data</span><span class="p">(</span><span class="n">ciphertext</span><span class="p">,</span> <span class="n">password</span><span class="p">,</span> <span class="n">aad</span><span class="p">,</span> <span class="n">container_basename</span><span class="p">,</span> <span class="n">keyfile_data</span><span class="p">)</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">remove_junk</span><span class="p">(</span><span class="n">plain</span><span class="p">)</span>
+            <span class="k">return</span> <span class="nb">bytes</span><span class="p">(</span><span class="n">plain</span><span class="p">)</span>
+        <span class="k">finally</span><span class="p">:</span>
+            <span class="n">wipe</span><span class="p">(</span><span class="n">plain</span><span class="p">)</span>
+
+    <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Неизвестный уровень шифрования в контейнере: </span><span class="si">{</span><span class="n">level</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_decrypt_with_retries</span><span class="p">(</span>
+    <span class="n">crypto_info</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span>
+    <span class="n">ciphertext</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">,</span>
+    <span class="n">container_basename</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">keyfile_data</span><span class="p">:</span> <span class="nb">bytearray</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">logger</span><span class="p">:</span> <span class="n">logging</span><span class="o">.</span><span class="n">Logger</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bytes</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">attempt</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">MAX_PASSWORD_ATTEMPTS</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">password</span> <span class="o">=</span> <span class="n">normalize_unicode</span><span class="p">(</span><span class="n">getpass</span><span class="o">.</span><span class="n">getpass</span><span class="p">(</span><span class="s2">"Введите пароль контейнера: "</span><span class="p">))</span>
+        <span class="n">failed</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">password</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"Ошибка: пароль не может быть пустым."</span><span class="p">)</span>
+            <span class="n">failed</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">_decrypt_payload</span><span class="p">(</span>
+                    <span class="n">crypto_info</span><span class="p">,</span> <span class="n">ciphertext</span><span class="p">,</span> <span class="n">password</span><span class="p">,</span> <span class="n">container_basename</span><span class="p">,</span> <span class="n">keyfile_data</span>
+                <span class="p">)</span>
+            <span class="k">except</span> <span class="n">ContainerError</span><span class="p">:</span>
+                <span class="k">raise</span>
+            <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+                <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"Попытка </span><span class="si">%d</span><span class="s2"> не удалась: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">attempt</span><span class="p">,</span> <span class="n">exc</span><span class="p">,</span> <span class="n">exc_info</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+                <span class="n">failed</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="k">if</span> <span class="n">failed</span> <span class="ow">and</span> <span class="n">attempt</span> <span class="o">&lt;</span> <span class="n">MAX_PASSWORD_ATTEMPTS</span><span class="p">:</span>
+            <span class="n">left</span> <span class="o">=</span> <span class="n">MAX_PASSWORD_ATTEMPTS</span> <span class="o">-</span> <span class="n">attempt</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Неверный пароль или контейнер повреждён. Осталось попыток: </span><span class="si">{</span><span class="n">left</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
+    <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span>
+        <span class="s2">"Неверный пароль или контейнер повреждён (AEAD не различает эти случаи). "</span>
+        <span class="sa">f</span><span class="s2">"Попытки исчерпаны (</span><span class="si">{</span><span class="n">MAX_PASSWORD_ATTEMPTS</span><span class="si">}</span><span class="s2">)."</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_file_fingerprint</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span>
+    <span class="n">st</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">lstat</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">st</span><span class="o">.</span><span class="n">st_dev</span><span class="p">,</span> <span class="n">st</span><span class="o">.</span><span class="n">st_ino</span><span class="p">,</span> <span class="n">st</span><span class="o">.</span><span class="n">st_size</span><span class="p">,</span> <span class="n">st</span><span class="o">.</span><span class="n">st_mtime_ns</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_snapshot_sources</span><span class="p">(</span><span class="n">paths</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">],</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]]:</span>
+    <span class="n">files</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">dirs</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">raw</span> <span class="ow">in</span> <span class="n">paths</span><span class="p">:</span>
+        <span class="n">target</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">normalize_unicode</span><span class="p">(</span><span class="n">raw</span><span class="p">))</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">lexists</span><span class="p">(</span><span class="n">target</span><span class="p">):</span>
+            <span class="k">continue</span>
+        <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="n">target</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">islink</span><span class="p">(</span><span class="n">target</span><span class="p">):</span>
+            <span class="n">dirs</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">target</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">root</span><span class="p">,</span> <span class="n">dirnames</span><span class="p">,</span> <span class="n">filenames</span> <span class="ow">in</span> <span class="n">os</span><span class="o">.</span><span class="n">walk</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="n">followlinks</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+                <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">dirnames</span><span class="p">:</span>
+                    <span class="n">full</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="n">name</span><span class="p">))</span>
+                    <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">islink</span><span class="p">(</span><span class="n">full</span><span class="p">):</span>
+                        <span class="n">files</span><span class="p">[</span><span class="n">full</span><span class="p">]</span> <span class="o">=</span> <span class="n">_file_fingerprint</span><span class="p">(</span><span class="n">full</span><span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="n">dirs</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">full</span><span class="p">)</span>
+                <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">filenames</span><span class="p">:</span>
+                    <span class="n">full</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="n">name</span><span class="p">))</span>
+                    <span class="n">files</span><span class="p">[</span><span class="n">full</span><span class="p">]</span> <span class="o">=</span> <span class="n">_file_fingerprint</span><span class="p">(</span><span class="n">full</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">files</span><span class="p">[</span><span class="n">target</span><span class="p">]</span> <span class="o">=</span> <span class="n">_file_fingerprint</span><span class="p">(</span><span class="n">target</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">files</span><span class="p">,</span> <span class="n">dirs</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_is_protected</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">protected</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+    <span class="n">abs_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">normcase</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">path</span><span class="p">))</span>
+    <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">protected</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">abs_path</span> <span class="o">==</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">normcase</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">item</span><span class="p">)):</span>
+            <span class="k">return</span> <span class="kc">True</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">samefile</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">item</span><span class="p">):</span>
+                <span class="k">return</span> <span class="kc">True</span>
+        <span class="k">except</span> <span class="ne">OSError</span><span class="p">:</span>
+            <span class="k">pass</span>
+    <span class="k">return</span> <span class="kc">False</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_verify_sources_unchanged</span><span class="p">(</span>
+    <span class="n">paths</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+    <span class="n">snapshot</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">],</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]],</span>
+    <span class="n">protected</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+    <span class="n">old_files</span><span class="p">,</span> <span class="n">old_dirs</span> <span class="o">=</span> <span class="n">snapshot</span>
+    <span class="n">new_files</span><span class="p">,</span> <span class="n">new_dirs</span> <span class="o">=</span> <span class="n">_snapshot_sources</span><span class="p">(</span><span class="n">paths</span><span class="p">)</span>
+    <span class="n">changed</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">old_files</span><span class="p">)</span> <span class="o">|</span> <span class="nb">set</span><span class="p">(</span><span class="n">new_files</span><span class="p">)):</span>
+        <span class="k">if</span> <span class="n">_is_protected</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">protected</span><span class="p">):</span>
+            <span class="k">continue</span>
+        <span class="k">if</span> <span class="n">old_files</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">path</span><span class="p">)</span> <span class="o">!=</span> <span class="n">new_files</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
+            <span class="n">changed</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">old_dirs</span> <span class="o">^</span> <span class="n">new_dirs</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">_is_protected</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">protected</span><span class="p">):</span>
+            <span class="n">changed</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">changed</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_safe_delete_sources</span><span class="p">(</span>
+    <span class="n">snapshot</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">],</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]],</span>
+    <span class="n">protected</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+    <span class="n">logger</span><span class="p">:</span> <span class="n">logging</span><span class="o">.</span><span class="n">Logger</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]]:</span>
+    <span class="n">files</span><span class="p">,</span> <span class="n">dirs</span> <span class="o">=</span> <span class="n">snapshot</span>
+    <span class="n">deleted</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">failed</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">files</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">_is_protected</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">protected</span><span class="p">):</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"Пропущено удаление защищённого пути: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">path</span><span class="p">)</span>
+            <span class="n">failed</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+            <span class="k">continue</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">_file_fingerprint</span><span class="p">(</span><span class="n">path</span><span class="p">)</span> <span class="o">!=</span> <span class="n">files</span><span class="p">[</span><span class="n">path</span><span class="p">]:</span>
+                <span class="k">raise</span> <span class="ne">OSError</span><span class="p">(</span><span class="s2">"файл изменился перед удалением"</span><span class="p">)</span>
+            <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+            <span class="n">deleted</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">OSError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"Не удалось удалить '</span><span class="si">%s</span><span class="s2">': </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">exc</span><span class="p">)</span>
+            <span class="n">failed</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+
+    <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">dirs</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">p</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">sep</span><span class="p">)),</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">os</span><span class="o">.</span><span class="n">rmdir</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+            <span class="n">deleted</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">OSError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"Папка не удалена '</span><span class="si">%s</span><span class="s2">': </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">exc</span><span class="p">)</span>
+            <span class="n">failed</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">deleted</span><span class="p">,</span> <span class="n">failed</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_offer_delete_sources</span><span class="p">(</span>
+    <span class="n">used_sources</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+    <span class="n">snapshot</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">],</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]],</span>
+    <span class="n">protected</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+    <span class="n">logger</span><span class="p">:</span> <span class="n">logging</span><span class="o">.</span><span class="n">Logger</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">changed</span> <span class="o">=</span> <span class="n">_verify_sources_unchanged</span><span class="p">(</span><span class="n">used_sources</span><span class="p">,</span> <span class="n">snapshot</span><span class="p">,</span> <span class="n">protected</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">changed</span><span class="p">:</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
+            <span class="s2">"Удаление отменено: исходные файлы изменились во время упаковки: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span>
+            <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">changed</span><span class="p">),</span>
+        <span class="p">)</span>
+        <span class="k">return</span>
+
+    <span class="nb">print</span><span class="p">(</span>
+        <span class="s2">"ВНИМАНИЕ: удаление выполняет сам CLI. Оно не гарантирует защиту от подмены "</span>
+        <span class="s2">"файлов (race/swap) в момент удаления, а содержимое удалённых файлов может "</span>
+        <span class="s2">"оставаться восстановимым на диске."</span>
+    <span class="p">)</span>
+    <span class="n">confirm</span> <span class="o">=</span> <span class="n">normalize_unicode</span><span class="p">(</span>
+        <span class="nb">input</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"Подтвердите удаление </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">used_sources</span><span class="p">)</span><span class="si">}</span><span class="s2"> выбранных источников после упаковки (y/n): "</span>
+        <span class="p">)</span>
+        <span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+        <span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="n">confirm</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">YES_ANSWERS</span><span class="p">:</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Удаление исходных файлов отменено пользователем."</span><span class="p">)</span>
+        <span class="k">return</span>
+
+    <span class="n">deleted</span><span class="p">,</span> <span class="n">failed</span> <span class="o">=</span> <span class="n">_safe_delete_sources</span><span class="p">(</span><span class="n">snapshot</span><span class="p">,</span> <span class="n">protected</span><span class="p">,</span> <span class="n">logger</span><span class="p">)</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Удалено объектов: </span><span class="si">%d</span><span class="s2">"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">deleted</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">failed</span><span class="p">:</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"Не удалено или пропущено (</span><span class="si">%d</span><span class="s2">): </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">failed</span><span class="p">),</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">failed</span><span class="p">))</span>
+
+
+<div class="viewcode-block" id="choose_pack_level">
+<a class="viewcode-back" href="../api/cli.html#crypto_container_cli.choose_pack_level">[документация]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">choose_pack_level</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Запрашивает уровень защиты. Enter выбирает уровень 2."""</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Выберите уровень защиты"</span><span class="p">)</span>
+    <span class="n">descriptions</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="mi">1</span><span class="p">:</span> <span class="s2">"FAST — быстрый, ChaCha20-Poly1305"</span><span class="p">,</span>
+        <span class="mi">2</span><span class="p">:</span> <span class="s2">"NORMAL — стандартный, AES-256-GCM (рекомендуется)"</span><span class="p">,</span>
+        <span class="mi">3</span><span class="p">:</span> <span class="s2">"PARANOID — AES-256-GCM и ключевой файл"</span><span class="p">,</span>
+    <span class="p">}</span>
+    <span class="k">for</span> <span class="n">level</span><span class="p">,</span> <span class="n">description</span> <span class="ow">in</span> <span class="n">descriptions</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  [</span><span class="si">{</span><span class="n">level</span><span class="si">}</span><span class="s2">] </span><span class="si">{</span><span class="n">description</span><span class="si">}</span><span class="s2">. Пароль от </span><span class="si">{</span><span class="n">PASSWORD_LIMITS</span><span class="p">[</span><span class="n">level</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> символов."</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"      Уровень 3 скрывает точный размер архива и привязан к имени контейнера."</span><span class="p">)</span>
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="n">choice</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Уровень [1–3] (Enter — 2): "</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="ow">or</span> <span class="s2">"2"</span>
+        <span class="k">if</span> <span class="n">choice</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"1"</span><span class="p">,</span> <span class="s2">"2"</span><span class="p">,</span> <span class="s2">"3"</span><span class="p">):</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"Введите 1, 2 или 3."</span><span class="p">)</span>
+            <span class="k">continue</span>
+        <span class="k">if</span> <span class="n">choice</span> <span class="o">==</span> <span class="s2">"3"</span><span class="p">:</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">_require_paranoid_support</span><span class="p">()</span>
+            <span class="k">except</span> <span class="p">(</span><span class="n">ContainerError</span><span class="p">,</span> <span class="ne">RuntimeError</span><span class="p">)</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="n">exc</span><span class="p">)</span>
+                <span class="k">continue</span>
+        <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">choice</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="run_pack">
+<a class="viewcode-back" href="../api/cli.html#crypto_container_cli.run_pack">[документация]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">run_pack</span><span class="p">(</span><span class="n">args</span><span class="p">:</span> <span class="n">argparse</span><span class="o">.</span><span class="n">Namespace</span><span class="p">,</span> <span class="n">logger</span><span class="p">:</span> <span class="n">logging</span><span class="o">.</span><span class="n">Logger</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Создаёт контейнер и проверяет его до сохранения. Возвращает код завершения."""</span>
+    <span class="n">output_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">resolve_container_output_path</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">output</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">name</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">lexists</span><span class="p">(</span><span class="n">output_path</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Контейнер уже существует и не будет перезаписан: </span><span class="si">{</span><span class="n">output_path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">output_path</span><span class="p">)):</span>
+        <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Каталог для контейнера не существует: </span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">output_path</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">container_label</span> <span class="o">=</span> <span class="n">normalize_unicode</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">output_path</span><span class="p">))</span>
+
+    <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">level</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">args</span><span class="o">.</span><span class="n">level</span> <span class="o">=</span> <span class="n">choose_pack_level</span><span class="p">()</span>
+    <span class="k">elif</span> <span class="n">args</span><span class="o">.</span><span class="n">level</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
+        <span class="n">_require_paranoid_support</span><span class="p">()</span>
+
+    <span class="n">keyfile_arg</span> <span class="o">=</span> <span class="n">normalize_unicode</span><span class="p">((</span><span class="n">args</span><span class="o">.</span><span class="n">keyfile</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span> <span class="ow">or</span> <span class="kc">None</span>
+    <span class="n">keyfile_data</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">level</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">keyfile_arg</span><span class="p">:</span>
+            <span class="n">raw</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Путь к ключевому файлу (Enter — отмена): "</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+            <span class="n">keyfile_arg</span> <span class="o">=</span> <span class="n">normalize_unicode</span><span class="p">(</span><span class="n">raw</span><span class="o">.</span><span class="n">removeprefix</span><span class="p">(</span><span class="s1">'"'</span><span class="p">)</span><span class="o">.</span><span class="n">removesuffix</span><span class="p">(</span><span class="s1">'"'</span><span class="p">))</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">keyfile_arg</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="s2">"Создание контейнера отменено."</span><span class="p">)</span>
+        <span class="n">keyfile_data</span> <span class="o">=</span> <span class="n">_load_keyfile</span><span class="p">(</span><span class="n">keyfile_arg</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">keyfile_arg</span><span class="p">:</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"--keyfile используется только на уровне 3 и будет проигнорирован."</span><span class="p">)</span>
+
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">_pack_core</span><span class="p">(</span><span class="n">args</span><span class="p">,</span> <span class="n">logger</span><span class="p">,</span> <span class="n">output_path</span><span class="p">,</span> <span class="n">container_label</span><span class="p">,</span> <span class="n">keyfile_data</span><span class="p">,</span> <span class="n">keyfile_arg</span><span class="p">)</span>
+    <span class="k">finally</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">keyfile_data</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">wipe</span><span class="p">(</span><span class="n">keyfile_data</span><span class="p">)</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"Буфер keyfile затёрт."</span><span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_pack_core</span><span class="p">(</span>
+    <span class="n">args</span><span class="p">:</span> <span class="n">argparse</span><span class="o">.</span><span class="n">Namespace</span><span class="p">,</span>
+    <span class="n">logger</span><span class="p">:</span> <span class="n">logging</span><span class="o">.</span><span class="n">Logger</span><span class="p">,</span>
+    <span class="n">output_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">container_label</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">keyfile_data</span><span class="p">:</span> <span class="nb">bytearray</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">keyfile_arg</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+    <span class="n">level</span> <span class="o">=</span> <span class="n">args</span><span class="o">.</span><span class="n">level</span>
+    <span class="n">selection</span> <span class="o">=</span> <span class="p">[</span><span class="n">normalize_unicode</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">args</span><span class="o">.</span><span class="n">sources</span><span class="p">]</span>
+    <span class="n">password</span> <span class="o">=</span> <span class="n">ask_password_for_pack</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="n">level</span><span class="p">,</span> <span class="n">generate</span><span class="o">=</span><span class="n">args</span><span class="o">.</span><span class="n">generate</span><span class="p">,</span> <span class="n">logger</span><span class="o">=</span><span class="n">logger</span><span class="p">)</span>
+
+    <span class="n">state</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"sources"</span><span class="p">:</span> <span class="n">selection</span><span class="p">,</span> <span class="s2">"snapshot"</span><span class="p">:</span> <span class="n">_snapshot_sources</span><span class="p">(</span><span class="n">selection</span><span class="p">)}</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">on_reselect</span><span class="p">(</span><span class="n">current_sel</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span> <span class="n">msg</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">revised</span> <span class="o">=</span> <span class="n">_choose_sources_again</span><span class="p">(</span><span class="n">current_sel</span><span class="p">,</span> <span class="n">msg</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">revised</span><span class="p">:</span>
+            <span class="n">state</span><span class="p">[</span><span class="s2">"sources"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">normalize_unicode</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">revised</span><span class="p">]</span>
+            <span class="n">state</span><span class="p">[</span><span class="s2">"snapshot"</span><span class="p">]</span> <span class="o">=</span> <span class="n">_snapshot_sources</span><span class="p">(</span><span class="n">state</span><span class="p">[</span><span class="s2">"sources"</span><span class="p">])</span>
+        <span class="k">return</span> <span class="n">revised</span>
+
+    <span class="n">archive_bytes</span> <span class="o">=</span> <span class="n">pack_with_reselection</span><span class="p">(</span><span class="n">selection</span><span class="p">,</span> <span class="n">on_reselect</span><span class="p">,</span> <span class="n">archive_format</span><span class="o">=</span><span class="n">args</span><span class="o">.</span><span class="n">format</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">archive_bytes</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Упаковка отменена пользователем."</span><span class="p">)</span>
+        <span class="k">return</span> <span class="mi">1</span>
+    <span class="n">used_sources</span><span class="p">,</span> <span class="n">snapshot</span> <span class="o">=</span> <span class="n">state</span><span class="p">[</span><span class="s2">"sources"</span><span class="p">],</span> <span class="n">state</span><span class="p">[</span><span class="s2">"snapshot"</span><span class="p">]</span>
+
+    <span class="n">payload</span> <span class="o">=</span> <span class="n">_add_paranoid_padding</span><span class="p">(</span><span class="n">archive_bytes</span><span class="p">,</span> <span class="n">logger</span><span class="p">)</span> <span class="k">if</span> <span class="n">level</span> <span class="o">==</span> <span class="mi">3</span> <span class="k">else</span> <span class="n">archive_bytes</span>
+
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">payload</span><span class="p">)</span> <span class="o">+</span> <span class="n">AEAD_TAG_SIZE</span> <span class="o">+</span> <span class="n">HEADER_RESERVE</span> <span class="o">&gt;</span> <span class="n">MAX_CONTAINER_SIZE</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span>
+            <span class="s2">"Контейнер получится больше допустимого размера "</span>
+            <span class="sa">f</span><span class="s2">"(</span><span class="si">{</span><span class="n">MAX_CONTAINER_SIZE</span><span class="si">}</span><span class="s2"> байт). Уменьшите выбор файлов."</span>
+        <span class="p">)</span>
+
+    <span class="n">ciphertext</span><span class="p">,</span> <span class="n">crypto_meta</span> <span class="o">=</span> <span class="n">_encrypt_payload</span><span class="p">(</span>
+        <span class="n">payload</span><span class="p">,</span> <span class="n">password</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="n">container_label</span><span class="p">,</span> <span class="n">keyfile_data</span>
+    <span class="p">)</span>
+    <span class="n">payload</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="n">container_bytes</span> <span class="o">=</span> <span class="n">_encode_container_bytes</span><span class="p">(</span>
+        <span class="n">args</span><span class="o">.</span><span class="n">format</span><span class="p">,</span> <span class="n">crypto_meta</span><span class="p">,</span> <span class="n">container_label</span><span class="p">,</span> <span class="n">ciphertext</span>
+    <span class="p">)</span>
+    <span class="n">ciphertext</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">container_bytes</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">MAX_CONTAINER_SIZE</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"Контейнер (</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">container_bytes</span><span class="p">)</span><span class="si">}</span><span class="s2"> байт) превышает лимит </span><span class="si">{</span><span class="n">MAX_CONTAINER_SIZE</span><span class="si">}</span><span class="s2"> байт. "</span>
+            <span class="s2">"Уменьшите выбор файлов."</span>
+        <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">verify_container</span><span class="p">(</span><span class="n">actual_bytes</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">fmt</span><span class="p">,</span> <span class="n">info</span><span class="p">,</span> <span class="n">ct</span> <span class="o">=</span> <span class="n">_decode_container_bytes</span><span class="p">(</span><span class="n">actual_bytes</span><span class="p">)</span>
+            <span class="n">plain</span> <span class="o">=</span> <span class="n">_decrypt_payload</span><span class="p">(</span><span class="n">info</span><span class="p">,</span> <span class="n">ct</span><span class="p">,</span> <span class="n">password</span><span class="p">,</span> <span class="n">container_label</span><span class="p">,</span> <span class="n">keyfile_data</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">info</span><span class="p">[</span><span class="s2">"level"</span><span class="p">]</span> <span class="o">!=</span> <span class="n">level</span> <span class="ow">or</span> <span class="n">fmt</span> <span class="o">!=</span> <span class="n">args</span><span class="o">.</span><span class="n">format</span><span class="p">:</span>
+                <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"Проверка контейнера: уровень или формат не совпали с ожидаемыми."</span><span class="p">)</span>
+                <span class="k">return</span> <span class="kc">False</span>
+            <span class="k">if</span> <span class="n">plain</span> <span class="o">!=</span> <span class="n">archive_bytes</span><span class="p">:</span>
+                <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"Проверка контейнера: расшифрованный архив отличается от исходного."</span><span class="p">)</span>
+                <span class="k">return</span> <span class="kc">False</span>
+            <span class="k">return</span> <span class="kc">True</span>
+        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
+                <span class="s2">"Проверка контейнера не пройдена: </span><span class="si">%s</span><span class="s2">: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span>
+                <span class="nb">type</span><span class="p">(</span><span class="n">exc</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span>
+                <span class="n">exc</span><span class="p">,</span>
+                <span class="n">exc_info</span><span class="o">=</span><span class="n">logger</span><span class="o">.</span><span class="n">isEnabledFor</span><span class="p">(</span><span class="n">logging</span><span class="o">.</span><span class="n">DEBUG</span><span class="p">),</span>
+            <span class="p">)</span>
+            <span class="k">return</span> <span class="kc">False</span>
+
+    <span class="n">write_verified_container</span><span class="p">(</span><span class="n">output_path</span><span class="p">,</span> <span class="n">container_bytes</span><span class="p">,</span> <span class="n">verify_container</span><span class="p">)</span>
+    <span class="n">container_bytes</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">archive_bytes</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">delete_source</span><span class="p">:</span>
+        <span class="n">protected</span> <span class="o">=</span> <span class="p">{</span><span class="n">output_path</span><span class="p">}</span>
+        <span class="k">if</span> <span class="n">keyfile_arg</span><span class="p">:</span>
+            <span class="n">protected</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">keyfile_arg</span><span class="p">))</span>
+        <span class="n">_offer_delete_sources</span><span class="p">(</span><span class="n">used_sources</span><span class="p">,</span> <span class="n">snapshot</span><span class="p">,</span> <span class="n">protected</span><span class="p">,</span> <span class="n">logger</span><span class="p">)</span>
+
+    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Контейнер '</span><span class="si">%s</span><span class="s2">' успешно создан и проверен: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">container_label</span><span class="p">,</span> <span class="n">output_path</span><span class="p">)</span>
+    <span class="k">return</span> <span class="mi">0</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_pick_container_interactive</span><span class="p">(</span><span class="n">search_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"."</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="n">norm_dir</span> <span class="o">=</span> <span class="n">normalize_unicode</span><span class="p">(</span><span class="n">search_dir</span> <span class="ow">or</span> <span class="s2">"."</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="n">norm_dir</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Каталог не найден: </span><span class="si">{</span><span class="n">norm_dir</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="n">candidates</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">listdir</span><span class="p">(</span><span class="n">norm_dir</span><span class="p">)):</span>
+        <span class="n">full_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">norm_dir</span><span class="p">,</span> <span class="n">entry</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">full_path</span><span class="p">):</span>
+            <span class="k">continue</span>
+        <span class="k">if</span> <span class="n">entry</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="n">CONTAINER_EXTENSIONS</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">"."</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">entry</span><span class="p">:</span>
+            <span class="n">candidates</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">full_path</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">candidates</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"В каталоге '</span><span class="si">{</span><span class="n">norm_dir</span><span class="si">}</span><span class="s2">' не найдено подходящих контейнеров."</span><span class="p">)</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Доступные контейнеры в '</span><span class="si">{</span><span class="n">norm_dir</span><span class="si">}</span><span class="s2">':"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="n">path</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">candidates</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2">. </span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="n">choice</span> <span class="o">=</span> <span class="n">normalize_unicode</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Выберите номер контейнера (или Enter для отмены): "</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">choice</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="s2">"Выбор контейнера отменён пользователем."</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">choice</span><span class="o">.</span><span class="n">isdigit</span><span class="p">():</span>
+            <span class="n">num</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">choice</span><span class="p">)</span>
+            <span class="k">if</span> <span class="mi">1</span> <span class="o">&lt;=</span> <span class="n">num</span> <span class="o">&lt;=</span> <span class="nb">len</span><span class="p">(</span><span class="n">candidates</span><span class="p">):</span>
+                <span class="k">return</span> <span class="n">candidates</span><span class="p">[</span><span class="n">num</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Введите число от 1 до </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">candidates</span><span class="p">)</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_select_ids_by_numbers</span><span class="p">(</span>
+    <span class="n">entries</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">],</span>
+    <span class="n">raw_numbers</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+    <span class="n">scoped_entries</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+    <span class="n">pool</span> <span class="o">=</span> <span class="n">scoped_entries</span> <span class="k">if</span> <span class="n">scoped_entries</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">entries</span>
+    <span class="n">selected</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">seen_ids</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">token</span> <span class="ow">in</span> <span class="n">raw_numbers</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">token</span><span class="o">.</span><span class="n">isdigit</span><span class="p">():</span>
+            <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Некорректный порядковый номер файла: </span><span class="si">{</span><span class="n">token</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">idx</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">idx</span> <span class="o">&lt;</span> <span class="mi">1</span> <span class="ow">or</span> <span class="n">idx</span> <span class="o">&gt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">pool</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Порядковый номер вне диапазона (1..</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">pool</span><span class="p">)</span><span class="si">}</span><span class="s2">): </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">file_id</span> <span class="o">=</span> <span class="n">pool</span><span class="p">[</span><span class="n">idx</span> <span class="o">-</span> <span class="mi">1</span><span class="p">][</span><span class="s2">"id"</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">file_id</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">seen_ids</span><span class="p">:</span>
+            <span class="n">seen_ids</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">file_id</span><span class="p">)</span>
+            <span class="n">selected</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">file_id</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">selected</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_print_entries</span><span class="p">(</span><span class="n">entries</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">],</span> <span class="n">title</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">title</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">entries</span><span class="p">)</span><span class="si">}</span><span class="s2">):"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">entries</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"  (пусто)"</span><span class="p">)</span>
+        <span class="k">return</span>
+    <span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="n">item</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">entries</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2">. [</span><span class="si">{</span><span class="n">item</span><span class="p">[</span><span class="s1">'id'</span><span class="p">]</span><span class="si">}</span><span class="s2">] </span><span class="si">{</span><span class="n">item</span><span class="p">[</span><span class="s1">'path'</span><span class="p">]</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">item</span><span class="p">[</span><span class="s1">'size'</span><span class="p">]</span><span class="si">}</span><span class="s2"> байт)"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_check_level3_keyfile_arg</span><span class="p">(</span><span class="n">keyfile_arg</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">keyfile_arg</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span>
+            <span class="s2">"Контейнер уровня 3 (paranoid) требует --keyfile. Укажите путь к ключевому файлу."</span>
+        <span class="p">)</span>
+    <span class="n">_require_paranoid_support</span><span class="p">()</span>
+
+
+<div class="viewcode-block" id="run_unpack">
+<a class="viewcode-back" href="../api/cli.html#crypto_container_cli.run_unpack">[документация]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">run_unpack</span><span class="p">(</span><span class="n">args</span><span class="p">:</span> <span class="n">argparse</span><span class="o">.</span><span class="n">Namespace</span><span class="p">,</span> <span class="n">logger</span><span class="p">:</span> <span class="n">logging</span><span class="o">.</span><span class="n">Logger</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Открывает контейнер для просмотра, поиска или восстановления файлов."""</span>
+    <span class="n">keyfile_arg</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">normalize_unicode</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">keyfile</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span> <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">keyfile</span> <span class="ow">and</span> <span class="n">args</span><span class="o">.</span><span class="n">keyfile</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">else</span> <span class="kc">None</span>
+    <span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">search</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">args</span><span class="o">.</span><span class="n">search</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="s2">"Пустой поисковый запрос."</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">select_container</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">args</span><span class="o">.</span><span class="n">container</span><span class="p">:</span>
+        <span class="n">search_dir</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">args</span><span class="o">.</span><span class="n">container</span>
+            <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">container</span> <span class="ow">and</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="n">normalize_unicode</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">container</span><span class="p">))</span>
+            <span class="k">else</span> <span class="s2">"."</span>
+        <span class="p">)</span>
+        <span class="n">container_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">normalize_unicode</span><span class="p">(</span><span class="n">_pick_container_interactive</span><span class="p">(</span><span class="n">search_dir</span><span class="p">)))</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">container_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">normalize_unicode</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">container</span><span class="p">))</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">container_path</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Контейнер не найден: </span><span class="si">{</span><span class="n">container_path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="n">raw_container</span> <span class="o">=</span> <span class="n">read_container</span><span class="p">(</span><span class="n">container_path</span><span class="p">)</span>
+    <span class="n">archive_format</span><span class="p">,</span> <span class="n">crypto_info</span><span class="p">,</span> <span class="n">ciphertext</span> <span class="o">=</span> <span class="n">_decode_container_bytes</span><span class="p">(</span><span class="n">raw_container</span><span class="p">)</span>
+    <span class="n">raw_container</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="n">level</span> <span class="o">=</span> <span class="n">crypto_info</span><span class="p">[</span><span class="s2">"level"</span><span class="p">]</span>
+    <span class="n">container_basename</span> <span class="o">=</span> <span class="n">normalize_unicode</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">container_path</span><span class="p">))</span>
+
+    <span class="k">if</span> <span class="n">level</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
+        <span class="n">_check_level3_keyfile_arg</span><span class="p">(</span><span class="n">keyfile_arg</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">crypto_info</span><span class="p">[</span><span class="s2">"data_name"</span><span class="p">]</span> <span class="o">!=</span> <span class="n">container_basename</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="s2">"Имя контейнера изменено. Верните исходное имя файла."</span><span class="p">)</span>
+        <span class="n">keyfile_data</span> <span class="o">=</span> <span class="n">_load_keyfile</span><span class="p">(</span><span class="n">keyfile_arg</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">keyfile_arg</span><span class="p">:</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"--keyfile используется только на уровне 3 и будет проигнорирован."</span><span class="p">)</span>
+        <span class="n">keyfile_data</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">archive_bytes</span> <span class="o">=</span> <span class="n">_decrypt_with_retries</span><span class="p">(</span>
+            <span class="n">crypto_info</span><span class="p">,</span> <span class="n">ciphertext</span><span class="p">,</span> <span class="n">container_basename</span><span class="p">,</span> <span class="n">keyfile_data</span><span class="p">,</span> <span class="n">logger</span>
+        <span class="p">)</span>
+    <span class="k">finally</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">keyfile_data</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">wipe</span><span class="p">(</span><span class="n">keyfile_data</span><span class="p">)</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"Буфер keyfile затёрт."</span><span class="p">)</span>
+
+    <span class="n">ciphertext</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="n">archive</span> <span class="o">=</span> <span class="n">OpenArchive</span><span class="p">(</span><span class="n">archive_bytes</span><span class="p">,</span> <span class="n">archive_format</span><span class="p">)</span>
+    <span class="n">entries</span> <span class="o">=</span> <span class="n">archive</span><span class="o">.</span><span class="n">list_files</span><span class="p">()</span>
+    <span class="n">shown_entries</span> <span class="o">=</span> <span class="n">entries</span>
+
+    <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">search</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">query</span> <span class="o">=</span> <span class="n">normalize_unicode</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">search</span><span class="p">)</span>
+        <span class="n">shown_entries</span> <span class="o">=</span> <span class="n">search_files</span><span class="p">(</span><span class="n">entries</span><span class="p">,</span> <span class="n">query</span><span class="p">)</span>
+        <span class="n">_print_entries</span><span class="p">(</span><span class="n">shown_entries</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"Результаты поиска '</span><span class="si">{</span><span class="n">query</span><span class="si">}</span><span class="s2">'"</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">shown_entries</span><span class="p">:</span>
+            <span class="k">return</span> <span class="mi">0</span>
+
+    <span class="k">elif</span> <span class="n">args</span><span class="o">.</span><span class="n">list_index</span><span class="p">:</span>
+        <span class="n">_print_entries</span><span class="p">(</span><span class="n">entries</span><span class="p">,</span> <span class="s2">"Индекс контейнера"</span><span class="p">)</span>
+
+    <span class="n">want_extract</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">extract</span> <span class="ow">or</span> <span class="n">args</span><span class="o">.</span><span class="n">ids</span> <span class="ow">or</span> <span class="n">args</span><span class="o">.</span><span class="n">index_nums</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">want_extract</span> <span class="ow">and</span> <span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">list_index</span> <span class="ow">or</span> <span class="n">args</span><span class="o">.</span><span class="n">search</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">):</span>
+        <span class="k">return</span> <span class="mi">0</span>
+
+    <span class="n">output_dir</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">normalize_unicode</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">output_dir</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">index_nums</span><span class="p">:</span>
+        <span class="n">scoped</span> <span class="o">=</span> <span class="n">shown_entries</span> <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">search</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="n">selected_ids</span> <span class="o">=</span> <span class="n">_select_ids_by_numbers</span><span class="p">(</span><span class="n">entries</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">index_nums</span><span class="p">,</span> <span class="n">scoped_entries</span><span class="o">=</span><span class="n">scoped</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">args</span><span class="o">.</span><span class="n">ids</span><span class="p">:</span>
+        <span class="n">selected_ids</span> <span class="o">=</span> <span class="p">[</span><span class="n">normalize_unicode</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">args</span><span class="o">.</span><span class="n">ids</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">search</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">set</span><span class="p">(</span><span class="n">selected_ids</span><span class="p">)</span><span class="o">.</span><span class="n">issubset</span><span class="p">(</span>
+            <span class="n">item</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">shown_entries</span>
+        <span class="p">):</span>
+            <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="s2">"Выбранный ID отсутствует в результатах поиска."</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">args</span><span class="o">.</span><span class="n">search</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">selected_ids</span> <span class="o">=</span> <span class="p">[</span><span class="n">item</span><span class="p">[</span><span class="s2">"id"</span><span class="p">]</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">shown_entries</span><span class="p">]</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">selected_ids</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="n">restored</span> <span class="o">=</span> <span class="n">archive</span><span class="o">.</span><span class="n">restore_files</span><span class="p">(</span><span class="n">output_dir</span><span class="p">,</span> <span class="n">selected_ids</span><span class="o">=</span><span class="n">selected_ids</span><span class="p">)</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Восстановлено файлов: </span><span class="si">%d</span><span class="s2"> -&gt; </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">restored</span><span class="p">),</span> <span class="n">output_dir</span><span class="p">)</span>
+    <span class="k">return</span> <span class="mi">0</span></div>
+
+
+
+<div class="viewcode-block" id="build_parser">
+<a class="viewcode-back" href="../api/cli.html#crypto_container_cli.build_parser">[документация]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_parser</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">argparse</span><span class="o">.</span><span class="n">ArgumentParser</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Создаёт парсер команд pack и unpack без чтения аргументов."""</span>
+    <span class="n">parser</span> <span class="o">=</span> <span class="n">argparse</span><span class="o">.</span><span class="n">ArgumentParser</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="s2">"CLI для зашифрованных контейнеров"</span><span class="p">)</span>
+    <span class="c1"># Подкоманда не должна сбрасывать параметры перед pack или unpack.</span>
+    <span class="n">common</span> <span class="o">=</span> <span class="n">argparse</span><span class="o">.</span><span class="n">ArgumentParser</span><span class="p">(</span><span class="n">add_help</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">argument_default</span><span class="o">=</span><span class="n">argparse</span><span class="o">.</span><span class="n">SUPPRESS</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">target</span> <span class="ow">in</span> <span class="p">(</span><span class="n">parser</span><span class="p">,</span> <span class="n">common</span><span class="p">):</span>
+        <span class="n">target</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"-v"</span><span class="p">,</span> <span class="s2">"--verbose"</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s2">"store_true"</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"Подробный вывод"</span><span class="p">)</span>
+        <span class="n">target</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--keyfile"</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"Путь к keyfile (для уровня 3 / paranoid)"</span><span class="p">)</span>
+
+    <span class="n">subparsers</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">add_subparsers</span><span class="p">(</span><span class="n">dest</span><span class="o">=</span><span class="s2">"command"</span><span class="p">,</span> <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="n">pack_p</span> <span class="o">=</span> <span class="n">subparsers</span><span class="o">.</span><span class="n">add_parser</span><span class="p">(</span>
+        <span class="s2">"pack"</span><span class="p">,</span> <span class="n">parents</span><span class="o">=</span><span class="p">[</span><span class="n">common</span><span class="p">],</span> <span class="n">help</span><span class="o">=</span><span class="s2">"Упаковать и зашифровать файлы/папки"</span>
+    <span class="p">)</span>
+    <span class="n">pack_p</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"sources"</span><span class="p">,</span> <span class="n">nargs</span><span class="o">=</span><span class="s2">"+"</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"Файлы или папки"</span><span class="p">)</span>
+    <span class="n">pack_p</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"-o"</span><span class="p">,</span> <span class="s2">"--output"</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"Путь к контейнеру или целевой каталог"</span><span class="p">)</span>
+    <span class="n">pack_p</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"-n"</span><span class="p">,</span> <span class="s2">"--name"</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"Имя контейнера, заданное пользователем"</span><span class="p">)</span>
+    <span class="n">pack_p</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"-f"</span><span class="p">,</span> <span class="s2">"--format"</span><span class="p">,</span> <span class="n">choices</span><span class="o">=</span><span class="n">FORMATS</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="s2">"zip"</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"Формат архива"</span><span class="p">)</span>
+    <span class="n">pack_p</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
+        <span class="s2">"-l"</span><span class="p">,</span> <span class="s2">"--level"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">int</span><span class="p">,</span> <span class="n">choices</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"Уровень шифрования: 1 (fast), 2 (normal), 3 (paranoid). Без -l откроется меню"</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">pack_p</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--generate"</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s2">"store_true"</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"Сгенерировать пароль"</span><span class="p">)</span>
+    <span class="n">pack_p</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--delete-source"</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s2">"store_true"</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"Удалить исходники после успеха"</span><span class="p">)</span>
+
+    <span class="n">unpack_p</span> <span class="o">=</span> <span class="n">subparsers</span><span class="o">.</span><span class="n">add_parser</span><span class="p">(</span>
+        <span class="s2">"unpack"</span><span class="p">,</span> <span class="n">parents</span><span class="o">=</span><span class="p">[</span><span class="n">common</span><span class="p">],</span> <span class="n">help</span><span class="o">=</span><span class="s2">"Просмотр индекса, поиск и распаковка"</span>
+    <span class="p">)</span>
+    <span class="n">unpack_p</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"container"</span><span class="p">,</span> <span class="n">nargs</span><span class="o">=</span><span class="s2">"?"</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"Путь к контейнеру или каталог"</span><span class="p">)</span>
+    <span class="n">unpack_p</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
+        <span class="s2">"--select-container"</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s2">"store_true"</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"Выбрать существующий контейнер из списка"</span>
+    <span class="p">)</span>
+    <span class="n">unpack_p</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"-d"</span><span class="p">,</span> <span class="s2">"--output-dir"</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="s2">"unpacked"</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"Папка назначения"</span><span class="p">)</span>
+    <span class="n">unpack_p</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--list"</span><span class="p">,</span> <span class="n">dest</span><span class="o">=</span><span class="s2">"list_index"</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s2">"store_true"</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"Показать индекс"</span><span class="p">)</span>
+    <span class="n">unpack_p</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--search"</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"Поиск по индексу"</span><span class="p">)</span>
+    <span class="n">selection</span> <span class="o">=</span> <span class="n">unpack_p</span><span class="o">.</span><span class="n">add_mutually_exclusive_group</span><span class="p">()</span>
+    <span class="n">selection</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--ids"</span><span class="p">,</span> <span class="n">nargs</span><span class="o">=</span><span class="s2">"+"</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"ID файлов для восстановления"</span><span class="p">)</span>
+    <span class="n">selection</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
+        <span class="s2">"--index-nums"</span><span class="p">,</span> <span class="n">nargs</span><span class="o">=</span><span class="s2">"+"</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"Порядковые номера файлов из списка/поиска (1, 2, ...)"</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">unpack_p</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--extract"</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s2">"store_true"</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"Распаковать архив"</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">parser</span></div>
+
+
+
+<div class="viewcode-block" id="main">
+<a class="viewcode-back" href="../api/cli.html#crypto_container_cli.main">[документация]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">argv</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Выполняет команду и возвращает код завершения. По умолчанию читает аргументы из sys.argv."""</span>
+    <span class="n">args</span> <span class="o">=</span> <span class="n">build_parser</span><span class="p">()</span><span class="o">.</span><span class="n">parse_args</span><span class="p">(</span><span class="n">argv</span><span class="p">)</span>
+    <span class="n">logger</span> <span class="o">=</span> <span class="n">setup_logging</span><span class="p">(</span><span class="n">verbose</span><span class="o">=</span><span class="n">args</span><span class="o">.</span><span class="n">verbose</span><span class="p">)</span>
+
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">command</span> <span class="o">==</span> <span class="s2">"pack"</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">run_pack</span><span class="p">(</span><span class="n">args</span><span class="p">,</span> <span class="n">logger</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">command</span> <span class="o">==</span> <span class="s2">"unpack"</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">run_unpack</span><span class="p">(</span><span class="n">args</span><span class="p">,</span> <span class="n">logger</span><span class="p">)</span>
+        <span class="k">return</span> <span class="mi">1</span>
+    <span class="k">except</span> <span class="ne">KeyboardInterrupt</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Операция прервана пользователем."</span><span class="p">)</span>
+        <span class="k">return</span> <span class="mi">130</span>
+    <span class="k">except</span> <span class="ne">EOFError</span><span class="p">:</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">"Ввод прерван: нет данных для интерактивного запроса."</span><span class="p">)</span>
+        <span class="k">return</span> <span class="mi">1</span>
+    <span class="k">except</span> <span class="n">SelectionTooLarge</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">"Ошибка размера выбора: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">exc</span><span class="p">)</span>
+        <span class="k">return</span> <span class="mi">1</span>
+    <span class="k">except</span> <span class="n">ContainerError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">"Ошибка контейнера/валидации: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">exc</span><span class="p">)</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"Подробности:"</span><span class="p">,</span> <span class="n">exc_info</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="k">return</span> <span class="mi">1</span>
+    <span class="k">except</span> <span class="ne">OSError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">"Ошибка файловой системы: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">exc</span><span class="p">)</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"Подробности:"</span><span class="p">,</span> <span class="n">exc_info</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="k">return</span> <span class="mi">1</span>
+    <span class="k">except</span> <span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="ne">TypeError</span><span class="p">,</span> <span class="ne">RuntimeError</span><span class="p">)</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">"Ошибка данных или шифрования: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">exc</span><span class="p">)</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"Подробности:"</span><span class="p">,</span> <span class="n">exc_info</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="k">return</span> <span class="mi">1</span>
+    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">"Непредвиденная ошибка: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">exc</span><span class="p">)</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"Подробности:"</span><span class="p">,</span> <span class="n">exc_info</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="k">return</span> <span class="mi">1</span></div>
+
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
+</pre></div>
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          
+          
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer no-toc">
+      
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=74f40d3a"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../_static/translations.js?v=cd1d70c9"></script>
+    </body>
+</html>

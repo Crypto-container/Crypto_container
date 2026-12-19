@@ -13,7 +13,7 @@ extensions = [
     "sphinx.ext.napoleon",
     "sphinx.ext.viewcode",
 ]
-exclude_patterns = ["_build"]
+exclude_patterns = ["_build", "html"]
 autodoc_member_order = "bysource"
 autodoc_typehints = "signature"
 html_theme = "furo"

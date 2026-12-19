@@ -1,0 +1,1230 @@
+<!doctype html>
+<html class="no-js" lang="ru" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><link rel="index" title="Алфавитный указатель" href="../genindex.html"><link rel="search" title="Поиск" href="../search.html">
+
+    <!-- Generated with Sphinx 8.2.3 and Furo 2025.12.19 -->
+        <title>cryptocontainer_files - Crypto Container</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">Crypto Container</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon no-toc" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  
+  <span class="sidebar-brand-text">Crypto Container</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Поиск" name="q" aria-label="Поиск">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Руководство пользователя</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html">Работа в командной строке</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../crypto.html">Уровни шифрования</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../files.html">Файловый модуль криптоконтейнера</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Справочник Python API</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../api/cli.html">Командная строка</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/crypto.html">Криптографические функции</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/files.html">Архивы и файловые операции</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon no-toc" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <h1>Исходный код cryptocontainer_files</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Упаковывает файлы, проверяет индекс и восстанавливает данные контейнера.</span>
+
+<span class="sd">Модуль работает с архивами в памяти. Шифрование и проверку подлинности</span>
+<span class="sd">выполняет вызывающий код. Перед открытием архива из контейнера проверьте</span>
+<span class="sd">подлинность данных, расшифруйте их и для режима paranoid удалите заполнение.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">fnmatch</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">functools</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">io</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">stat</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">struct</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">tarfile</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">unicodedata</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">uuid</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">zipfile</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">zlib</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="n">INDEX</span> <span class="o">=</span> <span class="s1">'.cryptocontainer-index.json'</span>
+<span class="n">MAX_TOTAL_SIZE</span> <span class="o">=</span> <span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span>
+<span class="n">MAX_FILES</span> <span class="o">=</span> <span class="mi">10000</span>
+<span class="n">MAX_KEYFILE_SIZE</span> <span class="o">=</span> <span class="mi">16</span> <span class="o">*</span> <span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span>
+<span class="c1"># Запас для индекса, заголовков архивов и метаданных криптомодуля.</span>
+<span class="n">MAX_CONTAINER_SIZE</span> <span class="o">=</span> <span class="n">MAX_TOTAL_SIZE</span> <span class="o">+</span> <span class="mi">256</span> <span class="o">*</span> <span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span>
+<span class="n">MAX_INDEX_SIZE</span> <span class="o">=</span> <span class="mi">4</span> <span class="o">*</span> <span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span>
+<span class="n">FORMATS</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'zip'</span><span class="p">,</span> <span class="s1">'tar'</span><span class="p">,</span> <span class="s1">'tar.gz'</span><span class="p">)</span>
+<span class="n">JUNK_ID</span> <span class="o">=</span> <span class="s1">'Junk'</span>
+<span class="n">_JUNK_TRAILER</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">Struct</span><span class="p">(</span><span class="s1">'&gt;4sQ'</span><span class="p">)</span>
+
+<span class="n">RESERVED_NAMES</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">(</span>
+    <span class="p">{</span>
+        <span class="s1">'CON'</span><span class="p">,</span>
+        <span class="s1">'PRN'</span><span class="p">,</span>
+        <span class="s1">'AUX'</span><span class="p">,</span>
+        <span class="s1">'NUL'</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">(</span><span class="sa">f</span><span class="s1">'COM</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s1">'</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">10</span><span class="p">)),</span>
+        <span class="o">*</span><span class="p">(</span><span class="sa">f</span><span class="s1">'LPT</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s1">'</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">10</span><span class="p">)),</span>
+    <span class="p">}</span>
+<span class="p">)</span>
+
+<span class="c1"># Настройкой обработчиков и уровней занимается приложение, подключающее модуль.</span>
+<span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
+<span class="n">logger</span><span class="o">.</span><span class="n">addHandler</span><span class="p">(</span><span class="n">logging</span><span class="o">.</span><span class="n">NullHandler</span><span class="p">())</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_log_operation</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Записывает результат операции без аргументов и текста исключений."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">decorate</span><span class="p">(</span><span class="n">func</span><span class="p">):</span>
+        <span class="nd">@functools</span><span class="o">.</span><span class="n">wraps</span><span class="p">(</span><span class="n">func</span><span class="p">)</span>
+        <span class="k">def</span><span class="w"> </span><span class="nf">wrapped</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s1">'</span><span class="si">%s</span><span class="s1">: начало'</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">result</span> <span class="o">=</span> <span class="n">func</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+            <span class="k">except</span> <span class="n">SelectionTooLarge</span><span class="p">:</span>
+                <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s1">'</span><span class="si">%s</span><span class="s1">: требуется изменить выбор файлов'</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+                <span class="k">raise</span>
+            <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+                <span class="c1"># Исключение может содержать имя или путь файла: в журнал его не пишем.</span>
+                <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s1">'</span><span class="si">%s</span><span class="s1">: ошибка'</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+                <span class="k">raise</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s1">'</span><span class="si">%s</span><span class="s1">: успешно'</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">result</span>
+
+        <span class="k">return</span> <span class="n">wrapped</span>
+
+    <span class="k">return</span> <span class="n">decorate</span>
+
+
+<div class="viewcode-block" id="ContainerError">
+<a class="viewcode-back" href="../api/files.html#cryptocontainer_files.ContainerError">[документация]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ContainerError</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Некорректные данные или небезопасная операция."""</span></div>
+
+
+
+<div class="viewcode-block" id="SelectionTooLarge">
+<a class="viewcode-back" href="../api/files.html#cryptocontainer_files.SelectionTooLarge">[документация]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">SelectionTooLarge</span><span class="p">(</span><span class="n">ContainerError</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Суммарный размер выбранных файлов превысил лимит.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        excess_bytes: Превышение в байтах. При чтении это нижняя граница,</span>
+<span class="sd">            поскольку обработка прерывается до чтения остальных файлов.</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">observed_bytes</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">during_read</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Формирует сообщение для повторного выбора файлов.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            observed_bytes: Суммарный размер, известный на момент проверки.</span>
+<span class="sd">            during_read: Если True, в сообщении указывается минимальный размер.</span>
+<span class="sd">        """</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">excess_bytes</span> <span class="o">=</span> <span class="n">observed_bytes</span> <span class="o">-</span> <span class="n">MAX_TOTAL_SIZE</span>
+        <span class="n">amount</span> <span class="o">=</span> <span class="s1">'не менее '</span> <span class="k">if</span> <span class="n">during_read</span> <span class="k">else</span> <span class="s1">''</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s1">'Общий размер выбранных файлов: </span><span class="si">{</span><span class="n">amount</span><span class="si">}{</span><span class="n">observed_bytes</span><span class="si">}</span><span class="s1"> байт. '</span>
+            <span class="sa">f</span><span class="s1">'Превышение лимита: </span><span class="si">{</span><span class="n">amount</span><span class="si">}{</span><span class="bp">self</span><span class="o">.</span><span class="n">excess_bytes</span><span class="si">}</span><span class="s1"> байт.'</span>
+        <span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_safe_name</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Проверяет относительный путь внутри архива.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        name: Путь с разделителем «/».</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        Исходное имя без преобразований.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ContainerError: Путь содержит недопустимый компонент или символ.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">name</span> <span class="ow">or</span> <span class="s1">'</span><span class="se">\\</span><span class="s1">'</span> <span class="ow">in</span> <span class="n">name</span> <span class="ow">or</span> <span class="s1">'</span><span class="se">\x00</span><span class="s1">'</span> <span class="ow">in</span> <span class="n">name</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="s1">'Некорректный путь в архиве'</span><span class="p">)</span>
+    <span class="c1"># Синтаксис относительных путей проверяем одинаково на Unix и Windows.</span>
+    <span class="k">for</span> <span class="n">part</span> <span class="ow">in</span> <span class="n">name</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'/'</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">part</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">''</span><span class="p">,</span> <span class="s1">'.'</span><span class="p">,</span> <span class="s1">'..'</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="s1">'Небезопасный путь в архиве'</span><span class="p">)</span>
+        <span class="k">if</span> <span class="p">(</span>
+            <span class="s1">':'</span> <span class="ow">in</span> <span class="n">part</span>
+            <span class="ow">or</span> <span class="n">part</span><span class="o">.</span><span class="n">endswith</span><span class="p">((</span><span class="s1">' '</span><span class="p">,</span> <span class="s1">'.'</span><span class="p">))</span>
+            <span class="ow">or</span> <span class="n">part</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s1">'.'</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span> <span class="ow">in</span> <span class="n">RESERVED_NAMES</span>
+        <span class="p">):</span>
+            <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="s1">'Недопустимое имя файла'</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">name</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_check_no_link</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Проверяет путь и его существующие родительские каталоги.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        path: Путь в файловой системе, в том числе к будущему файлу.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ContainerError: Обнаружена запрещённая ссылка или точка перенаправления.</span>
+<span class="sd">        OSError: Не удалось проверить атрибуты пути.</span>
+<span class="sd">    """</span>
+    <span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">path</span><span class="p">))</span>
+    <span class="c1"># macOS размещает временные файлы под системными ссылками /var и /tmp.</span>
+    <span class="c1"># Подставляем только известную цель, затем проверяем и её, и все вложенные пути.</span>
+    <span class="k">if</span> <span class="n">sys</span><span class="o">.</span><span class="n">platform</span> <span class="o">==</span> <span class="s1">'darwin'</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">path</span><span class="o">.</span><span class="n">parts</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">2</span> <span class="ow">and</span> <span class="n">path</span><span class="o">.</span><span class="n">parts</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">'var'</span><span class="p">,</span> <span class="s1">'tmp'</span><span class="p">):</span>
+        <span class="n">alias</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s1">'/'</span><span class="p">)</span> <span class="o">/</span> <span class="n">path</span><span class="o">.</span><span class="n">parts</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+        <span class="n">target</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s1">'/private'</span><span class="p">)</span> <span class="o">/</span> <span class="n">alias</span><span class="o">.</span><span class="n">name</span>
+        <span class="k">if</span> <span class="n">alias</span><span class="o">.</span><span class="n">is_symlink</span><span class="p">()</span> <span class="ow">and</span> <span class="n">alias</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="n">alias</span><span class="o">.</span><span class="n">readlink</span><span class="p">()</span> <span class="o">==</span> <span class="n">target</span><span class="p">:</span>
+            <span class="n">path</span> <span class="o">=</span> <span class="n">target</span><span class="o">.</span><span class="n">joinpath</span><span class="p">(</span><span class="o">*</span><span class="n">path</span><span class="o">.</span><span class="n">parts</span><span class="p">[</span><span class="mi">2</span><span class="p">:])</span>
+    <span class="c1"># Ссылка в любом родительском каталоге может изменить назначение пути.</span>
+    <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="o">*</span><span class="n">path</span><span class="o">.</span><span class="n">parents</span><span class="p">):</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">info</span> <span class="o">=</span> <span class="n">item</span><span class="o">.</span><span class="n">lstat</span><span class="p">()</span>
+        <span class="k">except</span> <span class="ne">FileNotFoundError</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="k">if</span> <span class="n">stat</span><span class="o">.</span><span class="n">S_ISLNK</span><span class="p">(</span><span class="n">info</span><span class="o">.</span><span class="n">st_mode</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">info</span><span class="p">,</span> <span class="s1">'st_file_attributes'</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&amp;</span> <span class="mh">0x400</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Ссылки и точки перенаправления запрещены: </span><span class="si">{</span><span class="n">item</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="read_keyfile">
+<a class="viewcode-back" href="../api/files.html#cryptocontainer_files.read_keyfile">[документация]</a>
+<span class="nd">@_log_operation</span><span class="p">(</span><span class="s1">'Чтение keyfile'</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">read_keyfile</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Читает ключевой файл целиком.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        path: Путь к ключевому файлу.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        Изменяемый буфер bytearray с содержимым файла.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ContainerError: Путь небезопасен, файл пуст или превышает 16 МиБ.</span>
+<span class="sd">        OSError: Не удалось открыть или прочитать файл.</span>
+<span class="sd">    """</span>
+    <span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+    <span class="n">_check_no_link</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+    <span class="k">with</span> <span class="n">path</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s1">'rb'</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="nb">bytearray</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">MAX_KEYFILE_SIZE</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">data</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">MAX_KEYFILE_SIZE</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="s1">'Keyfile пуст или превышает 16 МиБ'</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">data</span></div>
+
+
+
+<div class="viewcode-block" id="create_junk">
+<a class="viewcode-back" href="../api/files.html#cryptocontainer_files.create_junk">[документация]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">create_junk</span><span class="p">(</span><span class="n">size</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Создаёт случайное заполнение в памяти без записи в индекс архива.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        size: Число случайных байтов от 0 до 1 ГиБ включительно.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        Словарь с идентификатором id ('Junk'), размером size и байтами data.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        TypeError: Размер задан не целым числом типа int.</span>
+<span class="sd">        ContainerError: Размер выходит за допустимые пределы.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">size</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="nb">int</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s1">'Размер junk должен быть целым числом'</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">size</span> <span class="o">&lt;=</span> <span class="n">MAX_TOTAL_SIZE</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="s1">'Размер junk должен быть от 0 до 1 ГиБ'</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s1">'id'</span><span class="p">:</span> <span class="n">JUNK_ID</span><span class="p">,</span> <span class="s1">'size'</span><span class="p">:</span> <span class="n">size</span><span class="p">,</span> <span class="s1">'data'</span><span class="p">:</span> <span class="n">os</span><span class="o">.</span><span class="n">urandom</span><span class="p">(</span><span class="n">size</span><span class="p">)}</span></div>
+
+
+
+<div class="viewcode-block" id="add_junk">
+<a class="viewcode-back" href="../api/files.html#cryptocontainer_files.add_junk">[документация]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">add_junk</span><span class="p">(</span><span class="n">archive</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">,</span> <span class="n">junk_size</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bytes</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Добавляет заполнение перед шифрованием в режиме paranoid.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        archive: Непустой архив типа bytes.</span>
+<span class="sd">        junk_size: Число случайных байтов без учёта служебной записи.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        Байты архива, за которыми следуют заполнение, метка b'Junk' и длина</span>
+<span class="sd">        заполнения в виде восьмибайтового числа со старшим байтом первым.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        TypeError: Размер заполнения имеет тип, отличный от int.</span>
+<span class="sd">        ContainerError: Архив пуст или имеет неверный тип, размер заполнения</span>
+<span class="sd">            отрицателен либо итоговый блок превышает 1 ГиБ.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">archive</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">archive</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="s1">'Ожидается непустой архив в bytes'</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">junk_size</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="nb">int</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s1">'Размер junk должен быть целым числом'</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">archive</span><span class="p">)</span> <span class="o">+</span> <span class="n">junk_size</span> <span class="o">+</span> <span class="n">_JUNK_TRAILER</span><span class="o">.</span><span class="n">size</span> <span class="o">&gt;</span> <span class="n">MAX_TOTAL_SIZE</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="s1">'Архив с заполнением превышает лимит paranoid в 1 ГиБ'</span><span class="p">)</span>
+    <span class="n">block</span> <span class="o">=</span> <span class="n">create_junk</span><span class="p">(</span><span class="n">junk_size</span><span class="p">)</span>
+    <span class="n">trailer</span> <span class="o">=</span> <span class="n">_JUNK_TRAILER</span><span class="o">.</span><span class="n">pack</span><span class="p">(</span><span class="n">block</span><span class="p">[</span><span class="s1">'id'</span><span class="p">]</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s1">'ascii'</span><span class="p">),</span> <span class="n">block</span><span class="p">[</span><span class="s1">'size'</span><span class="p">])</span>
+    <span class="k">return</span> <span class="sa">b</span><span class="s1">''</span><span class="o">.</span><span class="n">join</span><span class="p">((</span><span class="n">archive</span><span class="p">,</span> <span class="n">block</span><span class="p">[</span><span class="s1">'data'</span><span class="p">],</span> <span class="n">trailer</span><span class="p">))</span></div>
+
+
+
+<div class="viewcode-block" id="remove_junk">
+<a class="viewcode-back" href="../api/files.html#cryptocontainer_files.remove_junk">[документация]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">remove_junk</span><span class="p">(</span><span class="n">payload</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">|</span> <span class="nb">bytearray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bytes</span> <span class="o">|</span> <span class="nb">bytearray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Удаляет заполнение после проверки подлинности и расшифрования.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        payload: Результат расшифрования в режиме paranoid (bytes или bytearray).</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        Архив без заполнения и служебной записи. Для bytearray функция</span>
+<span class="sd">        обрезает исходный буфер на месте и возвращает тот же объект.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        TypeError: Передан объект другого типа.</span>
+<span class="sd">        ContainerError: Неверны размер блока, метка или длина заполнения.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">payload</span><span class="p">,</span> <span class="p">(</span><span class="nb">bytes</span><span class="p">,</span> <span class="nb">bytearray</span><span class="p">)):</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s1">'Ожидаются расшифрованные байты'</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">_JUNK_TRAILER</span><span class="o">.</span><span class="n">size</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">payload</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">MAX_TOTAL_SIZE</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="s1">'Неверный размер блока paranoid'</span><span class="p">)</span>
+    <span class="n">ident</span><span class="p">,</span> <span class="n">size</span> <span class="o">=</span> <span class="n">_JUNK_TRAILER</span><span class="o">.</span><span class="n">unpack_from</span><span class="p">(</span><span class="n">payload</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">payload</span><span class="p">)</span> <span class="o">-</span> <span class="n">_JUNK_TRAILER</span><span class="o">.</span><span class="n">size</span><span class="p">)</span>
+    <span class="n">end</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">payload</span><span class="p">)</span> <span class="o">-</span> <span class="n">_JUNK_TRAILER</span><span class="o">.</span><span class="n">size</span> <span class="o">-</span> <span class="n">size</span>
+    <span class="k">if</span> <span class="n">ident</span> <span class="o">!=</span> <span class="n">JUNK_ID</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s1">'ascii'</span><span class="p">)</span> <span class="ow">or</span> <span class="n">end</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="s1">'Повреждён служебный блок Junk'</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">payload</span><span class="p">,</span> <span class="nb">bytearray</span><span class="p">):</span>
+        <span class="k">del</span> <span class="n">payload</span><span class="p">[</span><span class="n">end</span><span class="p">:]</span>
+        <span class="k">return</span> <span class="n">payload</span>
+    <span class="k">return</span> <span class="n">payload</span><span class="p">[:</span><span class="n">end</span><span class="p">]</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_collect</span><span class="p">(</span><span class="n">paths</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Обходит выбранные каталоги и проверяет ограничения до чтения файлов.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        paths: Пути к файлам и каталогам для упаковки.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        Пара из списка пар (путь на диске, имя в архиве) и множества имён</span>
+<span class="sd">        каталогов в архиве.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        SelectionTooLarge: Общий размер файлов превышает 1 ГиБ.</span>
+<span class="sd">        ContainerError: Выбор пуст, пути недопустимы или превышен лимит записей.</span>
+<span class="sd">        OSError: Не удалось прочитать каталог или атрибуты файла.</span>
+<span class="sd">    """</span>
+    <span class="n">files</span><span class="p">,</span> <span class="n">dirs</span><span class="p">,</span> <span class="n">names</span><span class="p">,</span> <span class="n">seen_roots</span> <span class="o">=</span> <span class="p">[],</span> <span class="nb">set</span><span class="p">(),</span> <span class="nb">set</span><span class="p">(),</span> <span class="nb">set</span><span class="p">()</span>
+
+    <span class="n">total_size</span> <span class="o">=</span> <span class="mi">0</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">visit</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
+        <span class="k">nonlocal</span> <span class="n">total_size</span>
+        <span class="n">_check_no_link</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+        <span class="n">name</span> <span class="o">=</span> <span class="n">_safe_name</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">key</span> <span class="o">=</span> <span class="n">name</span><span class="o">.</span><span class="n">casefold</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">names</span> <span class="ow">or</span> <span class="n">key</span> <span class="o">==</span> <span class="n">INDEX</span><span class="o">.</span><span class="n">casefold</span><span class="p">():</span>
+            <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Конфликт имён: </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+        <span class="n">names</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">names</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">MAX_FILES</span> <span class="o">*</span> <span class="mi">2</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="s1">'Слишком много записей архива'</span><span class="p">)</span>
+        <span class="n">info</span> <span class="o">=</span> <span class="n">path</span><span class="o">.</span><span class="n">stat</span><span class="p">(</span><span class="n">follow_symlinks</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="n">mode</span> <span class="o">=</span> <span class="n">info</span><span class="o">.</span><span class="n">st_mode</span>
+        <span class="k">if</span> <span class="n">stat</span><span class="o">.</span><span class="n">S_ISDIR</span><span class="p">(</span><span class="n">mode</span><span class="p">):</span>
+            <span class="n">dirs</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">path</span><span class="o">.</span><span class="n">iterdir</span><span class="p">(),</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">p</span><span class="p">:</span> <span class="n">p</span><span class="o">.</span><span class="n">name</span><span class="p">):</span>
+                <span class="n">visit</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">name</span> <span class="o">+</span> <span class="s1">'/'</span> <span class="o">+</span> <span class="n">child</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">stat</span><span class="o">.</span><span class="n">S_ISREG</span><span class="p">(</span><span class="n">mode</span><span class="p">):</span>
+            <span class="n">total_size</span> <span class="o">+=</span> <span class="n">info</span><span class="o">.</span><span class="n">st_size</span>
+            <span class="n">files</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">path</span><span class="p">,</span> <span class="n">name</span><span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Неподдерживаемый тип файла: </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">paths</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="s1">'Не выбраны файлы или папки'</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">raw</span> <span class="ow">in</span> <span class="n">paths</span><span class="p">:</span>
+        <span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">raw</span><span class="p">))</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">path</span><span class="o">.</span><span class="n">name</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="s1">'Корень диска нельзя упаковать'</span><span class="p">)</span>
+        <span class="n">root</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">casefold</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">root</span> <span class="ow">in</span> <span class="n">seen_roots</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="s1">'Путь выбран повторно'</span><span class="p">)</span>
+        <span class="n">seen_roots</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">root</span><span class="p">)</span>
+        <span class="n">visit</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">path</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">files</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">MAX_FILES</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="s1">'Слишком много файлов'</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">total_size</span> <span class="o">&gt;</span> <span class="n">MAX_TOTAL_SIZE</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">SelectionTooLarge</span><span class="p">(</span><span class="n">total_size</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">files</span><span class="p">,</span> <span class="n">dirs</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_file_records</span><span class="p">(</span><span class="n">files</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Читает файлы по одному и формирует индекс версии 1.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        files: Пары из пути на диске и имени в архиве.</span>
+
+<span class="sd">    Yields:</span>
+<span class="sd">        Пары из имени записи и её содержимого в байтах. Последняя запись</span>
+<span class="sd">        содержит JSON-индекс в кодировке UTF-8.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        SelectionTooLarge: При чтении превышен общий лимит размера.</span>
+<span class="sd">        ContainerError: Путь небезопасен, размер файла изменился во время</span>
+<span class="sd">            чтения или индекс превышает 4 МиБ.</span>
+<span class="sd">        OSError: Не удалось прочитать файл.</span>
+<span class="sd">    """</span>
+    <span class="n">entries</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">path</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">files</span><span class="p">:</span>
+        <span class="n">_check_no_link</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+        <span class="k">with</span> <span class="n">path</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s1">'rb'</span><span class="p">)</span> <span class="k">as</span> <span class="n">source</span><span class="p">:</span>
+            <span class="n">size</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">fstat</span><span class="p">(</span><span class="n">source</span><span class="o">.</span><span class="n">fileno</span><span class="p">())</span><span class="o">.</span><span class="n">st_size</span>
+            <span class="k">if</span> <span class="n">size</span> <span class="o">&gt;</span> <span class="n">MAX_TOTAL_SIZE</span> <span class="o">-</span> <span class="n">total</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="n">SelectionTooLarge</span><span class="p">(</span><span class="n">total</span> <span class="o">+</span> <span class="n">size</span><span class="p">,</span> <span class="n">during_read</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="n">data</span> <span class="o">=</span> <span class="n">source</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">size</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">total</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">MAX_TOTAL_SIZE</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">SelectionTooLarge</span><span class="p">(</span><span class="n">total</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">),</span> <span class="n">during_read</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">)</span> <span class="o">!=</span> <span class="n">size</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="s1">'Размер файла изменился во время упаковки'</span><span class="p">)</span>
+        <span class="n">total</span> <span class="o">+=</span> <span class="n">size</span>
+        <span class="n">entries</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s1">'id'</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">uuid</span><span class="o">.</span><span class="n">uuid4</span><span class="p">()),</span> <span class="s1">'path'</span><span class="p">:</span> <span class="n">name</span><span class="p">,</span> <span class="s1">'size'</span><span class="p">:</span> <span class="n">size</span><span class="p">})</span>
+        <span class="k">yield</span> <span class="n">name</span><span class="p">,</span> <span class="n">data</span>
+    <span class="n">index</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">({</span><span class="s1">'version'</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s1">'files'</span><span class="p">:</span> <span class="n">entries</span><span class="p">},</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span>
+        <span class="s1">'utf-8'</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">index</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">MAX_INDEX_SIZE</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="s1">'Индекс слишком велик'</span><span class="p">)</span>
+    <span class="k">yield</span> <span class="n">INDEX</span><span class="p">,</span> <span class="n">index</span>
+
+
+<div class="viewcode-block" id="pack_files">
+<a class="viewcode-back" href="../api/files.html#cryptocontainer_files.pack_files">[документация]</a>
+<span class="nd">@_log_operation</span><span class="p">(</span><span class="s1">'Упаковка'</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">pack_files</span><span class="p">(</span><span class="n">paths</span><span class="p">,</span> <span class="n">archive_format</span><span class="o">=</span><span class="s1">'zip'</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Упаковывает файлы и каталоги вместе с индексом в памяти.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        paths: Непустая последовательность путей к файлам и каталогам.</span>
+<span class="sd">            Каталоги включаются со всем содержимым, в том числе пустыми папками.</span>
+<span class="sd">        archive_format: Формат архива ('zip', 'tar' или 'tar.gz').</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        Байты незашифрованного архива с индексом.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        SelectionTooLarge: Суммарный размер файлов превышает 1 ГиБ.</span>
+<span class="sd">        ContainerError: Формат или выбор недопустим, превышен лимит записей</span>
+<span class="sd">            или индекса либо размер файла изменился во время чтения.</span>
+<span class="sd">        OSError: Не удалось получить доступ к исходным данным.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">archive_format</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">FORMATS</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="s1">'Неизвестный формат архива'</span><span class="p">)</span>
+    <span class="n">files</span><span class="p">,</span> <span class="n">dirs</span> <span class="o">=</span> <span class="n">_collect</span><span class="p">(</span><span class="n">paths</span><span class="p">)</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="n">io</span><span class="o">.</span><span class="n">BytesIO</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">archive_format</span> <span class="o">==</span> <span class="s1">'zip'</span><span class="p">:</span>
+        <span class="k">with</span> <span class="n">zipfile</span><span class="o">.</span><span class="n">ZipFile</span><span class="p">(</span><span class="n">out</span><span class="p">,</span> <span class="s1">'w'</span><span class="p">,</span> <span class="n">compression</span><span class="o">=</span><span class="n">zipfile</span><span class="o">.</span><span class="n">ZIP_DEFLATED</span><span class="p">)</span> <span class="k">as</span> <span class="n">z</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">dirs</span><span class="p">):</span>
+                <span class="n">z</span><span class="o">.</span><span class="n">writestr</span><span class="p">(</span><span class="n">name</span> <span class="o">+</span> <span class="s1">'/'</span><span class="p">,</span> <span class="sa">b</span><span class="s1">''</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">data</span> <span class="ow">in</span> <span class="n">_file_records</span><span class="p">(</span><span class="n">files</span><span class="p">):</span>
+                <span class="n">z</span><span class="o">.</span><span class="n">writestr</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">with</span> <span class="n">tarfile</span><span class="o">.</span><span class="n">open</span><span class="p">(</span>
+            <span class="n">fileobj</span><span class="o">=</span><span class="n">out</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s1">'w:gz'</span> <span class="k">if</span> <span class="n">archive_format</span> <span class="o">==</span> <span class="s1">'tar.gz'</span> <span class="k">else</span> <span class="s1">'w:'</span>
+        <span class="p">)</span> <span class="k">as</span> <span class="n">t</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">dirs</span><span class="p">):</span>
+                <span class="n">info</span> <span class="o">=</span> <span class="n">tarfile</span><span class="o">.</span><span class="n">TarInfo</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+                <span class="n">info</span><span class="o">.</span><span class="n">type</span> <span class="o">=</span> <span class="n">tarfile</span><span class="o">.</span><span class="n">DIRTYPE</span>
+                <span class="n">info</span><span class="o">.</span><span class="n">mode</span> <span class="o">=</span> <span class="mo">0o700</span>
+                <span class="n">t</span><span class="o">.</span><span class="n">addfile</span><span class="p">(</span><span class="n">info</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">data</span> <span class="ow">in</span> <span class="n">_file_records</span><span class="p">(</span><span class="n">files</span><span class="p">):</span>
+                <span class="n">info</span> <span class="o">=</span> <span class="n">tarfile</span><span class="o">.</span><span class="n">TarInfo</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+                <span class="n">info</span><span class="o">.</span><span class="n">size</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+                <span class="n">info</span><span class="o">.</span><span class="n">mode</span> <span class="o">=</span> <span class="mo">0o600</span>
+                <span class="n">t</span><span class="o">.</span><span class="n">addfile</span><span class="p">(</span><span class="n">info</span><span class="p">,</span> <span class="n">io</span><span class="o">.</span><span class="n">BytesIO</span><span class="p">(</span><span class="n">data</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">out</span><span class="o">.</span><span class="n">getvalue</span><span class="p">()</span></div>
+
+
+
+<div class="viewcode-block" id="pack_with_reselection">
+<a class="viewcode-back" href="../api/files.html#cryptocontainer_files.pack_with_reselection">[документация]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">pack_with_reselection</span><span class="p">(</span><span class="n">paths</span><span class="p">,</span> <span class="n">choose_again</span><span class="p">,</span> <span class="n">archive_format</span><span class="o">=</span><span class="s1">'zip'</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bytes</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Повторяет упаковку при превышении суммарного размера файлов.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        paths: Исходный набор путей к файлам и каталогам.</span>
+<span class="sd">        choose_again: Функция, принимающая кортеж предыдущих путей и текст</span>
+<span class="sd">            ошибки. Возвращает новые пути, None или пустой набор для отмены.</span>
+<span class="sd">        archive_format: Формат архива ('zip', 'tar' или 'tar.gz').</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        Байты архива или None при отмене повторного выбора.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ContainerError: Упаковка отклонена по иной причине, например из-за</span>
+<span class="sd">            конфликта имён.</span>
+<span class="sd">        OSError: Не удалось прочитать исходные данные.</span>
+<span class="sd">    """</span>
+    <span class="n">selection</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">paths</span><span class="p">)</span>
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">pack_files</span><span class="p">(</span><span class="n">selection</span><span class="p">,</span> <span class="n">archive_format</span><span class="p">)</span>
+        <span class="k">except</span> <span class="n">SelectionTooLarge</span> <span class="k">as</span> <span class="n">problem</span><span class="p">:</span>
+            <span class="c1"># Передаём интерфейсу сообщение без ссылки на буферы прерванной упаковки.</span>
+            <span class="n">message</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">problem</span><span class="p">)</span>
+        <span class="n">revised</span> <span class="o">=</span> <span class="n">choose_again</span><span class="p">(</span><span class="n">selection</span><span class="p">,</span> <span class="n">message</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">revised</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="n">selection</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">revised</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">selection</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_validated_index</span><span class="p">(</span><span class="n">members</span><span class="p">):</span>
+    <span class="c1"># Индекс должен описывать каждый файл ровно один раз и совпадать с архивом.</span>
+<span class="w">    </span><span class="sd">"""Сверяет записи индекса с распакованными файлами.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        members: Словарь содержимого файлов по имени. Функция извлекает</span>
+<span class="sd">            и удаляет из словаря служебную запись индекса.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        Список проверенных записей в порядке индекса.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        KeyError: Индекс отсутствует.</span>
+<span class="sd">        ContainerError: Структура индекса или сведения о файлах неверны.</span>
+<span class="sd">        ValueError: Не удалось декодировать индекс или разобрать UUID.</span>
+<span class="sd">    """</span>
+    <span class="n">index_data</span> <span class="o">=</span> <span class="n">members</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">INDEX</span><span class="p">)</span>
+    <span class="n">index</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">index_data</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s1">'utf-8'</span><span class="p">))</span>
+    <span class="k">if</span> <span class="p">(</span>
+        <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">index</span><span class="p">,</span> <span class="nb">dict</span><span class="p">)</span>
+        <span class="ow">or</span> <span class="nb">type</span><span class="p">(</span><span class="n">index</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'version'</span><span class="p">))</span> <span class="ow">is</span> <span class="ow">not</span> <span class="nb">int</span>
+        <span class="ow">or</span> <span class="n">index</span><span class="p">[</span><span class="s1">'version'</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">1</span>
+        <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">index</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'files'</span><span class="p">),</span> <span class="nb">list</span><span class="p">)</span>
+    <span class="p">):</span>
+        <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="s1">'Неверный индекс'</span><span class="p">)</span>
+    <span class="n">ids</span><span class="p">,</span> <span class="n">indexed</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(),</span> <span class="nb">set</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">index</span><span class="p">[</span><span class="s1">'files'</span><span class="p">]:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">entry</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="s1">'Неверная запись индекса'</span><span class="p">)</span>
+        <span class="n">ident</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">size</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">entry</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'id'</span><span class="p">),</span>
+            <span class="n">_safe_name</span><span class="p">(</span><span class="n">entry</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'path'</span><span class="p">)),</span>
+            <span class="n">entry</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'size'</span><span class="p">),</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="p">(</span>
+            <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">ident</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span>
+            <span class="ow">or</span> <span class="nb">str</span><span class="p">(</span><span class="n">uuid</span><span class="o">.</span><span class="n">UUID</span><span class="p">(</span><span class="n">ident</span><span class="p">))</span> <span class="o">!=</span> <span class="n">ident</span>
+            <span class="ow">or</span> <span class="n">ident</span> <span class="ow">in</span> <span class="n">ids</span>
+            <span class="ow">or</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">indexed</span>
+            <span class="ow">or</span> <span class="nb">type</span><span class="p">(</span><span class="n">size</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="nb">int</span>
+            <span class="ow">or</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">members</span>
+            <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">members</span><span class="p">[</span><span class="n">name</span><span class="p">])</span> <span class="o">!=</span> <span class="n">size</span>
+        <span class="p">):</span>
+            <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="s1">'Индекс не соответствует архиву'</span><span class="p">)</span>
+        <span class="n">ids</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">ident</span><span class="p">)</span>
+        <span class="n">indexed</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">indexed</span> <span class="o">!=</span> <span class="nb">set</span><span class="p">(</span><span class="n">members</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="s1">'В архиве есть неиндексированные файлы'</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">index</span><span class="p">[</span><span class="s1">'files'</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_read_archive</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">fmt</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Распаковывает архив в память и проверяет пути, размеры и индекс.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        data: Байты архива без шифрования и заполнения.</span>
+<span class="sd">        fmt: Формат архива ('zip', 'tar' или 'tar.gz').</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        Кортеж из списка записей индекса, словаря содержимого файлов по имени</span>
+<span class="sd">        и множества путей каталогов.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ContainerError: Формат неизвестен, архив повреждён, содержит опасные</span>
+<span class="sd">            пути, превышает лимиты или не соответствует индексу.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">fmt</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">FORMATS</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="s1">'Неизвестный формат архива'</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">MAX_CONTAINER_SIZE</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="s1">'Архив слишком велик'</span><span class="p">)</span>
+    <span class="n">members</span><span class="p">,</span> <span class="n">dirs</span><span class="p">,</span> <span class="n">seen</span><span class="p">,</span> <span class="n">total</span> <span class="o">=</span> <span class="p">{},</span> <span class="nb">set</span><span class="p">(),</span> <span class="nb">set</span><span class="p">(),</span> <span class="mi">0</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">add</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">is_dir</span><span class="p">,</span> <span class="n">read</span><span class="p">):</span>
+        <span class="k">nonlocal</span> <span class="n">total</span>
+        <span class="n">name</span> <span class="o">=</span> <span class="n">_safe_name</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">key</span> <span class="o">=</span> <span class="n">name</span><span class="o">.</span><span class="n">casefold</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">seen</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="s1">'Повторяющийся путь в архиве'</span><span class="p">)</span>
+        <span class="n">seen</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">seen</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">MAX_FILES</span> <span class="o">*</span> <span class="mi">2</span> <span class="o">+</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="s1">'Слишком много записей архива'</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">is_dir</span><span class="p">:</span>
+            <span class="n">dirs</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+            <span class="k">return</span>
+        <span class="k">if</span> <span class="n">size</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="s1">'Некорректный размер'</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">name</span> <span class="o">!=</span> <span class="n">INDEX</span><span class="p">:</span>
+            <span class="n">total</span> <span class="o">+=</span> <span class="n">size</span>
+        <span class="k">if</span> <span class="n">total</span> <span class="o">&gt;</span> <span class="n">MAX_TOTAL_SIZE</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">members</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="n">MAX_FILES</span> <span class="o">+</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="s1">'Превышены ограничения архива'</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="n">INDEX</span> <span class="ow">and</span> <span class="n">size</span> <span class="o">&gt;</span> <span class="n">MAX_INDEX_SIZE</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="s1">'Индекс слишком велик'</span><span class="p">)</span>
+        <span class="n">payload</span> <span class="o">=</span> <span class="n">read</span><span class="p">(</span><span class="n">size</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">payload</span><span class="p">)</span> <span class="o">!=</span> <span class="n">size</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="s1">'Размер записи не совпадает'</span><span class="p">)</span>
+        <span class="n">members</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">payload</span>
+
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">fmt</span> <span class="o">==</span> <span class="s1">'zip'</span><span class="p">:</span>
+            <span class="k">with</span> <span class="n">zipfile</span><span class="o">.</span><span class="n">ZipFile</span><span class="p">(</span><span class="n">io</span><span class="o">.</span><span class="n">BytesIO</span><span class="p">(</span><span class="n">data</span><span class="p">))</span> <span class="k">as</span> <span class="n">z</span><span class="p">:</span>
+                <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">z</span><span class="o">.</span><span class="n">infolist</span><span class="p">():</span>
+                    <span class="n">mode</span> <span class="o">=</span> <span class="n">i</span><span class="o">.</span><span class="n">external_attr</span> <span class="o">&gt;&gt;</span> <span class="mi">16</span>
+                    <span class="n">kind</span> <span class="o">=</span> <span class="n">stat</span><span class="o">.</span><span class="n">S_IFMT</span><span class="p">(</span><span class="n">mode</span><span class="p">)</span>
+                    <span class="k">if</span> <span class="n">kind</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">stat</span><span class="o">.</span><span class="n">S_IFREG</span><span class="p">,</span> <span class="n">stat</span><span class="o">.</span><span class="n">S_IFDIR</span><span class="p">):</span>
+                        <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="s1">'Ссылки и специальные файлы запрещены'</span><span class="p">)</span>
+                    <span class="k">if</span> <span class="nb">bool</span><span class="p">(</span><span class="n">kind</span> <span class="o">==</span> <span class="n">stat</span><span class="o">.</span><span class="n">S_IFDIR</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">i</span><span class="o">.</span><span class="n">is_dir</span><span class="p">():</span>
+                        <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="s1">'Некорректный тип записи'</span><span class="p">)</span>
+                    <span class="n">name</span> <span class="o">=</span> <span class="n">i</span><span class="o">.</span><span class="n">filename</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="k">if</span> <span class="n">i</span><span class="o">.</span><span class="n">is_dir</span><span class="p">()</span> <span class="k">else</span> <span class="n">i</span><span class="o">.</span><span class="n">filename</span>
+                    <span class="k">with</span> <span class="n">z</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+                        <span class="n">add</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">i</span><span class="o">.</span><span class="n">file_size</span><span class="p">,</span> <span class="n">i</span><span class="o">.</span><span class="n">is_dir</span><span class="p">(),</span> <span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">with</span> <span class="n">tarfile</span><span class="o">.</span><span class="n">open</span><span class="p">(</span>
+                <span class="n">fileobj</span><span class="o">=</span><span class="n">io</span><span class="o">.</span><span class="n">BytesIO</span><span class="p">(</span><span class="n">data</span><span class="p">),</span> <span class="n">mode</span><span class="o">=</span><span class="s1">'r:gz'</span> <span class="k">if</span> <span class="n">fmt</span> <span class="o">==</span> <span class="s1">'tar.gz'</span> <span class="k">else</span> <span class="s1">'r:'</span>
+            <span class="p">)</span> <span class="k">as</span> <span class="n">t</span><span class="p">:</span>
+                <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">t</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">i</span><span class="o">.</span><span class="n">isfile</span><span class="p">()</span> <span class="ow">or</span> <span class="n">i</span><span class="o">.</span><span class="n">isdir</span><span class="p">()):</span>
+                        <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="s1">'Ссылки и специальные файлы запрещены'</span><span class="p">)</span>
+                    <span class="n">f</span> <span class="o">=</span> <span class="n">t</span><span class="o">.</span><span class="n">extractfile</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="k">if</span> <span class="n">i</span><span class="o">.</span><span class="n">isfile</span><span class="p">()</span> <span class="k">else</span> <span class="kc">None</span>
+                    <span class="n">add</span><span class="p">(</span>
+                        <span class="n">i</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s1">'/'</span><span class="p">)</span> <span class="k">if</span> <span class="n">i</span><span class="o">.</span><span class="n">isdir</span><span class="p">()</span> <span class="k">else</span> <span class="n">i</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+                        <span class="n">i</span><span class="o">.</span><span class="n">size</span><span class="p">,</span>
+                        <span class="n">i</span><span class="o">.</span><span class="n">isdir</span><span class="p">(),</span>
+                        <span class="n">f</span><span class="o">.</span><span class="n">read</span> <span class="k">if</span> <span class="n">f</span> <span class="k">else</span> <span class="k">lambda</span> <span class="n">n</span><span class="p">:</span> <span class="sa">b</span><span class="s1">''</span><span class="p">,</span>
+                    <span class="p">)</span>
+        <span class="n">file_names</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="o">.</span><span class="n">casefold</span><span class="p">()</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">members</span><span class="p">}</span>
+        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">seen</span><span class="p">:</span>
+            <span class="n">parts</span> <span class="o">=</span> <span class="n">name</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'/'</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">depth</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">parts</span><span class="p">)):</span>
+                <span class="k">if</span> <span class="s1">'/'</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">parts</span><span class="p">[:</span><span class="n">depth</span><span class="p">])</span> <span class="ow">in</span> <span class="n">file_names</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="s1">'Файл используется как папка'</span><span class="p">)</span>
+        <span class="n">entries</span> <span class="o">=</span> <span class="n">_validated_index</span><span class="p">(</span><span class="n">members</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">entries</span><span class="p">,</span> <span class="n">members</span><span class="p">,</span> <span class="n">dirs</span>
+    <span class="k">except</span> <span class="p">(</span>
+        <span class="ne">KeyError</span><span class="p">,</span>
+        <span class="ne">ValueError</span><span class="p">,</span>
+        <span class="ne">UnicodeError</span><span class="p">,</span>
+        <span class="ne">OSError</span><span class="p">,</span>
+        <span class="ne">EOFError</span><span class="p">,</span>
+        <span class="n">tarfile</span><span class="o">.</span><span class="n">TarError</span><span class="p">,</span>
+        <span class="n">zipfile</span><span class="o">.</span><span class="n">BadZipFile</span><span class="p">,</span>
+        <span class="n">zlib</span><span class="o">.</span><span class="n">error</span><span class="p">,</span>
+    <span class="p">)</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">e</span><span class="p">,</span> <span class="n">ContainerError</span><span class="p">):</span>
+            <span class="k">raise</span>
+        <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="s1">'Некорректный или повреждённый архив'</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">e</span>
+
+
+<div class="viewcode-block" id="OpenArchive">
+<a class="viewcode-back" href="../api/files.html#cryptocontainer_files.OpenArchive">[документация]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">OpenArchive</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Хранит проверенный индекс и распакованные файлы в памяти.</span>
+
+<span class="sd">    Используйте один экземпляр для повторного просмотра и восстановления</span>
+<span class="sd">    без повторной распаковки архива.</span>
+<span class="sd">    """</span>
+
+    <span class="nd">@_log_operation</span><span class="p">(</span><span class="s1">'Открытие архива'</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">archive_bytes</span><span class="p">,</span> <span class="n">archive_format</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Распаковывает архив и сверяет его содержимое с индексом.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            archive_bytes: Байты архива без шифрования и заполнения.</span>
+<span class="sd">            archive_format: Формат архива ('zip', 'tar' или 'tar.gz').</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ContainerError: Формат, структура архива или индекс не прошли проверку.</span>
+<span class="sd">        """</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_entries</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_members</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_dirs</span> <span class="o">=</span> <span class="n">_read_archive</span><span class="p">(</span><span class="n">archive_bytes</span><span class="p">,</span> <span class="n">archive_format</span><span class="p">)</span>
+
+<div class="viewcode-block" id="OpenArchive.list_files">
+<a class="viewcode-back" href="../api/files.html#cryptocontainer_files.OpenArchive.list_files">[документация]</a>
+    <span class="nd">@_log_operation</span><span class="p">(</span><span class="s1">'Чтение индекса'</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">list_files</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Возвращает копии записей индекса в исходном порядке.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            Список словарей с полями id (строка UUID), path (относительный</span>
+<span class="sd">            путь) и size (размер в байтах). Каталоги в список не входят.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">entry</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span> <span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_entries</span><span class="p">]</span></div>
+
+
+<div class="viewcode-block" id="OpenArchive.restore_files">
+<a class="viewcode-back" href="../api/files.html#cryptocontainer_files.OpenArchive.restore_files">[документация]</a>
+    <span class="nd">@_log_operation</span><span class="p">(</span><span class="s1">'Восстановление'</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">restore_files</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">destination</span><span class="p">,</span> <span class="n">selected_ids</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Восстанавливает файлы без перезаписи существующих файлов.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            destination: Каталог назначения. На время восстановления исключите</span>
+<span class="sd">                изменение этого каталога и его родителей другими процессами.</span>
+<span class="sd">            selected_ids: Набор строк UUID. При None восстанавливается весь архив,</span>
+<span class="sd">                включая пустые каталоги. Пустой набор не выбирает ни одного файла.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            Список абсолютных путей к созданным файлам в порядке индекса.</span>
+<span class="sd">            Каждый путь представлен строкой.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ContainerError: Неизвестный UUID, небезопасный путь</span>
+<span class="sd">                или конфликт с существующим файлом или каталогом.</span>
+<span class="sd">            OSError: Не удалось создать каталог или записать файл.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="n">_restore</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_entries</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_members</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_dirs</span><span class="p">,</span> <span class="n">destination</span><span class="p">,</span> <span class="n">selected_ids</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="list_files">
+<a class="viewcode-back" href="../api/files.html#cryptocontainer_files.list_files">[документация]</a>
+<span class="nd">@_log_operation</span><span class="p">(</span><span class="s1">'Чтение индекса'</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">list_files</span><span class="p">(</span><span class="n">archive_bytes</span><span class="p">,</span> <span class="n">archive_format</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Распаковывает архив и возвращает проверенный индекс.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        archive_bytes: Байты архива без шифрования и заполнения.</span>
+<span class="sd">        archive_format: Формат архива ('zip', 'tar' или 'tar.gz').</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        Список словарей с полями id (строка UUID), path (относительный</span>
+<span class="sd">        путь) и size (размер в байтах) для каждого файла.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ContainerError: Формат, структура архива или индекс не прошли проверку.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">_read_archive</span><span class="p">(</span><span class="n">archive_bytes</span><span class="p">,</span> <span class="n">archive_format</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_normalize_search</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">unicodedata</span><span class="o">.</span><span class="n">normalize</span><span class="p">(</span><span class="s1">'NFC'</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span><span class="o">.</span><span class="n">casefold</span><span class="p">()</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'ё'</span><span class="p">,</span> <span class="s1">'е'</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'</span><span class="se">\\</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'/'</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_word_distance</span><span class="p">(</span><span class="n">term</span><span class="p">,</span> <span class="n">word</span><span class="p">,</span> <span class="n">limit</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Расстояние OSA с перестановкой соседних букв, до limit ошибок."""</span>
+    <span class="k">if</span> <span class="n">term</span> <span class="o">==</span> <span class="n">word</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mi">0</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">limit</span> <span class="ow">or</span> <span class="nb">abs</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">term</span><span class="p">)</span> <span class="o">-</span> <span class="nb">len</span><span class="p">(</span><span class="n">word</span><span class="p">))</span> <span class="o">&gt;</span> <span class="n">limit</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">limit</span> <span class="o">+</span> <span class="mi">1</span>
+
+    <span class="c1"># За пределами полосы шириной ±limit совпадение уже невозможно.</span>
+    <span class="n">missed</span> <span class="o">=</span> <span class="n">limit</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="n">previous</span> <span class="o">=</span> <span class="p">{</span><span class="n">j</span><span class="p">:</span> <span class="n">j</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">word</span><span class="p">),</span> <span class="n">limit</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)}</span>
+    <span class="n">older</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">char</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">term</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">row</span> <span class="o">=</span> <span class="p">{</span><span class="mi">0</span><span class="p">:</span> <span class="n">i</span><span class="p">}</span>
+        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">i</span> <span class="o">-</span> <span class="n">limit</span><span class="p">),</span> <span class="nb">min</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">word</span><span class="p">),</span> <span class="n">i</span> <span class="o">+</span> <span class="n">limit</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+            <span class="n">cost</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span>
+                <span class="n">previous</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">j</span><span class="p">,</span> <span class="n">missed</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span>
+                <span class="n">row</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">j</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">missed</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span>
+                <span class="n">previous</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">j</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">missed</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="n">char</span> <span class="o">!=</span> <span class="n">word</span><span class="p">[</span><span class="n">j</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]),</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="n">i</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">j</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">char</span> <span class="o">==</span> <span class="n">word</span><span class="p">[</span><span class="n">j</span> <span class="o">-</span> <span class="mi">2</span><span class="p">]</span> <span class="ow">and</span> <span class="n">term</span><span class="p">[</span><span class="n">i</span> <span class="o">-</span> <span class="mi">2</span><span class="p">]</span> <span class="o">==</span> <span class="n">word</span><span class="p">[</span><span class="n">j</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]:</span>
+                <span class="n">cost</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">cost</span><span class="p">,</span> <span class="n">older</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">j</span> <span class="o">-</span> <span class="mi">2</span><span class="p">,</span> <span class="n">missed</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+            <span class="n">row</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">cost</span>
+        <span class="k">if</span> <span class="nb">min</span><span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">values</span><span class="p">())</span> <span class="o">&gt;</span> <span class="n">limit</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">missed</span>
+        <span class="n">older</span><span class="p">,</span> <span class="n">previous</span> <span class="o">=</span> <span class="n">previous</span><span class="p">,</span> <span class="n">row</span>
+    <span class="k">return</span> <span class="nb">min</span><span class="p">(</span><span class="n">previous</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">word</span><span class="p">)],</span> <span class="n">missed</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_search_rank</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">needle</span><span class="p">,</span> <span class="n">terms</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Меньший ранг означает более точное совпадение."""</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="n">path</span><span class="o">.</span><span class="n">rsplit</span><span class="p">(</span><span class="s1">'/'</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+    <span class="n">stem</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="n">name</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">needle</span> <span class="ow">in</span> <span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">path</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">needle</span> <span class="o">==</span> <span class="n">stem</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">needle</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">needle</span> <span class="ow">in</span> <span class="n">path</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">terms</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+
+    <span class="n">words</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s1">'[^\W_]+'</span><span class="p">,</span> <span class="n">stem</span><span class="p">)</span>
+    <span class="n">errors</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">term</span> <span class="ow">in</span> <span class="n">terms</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">term</span> <span class="ow">in</span> <span class="n">stem</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">limit</span> <span class="o">=</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">term</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">4</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">term</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">7</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">term</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">11</span><span class="p">)</span>
+        <span class="n">best</span> <span class="o">=</span> <span class="nb">min</span><span class="p">((</span><span class="n">_word_distance</span><span class="p">(</span><span class="n">term</span><span class="p">,</span> <span class="n">word</span><span class="p">,</span> <span class="n">limit</span><span class="p">)</span> <span class="k">for</span> <span class="n">word</span> <span class="ow">in</span> <span class="n">words</span><span class="p">),</span> <span class="n">default</span><span class="o">=</span><span class="n">limit</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">best</span> <span class="o">&gt;</span> <span class="n">limit</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="n">errors</span> <span class="o">+=</span> <span class="n">best</span>
+    <span class="k">return</span> <span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="n">errors</span><span class="p">)</span> <span class="k">if</span> <span class="n">errors</span> <span class="k">else</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="search_files">
+<a class="viewcode-back" href="../api/files.html#cryptocontainer_files.search_files">[документация]</a>
+<span class="nd">@_log_operation</span><span class="p">(</span><span class="s1">'Поиск'</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">search_files</span><span class="p">(</span><span class="n">entries</span><span class="p">,</span> <span class="n">query</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Ищет по пути, маске или словам имени с учётом опечаток.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        entries: Записи индекса с полем path.</span>
+<span class="sd">        query: Регистр и различие е/ё игнорируются. Пустой запрос вернёт всё.</span>
+<span class="sd">            Маски с * и ? применяются к имени или к пути при наличии /.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        Исходные записи по точности совпадения. При равной точности</span>
+<span class="sd">        сохраняется порядок индекса.</span>
+<span class="sd">    """</span>
+    <span class="n">needle</span> <span class="o">=</span> <span class="n">_normalize_search</span><span class="p">(</span><span class="n">query</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">needle</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="n">entries</span><span class="p">)</span>
+    <span class="k">if</span> <span class="s1">'*'</span> <span class="ow">in</span> <span class="n">needle</span> <span class="ow">or</span> <span class="s1">'?'</span> <span class="ow">in</span> <span class="n">needle</span><span class="p">:</span>
+        <span class="n">matches</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">entries</span><span class="p">:</span>
+            <span class="n">path</span> <span class="o">=</span> <span class="n">_normalize_search</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="s1">'path'</span><span class="p">])</span>
+            <span class="n">target</span> <span class="o">=</span> <span class="n">path</span> <span class="k">if</span> <span class="s1">'/'</span> <span class="ow">in</span> <span class="n">needle</span> <span class="k">else</span> <span class="n">path</span><span class="o">.</span><span class="n">rsplit</span><span class="p">(</span><span class="s1">'/'</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">fnmatch</span><span class="o">.</span><span class="n">fnmatchcase</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="n">needle</span><span class="p">):</span>
+                <span class="n">matches</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">entry</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">matches</span>
+
+    <span class="c1"># Пути, явные расширения и числа ищем буквально, чтобы не выбрать</span>
+    <span class="c1"># похожую версию файла при выборочной распаковке.</span>
+    <span class="n">terms</span> <span class="o">=</span> <span class="n">needle</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="n">term</span><span class="o">.</span><span class="n">isalpha</span><span class="p">()</span> <span class="k">for</span> <span class="n">term</span> <span class="ow">in</span> <span class="n">terms</span><span class="p">):</span>
+        <span class="n">terms</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">ranked</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">entries</span><span class="p">:</span>
+        <span class="n">rank</span> <span class="o">=</span> <span class="n">_search_rank</span><span class="p">(</span><span class="n">_normalize_search</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="s1">'path'</span><span class="p">]),</span> <span class="n">needle</span><span class="p">,</span> <span class="n">terms</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">rank</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">ranked</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">rank</span><span class="p">,</span> <span class="n">entry</span><span class="p">))</span>
+    <span class="n">ranked</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">pair</span><span class="p">:</span> <span class="n">pair</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+    <span class="k">return</span> <span class="p">[</span><span class="n">entry</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">ranked</span><span class="p">]</span></div>
+
+
+
+<div class="viewcode-block" id="restore_files">
+<a class="viewcode-back" href="../api/files.html#cryptocontainer_files.restore_files">[документация]</a>
+<span class="nd">@_log_operation</span><span class="p">(</span><span class="s1">'Восстановление'</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">restore_files</span><span class="p">(</span><span class="n">archive_bytes</span><span class="p">,</span> <span class="n">archive_format</span><span class="p">,</span> <span class="n">destination</span><span class="p">,</span> <span class="n">selected_ids</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Восстанавливает файлы без перезаписи существующих файлов.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        archive_bytes: Байты архива без шифрования и заполнения.</span>
+<span class="sd">        archive_format: Формат архива ('zip', 'tar' или 'tar.gz').</span>
+<span class="sd">        destination: Каталог назначения. На время восстановления исключите</span>
+<span class="sd">            изменение этого каталога и его родителей другими процессами.</span>
+<span class="sd">        selected_ids: Набор строк UUID. При None восстанавливается весь архив,</span>
+<span class="sd">            включая пустые каталоги. Пустой набор не выбирает ни одного файла.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        Список абсолютных путей к созданным файлам в порядке индекса.</span>
+<span class="sd">        Каждый путь представлен строкой.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ContainerError: Архив не прошёл проверку, неизвестный UUID, небезопасный путь</span>
+<span class="sd">            или конфликт с существующим файлом или каталогом.</span>
+<span class="sd">        OSError: Не удалось создать каталог или записать файл.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">_restore</span><span class="p">(</span><span class="o">*</span><span class="n">_read_archive</span><span class="p">(</span><span class="n">archive_bytes</span><span class="p">,</span> <span class="n">archive_format</span><span class="p">),</span> <span class="n">destination</span><span class="p">,</span> <span class="n">selected_ids</span><span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_restore</span><span class="p">(</span><span class="n">entries</span><span class="p">,</span> <span class="n">members</span><span class="p">,</span> <span class="n">dirs</span><span class="p">,</span> <span class="n">destination</span><span class="p">,</span> <span class="n">selected_ids</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Восстанавливает файлы без перезаписи существующих файлов.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        entries: Проверенные записи индекса.</span>
+<span class="sd">        members: Словарь содержимого файлов по имени в архиве.</span>
+<span class="sd">        dirs: Пути каталогов в архиве.</span>
+<span class="sd">        destination: Каталог назначения. На время восстановления исключите</span>
+<span class="sd">            изменение этого каталога и его родителей другими процессами.</span>
+<span class="sd">        selected_ids: Набор строк UUID. При None восстанавливается весь архив,</span>
+<span class="sd">            включая пустые каталоги. Пустой набор не выбирает ни одного файла.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        Список абсолютных путей к созданным файлам в порядке индекса.</span>
+<span class="sd">        Каждый путь представлен строкой.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ContainerError: Неизвестный UUID, небезопасный путь</span>
+<span class="sd">            или конфликт с существующим файлом или каталогом.</span>
+<span class="sd">        OSError: Не удалось создать каталог или записать файл.</span>
+<span class="sd">    """</span>
+    <span class="n">chosen</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="nb">set</span><span class="p">(</span><span class="n">selected_ids</span><span class="p">)</span> <span class="k">if</span> <span class="n">selected_ids</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">{</span><span class="n">e</span><span class="p">[</span><span class="s1">'id'</span><span class="p">]</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">entries</span><span class="p">}</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">chosen</span> <span class="o">&lt;=</span> <span class="p">{</span><span class="n">e</span><span class="p">[</span><span class="s1">'id'</span><span class="p">]</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">entries</span><span class="p">}:</span>
+        <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="s1">'Неизвестный ID файла'</span><span class="p">)</span>
+    <span class="n">dest</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">destination</span><span class="p">))</span>
+    <span class="n">_check_no_link</span><span class="p">(</span><span class="n">dest</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">dest</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">dest</span><span class="o">.</span><span class="n">is_dir</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="s1">'Путь назначения не является папкой'</span><span class="p">)</span>
+    <span class="n">targets</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="p">(</span><span class="n">dest</span><span class="o">.</span><span class="n">joinpath</span><span class="p">(</span><span class="o">*</span><span class="n">e</span><span class="p">[</span><span class="s1">'path'</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'/'</span><span class="p">)),</span> <span class="n">members</span><span class="p">[</span><span class="n">e</span><span class="p">[</span><span class="s1">'path'</span><span class="p">]])</span>
+        <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">entries</span>
+        <span class="k">if</span> <span class="n">e</span><span class="p">[</span><span class="s1">'id'</span><span class="p">]</span> <span class="ow">in</span> <span class="n">chosen</span>
+    <span class="p">]</span>
+    <span class="n">desired_dirs</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="p">{</span><span class="n">dest</span><span class="o">.</span><span class="n">joinpath</span><span class="p">(</span><span class="o">*</span><span class="n">d</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'/'</span><span class="p">))</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">dirs</span><span class="p">}</span> <span class="k">if</span> <span class="n">selected_ids</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">set</span><span class="p">()</span>
+    <span class="p">)</span>
+    <span class="k">for</span> <span class="n">target</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">targets</span><span class="p">:</span>
+        <span class="n">_check_no_link</span><span class="p">(</span><span class="n">target</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">target</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+            <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Файл уже существует: </span><span class="si">{</span><span class="n">target</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+        <span class="n">desired_dirs</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">target</span><span class="o">.</span><span class="n">parent</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">directory</span> <span class="ow">in</span> <span class="n">desired_dirs</span><span class="p">:</span>
+        <span class="n">_check_no_link</span><span class="p">(</span><span class="n">directory</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">directory</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">directory</span><span class="o">.</span><span class="n">is_dir</span><span class="p">():</span>
+            <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Не папка: </span><span class="si">{</span><span class="n">directory</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+    <span class="n">dest</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">directory</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">desired_dirs</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">p</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">parts</span><span class="p">)):</span>
+        <span class="n">directory</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">written</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">target</span><span class="p">,</span> <span class="n">content</span> <span class="ow">in</span> <span class="n">targets</span><span class="p">:</span>
+            <span class="n">_check_no_link</span><span class="p">(</span><span class="n">target</span><span class="p">)</span>
+            <span class="c1"># Эксклюзивное создание не позволяет перезаписать существующий файл.</span>
+            <span class="k">with</span> <span class="n">target</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s1">'xb'</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+                <span class="n">written</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">target</span><span class="p">)</span>
+                <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">content</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">target</span> <span class="ow">in</span> <span class="n">written</span><span class="p">:</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">target</span><span class="o">.</span><span class="n">unlink</span><span class="p">()</span>
+            <span class="k">except</span> <span class="ne">OSError</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">raise</span>
+    <span class="k">return</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">written</span><span class="p">]</span>
+
+
+<div class="viewcode-block" id="read_container">
+<a class="viewcode-back" href="../api/files.html#cryptocontainer_files.read_container">[документация]</a>
+<span class="nd">@_log_operation</span><span class="p">(</span><span class="s1">'Чтение контейнера'</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">read_container</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Читает контейнер без расшифрования и проверки подлинности.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        path: Путь к файлу контейнера.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        Полное содержимое контейнера в виде bytes.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ContainerError: Путь небезопасен, файл пуст или превышает 1,25 ГиБ.</span>
+<span class="sd">        OSError: Не удалось открыть или прочитать файл.</span>
+<span class="sd">    """</span>
+    <span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+    <span class="n">_check_no_link</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+    <span class="k">with</span> <span class="n">path</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s1">'rb'</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">MAX_CONTAINER_SIZE</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">data</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">MAX_CONTAINER_SIZE</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="s1">'Контейнер пуст или слишком велик'</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">data</span></div>
+
+
+
+<div class="viewcode-block" id="write_verified_container">
+<a class="viewcode-back" href="../api/files.html#cryptocontainer_files.write_verified_container">[документация]</a>
+<span class="nd">@_log_operation</span><span class="p">(</span><span class="s1">'Запись и проверка контейнера'</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">write_verified_container</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">container_bytes</span><span class="p">,</span> <span class="n">verify</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Создаёт файл контейнера после повторного чтения и проверки данных.</span>
+
+<span class="sd">    Функция записывает данные во временный файл в каталоге назначения,</span>
+<span class="sd">    сравнивает прочитанные байты с исходными и вызывает verify. После</span>
+<span class="sd">    успешной проверки создаёт жёсткую ссылку с итоговым именем.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        path: Свободное имя файла в существующем каталоге.</span>
+<span class="sd">        container_bytes: Готовый непустой контейнер размером до 1,25 ГиБ.</span>
+<span class="sd">        verify: Функция проверки подлинности. Получает прочитанные байты</span>
+<span class="sd">            и должна вернуть именно True. Исключения передаются вызывающему коду.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ContainerError: Путь небезопасен или занят, размер недопустим,</span>
+<span class="sd">            прочитанные данные отличаются от исходных или проверка не пройдена.</span>
+<span class="sd">        OSError: Ошибка файловой системы, включая отсутствие поддержки</span>
+<span class="sd">            жёстких ссылок или сбой удаления временного файла.</span>
+<span class="sd">    """</span>
+    <span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">path</span><span class="p">))</span>
+    <span class="n">_check_no_link</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="s1">'Контейнер уже существует'</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">container_bytes</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">container_bytes</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">MAX_CONTAINER_SIZE</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="s1">'Недопустимый размер контейнера'</span><span class="p">)</span>
+    <span class="n">fd</span><span class="p">,</span> <span class="n">temp</span> <span class="o">=</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">mkstemp</span><span class="p">(</span>
+        <span class="n">prefix</span><span class="o">=</span><span class="s1">'.cryptocontainer-'</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s1">'.tmp'</span><span class="p">,</span> <span class="nb">dir</span><span class="o">=</span><span class="n">path</span><span class="o">.</span><span class="n">parent</span>
+    <span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">with</span> <span class="n">os</span><span class="o">.</span><span class="n">fdopen</span><span class="p">(</span><span class="n">fd</span><span class="p">,</span> <span class="s1">'wb'</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+            <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">container_bytes</span><span class="p">)</span>
+            <span class="n">f</span><span class="o">.</span><span class="n">flush</span><span class="p">()</span>
+            <span class="n">os</span><span class="o">.</span><span class="n">fsync</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">fileno</span><span class="p">())</span>
+        <span class="n">actual</span> <span class="o">=</span> <span class="n">read_container</span><span class="p">(</span><span class="n">temp</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">actual</span> <span class="o">!=</span> <span class="n">container_bytes</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="s1">'Ошибка проверки записанных данных'</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">verify</span><span class="p">(</span><span class="n">actual</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">ContainerError</span><span class="p">(</span><span class="s1">'Проверка контейнера не пройдена'</span><span class="p">)</span>
+        <span class="c1"># Создание ссылки не заменяет файл, появившийся под этим именем.</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">link</span><span class="p">(</span><span class="n">temp</span><span class="p">,</span> <span class="n">path</span><span class="p">)</span>
+    <span class="k">finally</span><span class="p">:</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">unlink</span><span class="p">(</span><span class="n">temp</span><span class="p">)</span></div>
+
+</pre></div>
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          
+          
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer no-toc">
+      
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=74f40d3a"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../_static/translations.js?v=cd1d70c9"></script>
+    </body>
+</html>
