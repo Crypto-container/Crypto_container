@@ -205,6 +205,7 @@ def ask_password_for_pack(level: int, generate: bool, logger: logging.Logger) ->
                 raise ContainerError("Операция отменена: сохранение пароля не подтверждено.")
             print("Введите 'y' или 'n'.")
 
+    print("Ctrl+C — выйти в командную строку. Для возврата в меню выбора уровня повторите команду без -l.")
     while True:
         pwd = normalize_unicode(getpass.getpass(f"Введите пароль ({label}): "))
         if not pwd:
@@ -423,6 +424,7 @@ def _decrypt_with_retries(
     keyfile_data: bytearray | None,
     logger: logging.Logger,
 ) -> bytes:
+    print("Ctrl+C — выйти в командную строку. Для выбора контейнера запустите python main.py unpack.")
     for attempt in range(1, MAX_PASSWORD_ATTEMPTS + 1):
         password = normalize_unicode(getpass.getpass("Введите пароль контейнера: "))
         failed = False
